@@ -4,11 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="robots" content="noindex, nofollow" />
-  <title>Pot-Limit Tracker</title>
+  <title>Pot-Limit Tracker Pro</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
     :root { --bg:#0f172a; --surface:#1e293b; --surface-2:#334155; --border:#475569; --text:#f8fafc; --muted:#94a3b8; --accent:#38bdf8; --green:#22c55e; --amber:#f59e0b; --red:#ef4444; --purple:#a855f7; }
-    body { background: var(--bg); color: var(--text); min-height: 100vh; padding-bottom: 48px; }
+    body { background: var(--bg); color: var(--text); min-height: 100vh; padding-bottom: 56px; }
     button, input, select { font: inherit; color: inherit; }
     button { cursor: pointer; border: none; border-radius: 8px; font-weight: 600; transition: transform 0.05s ease, opacity 0.15s ease; }
     button:active { transform: scale(0.97); }
@@ -43,8 +44,9 @@
     .btn-allin { background: var(--red); color: #fff; }
     .btn-undo { background: var(--bg); border: 1px solid var(--border); color: var(--text); }
 
-    .deal-bar { margin-bottom: 10px; }
-    .deal-bar button { width: 100%; padding: 14px; font-size: 1.02rem; font-weight: 800; }
+    .deal-bar { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+    .deal-bar button { width: 100%; padding: 14px; font-size: 0.95rem; font-weight: 800; }
+    .btn-bomb { background: var(--red); color: #fff; }
 
     .bet-controls { margin-top: 10px; background: var(--bg); padding: 10px; border-radius: 10px; border: 1px solid var(--border); }
     .slider-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
@@ -53,9 +55,9 @@
     .quick-chips { display: flex; gap: 6px; flex-wrap: wrap; justify-content: space-between; }
     .chip-btn { background: var(--surface-2); color: var(--text); padding: 7px 6px; font-size: 0.8rem; border-radius: 6px; border: 1px solid var(--border); flex: 1; min-width: 60px; text-align: center; }
 
-    .table-wrapper { position: relative; width: 100%; padding-top: 72%; min-height: 410px; margin-bottom: 20px; }
-    @media (min-width: 600px) { .table-wrapper { padding-top: 52%; } }
-    .table-felt { position: absolute; top: 12%; left: 4%; width: 92%; height: 76%; background: radial-gradient(circle at center, #166534 0%, #14532d 70%, #052e16 100%); border: 8px solid #1e3a2f; border-radius: 50%; box-shadow: inset 0 0 40px rgba(0,0,0,0.6), 0 10px 20px rgba(0,0,0,0.4); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 10px; }
+    .table-wrapper { position: relative; width: 100%; padding-top: 74%; min-height: 410px; margin-bottom: 20px; }
+    @media (min-width: 600px) { .table-wrapper { padding-top: 54%; } }
+    .table-felt { position: absolute; top: 14%; left: 5%; width: 90%; height: 72%; background: radial-gradient(circle at center, #166534 0%, #14532d 70%, #052e16 100%); border: 8px solid #1e3a2f; border-radius: 50%; box-shadow: inset 0 0 40px rgba(0,0,0,0.6), 0 10px 20px rgba(0,0,0,0.4); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 10px; }
     .pot-stats { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-bottom: 4px; z-index: 2; }
     .stat-box { background: rgba(15, 23, 42, 0.88); border: 1px solid rgba(255,255,255,0.15); border-radius: 8px; padding: 5px 9px; text-align: center; min-width: 74px; position: relative; }
     .stat-label { font-size: 0.58rem; text-transform: uppercase; letter-spacing: 0.5px; color: #cbd5e1; }
@@ -65,7 +67,7 @@
     .edit-btn { position: absolute; top: -6px; right: -6px; background: var(--surface); border: 1px solid var(--border); border-radius: 50%; width: 20px; height: 20px; font-size: 0.62rem; display: flex; align-items: center; justify-content: center; }
 
     .players-layer { position: absolute; inset: 0; pointer-events: none; }
-    .player-card { position: absolute; width: 104px; background: rgba(15, 23, 42, 0.96); border: 2px solid var(--border); border-radius: 10px; padding: 5px; transform: translate(-50%, -50%); transition: all 0.2s; pointer-events: auto; box-shadow: 0 4px 10px rgba(0,0,0,0.5); }
+    .player-card { position: absolute; width: 104px; background: rgba(15, 23, 42, 0.96); border: 2px solid var(--border); border-radius: 10px; padding: 5px; transform: translate(-50%, -50%); transition: all 0.2s; pointer-events: auto; box-shadow: 0 4px 10px rgba(0,0,0,0.5); overflow: hidden; }
     @media (min-width: 600px) { .player-card { width: 112px; padding: 6px; } }
     .player-card.active-turn { border-color: var(--amber); box-shadow: 0 0 15px rgba(245, 158, 11, 0.75); transform: translate(-50%, -50%) scale(1.05); z-index: 10; }
     .player-card.folded { opacity: 0.45; filter: grayscale(0.5); }
@@ -78,6 +80,7 @@
     .b-dealer { background: #f8fafc; color: #0f172a; }
     .b-sb { background: #38bdf8; color: #0f172a; }
     .b-bb { background: #f59e0b; color: #0f172a; }
+    .b-straddle { background: var(--purple); color: #fff; }
     .b-allin { background: var(--red); color: #fff; animation: pulse 1.5s infinite; }
     @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.6; } 100% { opacity: 1; } }
 
@@ -86,6 +89,7 @@
     .p-net { font-size: 0.62rem; color: var(--muted); text-align: center; margin-top: 1px; }
     .p-net .pos { color: var(--green); font-weight: 700; }
     .p-net .neg { color: var(--red); font-weight: 700; }
+    .p-timer { height: 3px; background: var(--red); width: 100%; position: absolute; bottom: 0; left: 0; transition: width 0.95s linear; }
     .p-actions { display: flex; gap: 2px; margin-top: 4px; justify-content: center; }
     .p-seat-move { display: flex; gap: 3px; margin-top: 3px; justify-content: center; }
     .p-move-btn { background: var(--bg); border: 1px solid var(--border); color: var(--accent); font-size: 0.58rem; padding: 2px 5px; border-radius: 4px; flex: 1; text-align: center; }
@@ -106,6 +110,8 @@
     table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
     th, td { padding: 9px 8px; text-align: left; border-bottom: 1px solid var(--border); }
     th { color: var(--muted); font-size: 0.74rem; text-transform: uppercase; }
+    tr.clickable { cursor: pointer; transition: background 0.1s; }
+    tr.clickable:hover { background: var(--surface-2); }
     .pos { color: var(--green); font-weight: 700; }
     .neg { color: var(--red); font-weight: 700; }
 
@@ -113,9 +119,12 @@
     .modal-backdrop.open { display: flex; }
     .modal { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; max-width: 480px; width: 100%; padding: 18px; max-height: 90vh; overflow-y: auto; }
     .modal h2 { font-size: 1.15rem; margin-bottom: 10px; }
+    .modal h4 { font-size: 0.85rem; margin-bottom: 8px; color: var(--accent); text-transform: uppercase; letter-spacing: 0.5px; }
     .winner-item { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 10px; background: var(--bg); border-radius: 8px; margin-bottom: 6px; border: 1px solid var(--border); }
-    .history-item { padding: 8px 10px; background: var(--bg); border: 1px solid var(--border); border-radius: 8px; margin-bottom: 6px; }
+    .sidepot-box { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; margin-bottom: 8px; }
+    .history-item { padding: 8px 10px; background: var(--bg); border: 1px solid var(--border); border-radius: 8px; margin-bottom: 6px; font-size: 0.85rem; }
     .hidden { display: none !important; }
+    .chart-container { width: 100%; height: 280px; position: relative; }
 
     #toastContainer { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); z-index: 200; display: flex; flex-direction: column; gap: 8px; pointer-events: none; width: 90%; max-width: 420px; }
     .toast { background: #1e293b; color: #f8fafc; padding: 11px 16px; border-radius: 8px; font-weight: 600; font-size: 0.88rem; box-shadow: 0 4px 12px rgba(0,0,0,0.5); border-left: 4px solid var(--accent); opacity: 0; transform: translateY(16px); transition: all 0.25s; text-align: center; }
@@ -127,7 +136,7 @@
 <body>
 <header>
   <div class="brand">
-    <span>♠️ Tracker</span>
+    <span>♠️ Tracker Pro</span>
     <span id="headerModeBadge" class="badge">PLH</span>
   </div>
   <div class="nav-tabs">
@@ -142,6 +151,7 @@
     <div class="action-dock">
       <div class="deal-bar" id="dealBar">
         <button class="btn-raise" id="btnDeal" onclick="startNewHand()">▶ Deal New Hand</button>
+        <button class="btn-bomb" id="btnBomb" onclick="startBombPot()">💣 Bomb Pot</button>
       </div>
       <div class="dock-top">
         <div class="turn-indicator">
@@ -167,10 +177,10 @@
           <input type="number" id="customBetInput" step="0.05" min="0.05" placeholder="€" oninput="updateSliderFromInput()" disabled />
         </div>
         <div class="quick-chips">
-          <button class="chip-btn" onclick="setFractionPot(0.33)" id="btnP33" disabled>1/3 Pot</button>
-          <button class="chip-btn" onclick="setFractionPot(0.5)" id="btnP50" disabled>1/2 Pot</button>
-          <button class="chip-btn" onclick="setFractionPot(0.75)" id="btnP75" disabled>3/4 Pot</button>
-          <button class="chip-btn" onclick="setFractionPot(1)" id="btnP100" disabled>Full Pot</button>
+          <button class="chip-btn" id="btnQ1" onclick="setQuickBet('min')" disabled>Min</button>
+          <button class="chip-btn" id="btnQ2" onclick="setQuickBet('2.5x')" disabled>2.5x</button>
+          <button class="chip-btn" id="btnQ3" onclick="setQuickBet('3x')" disabled>3x</button>
+          <button class="chip-btn" id="btnQ4" onclick="setQuickBet('pot')" disabled>Pot</button>
         </div>
       </div>
     </div>
@@ -181,7 +191,7 @@
           <div class="stat-box">
             <div class="stat-label">Pot</div>
             <div class="stat-val" id="totalPotDisplay">€0.00</div>
-            <button class="edit-btn" onclick="openCorrectionModal()" title="Correct State">⚙️</button>
+            <button class="edit-btn" id="btnCorrectState" onclick="openCorrectionModal()" title="Correct State">⚙️</button>
           </div>
           <div class="stat-box">
             <div class="stat-label">To Call</div>
@@ -197,7 +207,7 @@
       <div class="players-layer" id="playersGrid"></div>
     </div>
 
-    <div class="card">
+    <div class="card" id="addPlayerCard">
       <h3><span>👥 Add Player</span></h3>
       <div class="controls-row">
         <input type="text" id="newPlayerName" placeholder="Name" style="flex:1; min-width:110px;" list="knownPlayersList" />
@@ -207,19 +217,30 @@
       </div>
     </div>
 
-    <div class="card">
+    <div class="card" id="settingsCard">
       <h3>⚙️ Settings</h3>
       <div class="controls-row" style="margin-bottom:12px;">
         <div class="mode-switch">
           <button id="modePLHBtn" class="mode-btn active" onclick="setGameMode('PLH')">PLH</button>
           <button id="modePLOBtn" class="mode-btn" onclick="setGameMode('PLO')">PLO (2x)</button>
         </div>
+        <label style="display:flex; align-items:center; gap:6px; font-size:0.8rem; cursor:pointer;">
+          <input type="checkbox" id="timerToggle" onchange="toggleTimerSetting()" /> Turn Timer (30s)
+        </label>
       </div>
       <div class="controls-row">
-        <div class="field"><label>SB (€)</label><input type="number" id="baseSbInput" step="0.05" value="0.05" style="width:72px;" onchange="updateStakes()" /></div>
-        <div class="field"><label>BB (€)</label><input type="number" id="baseBbInput" step="0.05" value="0.10" style="width:72px;" onchange="updateStakes()" /></div>
-        <div class="field"><label>Buy-In (€)</label><input type="number" id="defaultBuyinInput" step="0.50" value="5.00" style="width:84px;" onchange="updateDefaultBuyin()" /></div>
-        <div class="field"><label>7-2 Bounty (€)</label><input type="number" id="bounty72Input" step="0.05" value="0.20" style="width:88px;" onchange="updateBounty72()" /></div>
+        <div class="field"><label>SB (€)</label><input type="number" id="baseSbInput" step="0.05" value="0.05" style="width:65px;" onchange="updateStakes()" /></div>
+        <div class="field"><label>BB (€)</label><input type="number" id="baseBbInput" step="0.05" value="0.10" style="width:65px;" onchange="updateStakes()" /></div>
+        <div class="field"><label>Ante (€)</label><input type="number" id="anteInput" step="0.05" value="0.00" style="width:65px;" onchange="updateStakes()" /></div>
+        <div class="field">
+          <label>Straddle</label>
+          <select id="straddleSelect" style="width:80px;" onchange="updateStakes()">
+            <option value="0">No</option>
+            <option value="1">Yes</option>
+          </select>
+        </div>
+        <div class="field"><label>Buy-In (€)</label><input type="number" id="defaultBuyinInput" step="0.50" value="5.00" style="width:75px;" onchange="updateDefaultBuyin()" /></div>
+        <div class="field"><label>7-2 Bounty (€)</label><input type="number" id="bounty72Input" step="0.05" value="0.20" style="width:75px;" onchange="updateBounty72()" /></div>
       </div>
     </div>
   </div>
@@ -228,8 +249,10 @@
     <div class="card">
       <h3>
         <span>📊 Tonight</span>
-        <div style="display:flex; gap:6px;">
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
           <button class="btn-allin" style="padding:6px 12px; font-size:0.8rem;" onclick="resetSession()">Reset</button>
+          <button class="btn-call" style="padding:6px 12px; font-size:0.8rem; background:var(--purple);" onclick="shareLiveTable()">🔗 Deel Live</button>
+          <button class="btn-call" style="padding:6px 12px; font-size:0.8rem;" onclick="shareResults()">📱 Deel Uitslag</button>
           <button class="btn-raise" style="padding:6px 12px; font-size:0.8rem;" onclick="saveSessionToAllTime()">Save</button>
         </div>
       </h3>
@@ -238,14 +261,24 @@
         <tbody id="tonightTableBody"></tbody>
       </table>
     </div>
+    <div class="card">
+      <h3>🕒 Hand History</h3>
+      <div id="handHistoryList" style="font-size:0.85rem; color:var(--muted);">Nog geen handen gespeeld.</div>
+    </div>
   </div>
 
   <div id="tab-alltime" class="hidden">
     <div class="card">
+      <h3><span>📈 Grafiek (Netto per sessie)</span></h3>
+      <div class="chart-container">
+        <canvas id="historyChart"></canvas>
+      </div>
+    </div>
+    <div class="card">
       <h3>
-        <span>🏅 All-Time</span>
+        <span>🏅 All-Time (Klik naam voor profiel)</span>
         <div style="display:flex; gap:6px; flex-wrap:wrap;">
-          <button class="chip-btn" style="color:var(--green);" onclick="exportBackupJSON()">⬇ JSON Backup</button>
+          <button class="chip-btn" style="color:var(--green);" onclick="exportBackupJSON()">⬇ JSON</button>
           <button class="chip-btn" onclick="importBackupJSON()">⬆ Restore</button>
           <button class="chip-btn" onclick="exportAllTimeCSV()">CSV</button>
           <button class="chip-btn" style="color:var(--red);" onclick="clearAllTimeData()">Reset</button>
@@ -264,123 +297,101 @@
   </div>
 </div>
 
-<!-- AWARD MODAL -->
-<div class="modal-backdrop" id="awardModal">
-  <div class="modal">
-    <h2>🏆 Award (<span id="modalPotTotal">€0.00</span>)</h2>
-    
-    <div class="field" id="splitTypeContainer" style="margin-bottom:10px;">
-      <label>Split</label>
-      <select id="splitTypeSelect" onchange="renderAwardPlayers()">
-        <option value="single">Single Winner</option>
-        <option value="even">Even Split</option>
-        <option value="3_1">3/4 &amp; 1/4 Split</option>
-        <option value="2_1">2/3 &amp; 1/3 Split</option>
-      </select>
-    </div>
-    
-    <div id="awardPlayersContainer" style="margin-bottom:12px;"></div>
-    <div id="sidePotsAwardContainer" style="margin-bottom:12px;"></div>
+<!-- MODALS -->
+<div class="modal-backdrop" id="profileModal"><div class="modal">
+  <h2 id="profileName">Player Profile</h2>
+  <div id="profileStats" style="font-size:0.95rem; line-height:1.6;"></div>
+  <div style="margin-top:16px; text-align:right;"><button class="btn btn-fold" onclick="document.getElementById('profileModal').classList.remove('open')">Close</button></div>
+</div></div>
 
-    <div style="background:var(--bg); padding:10px; border-radius:8px; border:1px solid var(--border); margin-bottom:12px;">
-      <label style="display:flex; align-items:center; gap:8px; font-weight:700; cursor:pointer;">
-        <input type="checkbox" id="win72Checkbox" onchange="toggleWin72Selector()" />
-        <span>🃏 7-2 Bounty (€<span id="modal72Amt">0.20</span>)</span>
-      </label>
-      <div id="win72WinnerSelector" class="hidden" style="margin-top:8px;">
-        <select id="win72WinnerSelect" style="width:100%;"></select>
-      </div>
-    </div>
-    <div style="display:flex; gap:8px; justify-content:flex-end;">
-      <button class="btn btn-fold" onclick="closeAwardModal()">Cancel</button>
-      <button class="btn btn-raise" onclick="confirmAwardPot()">Confirm</button>
-    </div>
+<div class="modal-backdrop" id="awardModal"><div class="modal">
+  <h2>🏆 Award (<span id="modalPotTotal">€0.00</span>)</h2>
+  <div class="field" id="splitTypeContainer" style="margin-bottom:10px;">
+    <label>Split</label>
+    <select id="splitTypeSelect" onchange="renderAwardPlayers()">
+      <option value="single">Single Winner</option>
+      <option value="even">Even Split</option>
+      <option value="3_1">3/4 &amp; 1/4</option>
+      <option value="2_1">2/3 &amp; 1/3</option>
+    </select>
   </div>
-</div>
+  <div id="awardPlayersContainer" style="margin-bottom:12px;"></div>
+  <div id="sidePotsAwardContainer" style="margin-bottom:12px;"></div>
+  <div style="background:var(--bg); padding:10px; border-radius:8px; border:1px solid var(--border); margin-bottom:12px;">
+    <label style="display:flex; align-items:center; gap:8px; font-weight:700; cursor:pointer;">
+      <input type="checkbox" id="win72Checkbox" onchange="toggleWin72Selector()" />
+      <span>🃏 7-2 Bounty (€<span id="modal72Amt">0.20</span>)</span>
+    </label>
+    <div id="win72WinnerSelector" class="hidden" style="margin-top:8px;"><select id="win72WinnerSelect" style="width:100%;"></select></div>
+  </div>
+  <div style="display:flex; gap:8px; justify-content:flex-end;">
+    <button class="btn btn-fold" onclick="closeAwardModal()">Cancel</button>
+    <button class="btn btn-raise" onclick="confirmAwardPot()">Confirm</button>
+  </div>
+</div></div>
 
-<!-- STACK MODAL -->
-<div class="modal-backdrop" id="stackModal">
-  <div class="modal">
-    <h2 id="stackModalTitle">Manage Player</h2>
-    <div class="field" style="margin-bottom:10px;">
-      <label>Add Rebuy (€)</label>
-      <div style="display:flex; gap:6px;">
-        <input type="number" id="rebuyAmountInput" step="0.50" value="5.00" style="flex:1;" />
-        <button class="btn btn-raise" onclick="applyRebuy()">+ Rebuy</button>
-      </div>
-    </div>
-    <div class="field" style="margin-bottom:12px;">
-      <label>Set Stack Directly (€)</label>
-      <div style="display:flex; gap:6px;">
-        <input type="number" id="directStackInput" step="0.05" style="flex:1;" />
-        <button class="btn btn-call" onclick="applyDirectStack()">Set</button>
-      </div>
-    </div>
-    <div style="display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap;">
-      <button class="btn btn-allin" onclick="cashOutAndLeave()">Cash Out &amp; Leave</button>
-      <button class="btn btn-fold" onclick="closeStackModal()">Close</button>
-    </div>
+<div class="modal-backdrop" id="stackModal"><div class="modal">
+  <h2 id="stackModalTitle">Manage Player</h2>
+  <div style="background:var(--bg); padding:10px; border-radius:8px; border:1px solid var(--border); margin-bottom:16px;">
+    <h4>✍️ Handmatig Resultaat</h4>
+    <div class="field" style="margin-bottom:8px;"><label>Totale Buy-In (€)</label><input type="number" id="manualBuyinInput" step="0.05" min="0" style="width:100%;" /></div>
+    <div class="field" style="margin-bottom:8px;"><label>Totale Cash-Out (€)</label><input type="number" id="manualCashoutInput" step="0.05" min="0" style="width:100%;" /></div>
+    <button class="btn btn-raise" style="width:100%;" onclick="applyManualLedger()">Save Resultaat</button>
   </div>
-</div>
+  <h4>🎲 Live Beheer</h4>
+  <div class="field" style="margin-bottom:10px;"><label>Add Rebuy (€)</label><div style="display:flex; gap:6px;"><input type="number" id="rebuyAmountInput" step="0.50" value="5.00" style="flex:1;" /><button class="btn btn-raise" onclick="applyRebuy()">+</button></div></div>
+  <div class="field" style="margin-bottom:12px;"><label>Set Stack (€)</label><div style="display:flex; gap:6px;"><input type="number" id="directStackInput" step="0.05" style="flex:1;" /><button class="btn btn-call" onclick="applyDirectStack()">Set</button></div></div>
+  <div style="display:flex; justify-content:space-between; border-top:1px solid var(--border); padding-top:12px;">
+    <button class="btn btn-allin" onclick="cashOutAndLeave()">Leave</button><button class="btn btn-fold" onclick="closeStackModal()">Close</button>
+  </div>
+</div></div>
 
-<!-- CORRECTION MODAL -->
-<div class="modal-backdrop" id="correctionModal">
-  <div class="modal">
-    <h2>⚙️ Correct State</h2>
-    <div class="field" style="margin-bottom:10px;"><label>Pot Amount (€)</label><input type="number" id="corrPot" step="0.05" /></div>
-    <div class="field" style="margin-bottom:10px;"><label>Current Bet (€)</label><input type="number" id="corrBet" step="0.05" /></div>
-    <div class="field" style="margin-bottom:10px;">
-      <label>Street</label>
-      <select id="corrStreet">
-        <option value="PREFLOP">PREFLOP</option>
-        <option value="FLOP">FLOP</option>
-        <option value="TURN">TURN</option>
-        <option value="RIVER">RIVER</option>
-      </select>
-    </div>
-    <div class="field" style="margin-bottom:12px;"><label>Next to Act</label><select id="corrNextAct"></select></div>
-    <div style="display:flex; gap:8px; justify-content:flex-end;">
-      <button class="btn btn-fold" onclick="closeCorrectionModal()">Cancel</button>
-      <button class="btn btn-raise" onclick="applyCorrection()">Apply</button>
-    </div>
-  </div>
-</div>
+<div class="modal-backdrop" id="correctionModal"><div class="modal">
+  <h2>⚙️ Correct State</h2>
+  <div class="field" style="margin-bottom:10px;"><label>Pot (€)</label><input type="number" id="corrPot" step="0.05" /></div>
+  <div class="field" style="margin-bottom:10px;"><label>Current Bet (€)</label><input type="number" id="corrBet" step="0.05" /></div>
+  <div class="field" style="margin-bottom:10px;"><label>Street</label><select id="corrStreet"><option value="PREFLOP">PREFLOP</option><option value="FLOP">FLOP</option><option value="TURN">TURN</option><option value="RIVER">RIVER</option></select></div>
+  <div class="field" style="margin-bottom:12px;"><label>Next to Act</label><select id="corrNextAct"></select></div>
+  <div style="display:flex; gap:8px; justify-content:flex-end;"><button class="btn btn-fold" onclick="closeCorrectionModal()">Cancel</button><button class="btn btn-raise" onclick="applyCorrection()">Apply</button></div>
+</div></div>
 
-<!-- CONFIRM MODAL -->
-<div class="modal-backdrop" id="confirmModal">
-  <div class="modal">
-    <h2 id="confirmTitle">Confirm</h2>
-    <p id="confirmMsg" style="margin-bottom:16px; color:var(--muted);"></p>
-    <div style="display:flex; gap:8px; justify-content:flex-end;">
-      <button class="btn btn-fold" id="confirmNo">Cancel</button>
-      <button class="btn btn-allin" id="confirmYes">Confirm</button>
-    </div>
-  </div>
-</div>
+<div class="modal-backdrop" id="confirmModal"><div class="modal">
+  <h2 id="confirmTitle">Confirm</h2><p id="confirmMsg" style="margin-bottom:16px; color:var(--muted);"></p>
+  <div style="display:flex; gap:8px; justify-content:flex-end;"><button class="btn btn-fold" id="confirmNo">Cancel</button><button class="btn btn-allin" id="confirmYes">Confirm</button></div>
+</div></div>
 
 <div id="toastContainer"></div>
 
 <script>
-  const SK_STATE = 'pl_v10_state';
-  const SK_ALL = 'pl_v10_all';
-  const SK_UNDO = 'pl_v10_undo';
+  const SK_STATE = 'pl_v17_state';
+  const SK_ALL = 'pl_v17_all';
+  const SK_UNDO = 'pl_v17_undo';
+  const TURN_SECONDS = 30;
+
+  let chartInstance = null;
+  let timerInterval = null;
+  let timeLeft = TURN_SECONDS;
+  let isReadOnly = false;
+  let lastTurnId = null;
 
   let state = {
-    mode: 'PLH', baseSb: 0.05, baseBb: 0.10, defaultBuyin: 5.00, bounty72: 0.20,
-    players: [], dealerId: null, sbId: null, bbId: null, turnIndex: -1,
-    street: 'PREFLOP', pot: 0, currentBet: 0, minRaiseDiff: 0.10, actedThisStreet: [], handInProgress: false
+    mode: 'PLH', baseSb: 0.05, baseBb: 0.10, ante: 0, straddle: false, defaultBuyin: 5.00, bounty72: 0.20,
+    timerEnabled: false, players: [], dealerId: null, sbId: null, bbId: null, straddleId: null, turnIndex: -1,
+    street: 'PREFLOP', pot: 0, currentBet: 0, minRaiseDiff: 0.10, actedThisStreet: [], handInProgress: false,
+    handHistory: []
   };
 
   let undoStack = [];
   let selectedPlayerId = null;
 
   const esc = s => { const d = document.createElement('div'); d.textContent = String(s == null ? '' : s); return d.innerHTML; };
-  const rc = v => Math.round((Number(v) + Number.EPSILON) * 100) / 100;
+  const rc = v => { const num = Number(v); if (!Number.isFinite(num)) return 0; return Math.round((num + Number.EPSILON) * 100) / 100; };
   const f = v => '€' + rc(v).toFixed(2);
   const blinds = () => { const m = state.mode === 'PLO' ? 2 : 1; return { sb: rc(state.baseSb * m), bb: rc(state.baseBb * m) }; };
 
   function toast(msg, type = 'info') {
-    const c = document.getElementById('toastContainer'), el = document.createElement('div');
+    const c = document.getElementById('toastContainer'); if (!c) return;
+    const el = document.createElement('div');
     el.className = 'toast ' + type; el.textContent = msg; c.appendChild(el);
     setTimeout(() => el.classList.add('show'), 10);
     setTimeout(() => { el.classList.remove('show'); setTimeout(() => el.remove(), 250); }, 2800);
@@ -388,425 +399,705 @@
 
   function confirmMod(title, msg) {
     return new Promise(res => {
-      document.getElementById('confirmTitle').textContent = title;
-      document.getElementById('confirmMsg').textContent = msg;
-      document.getElementById('confirmModal').classList.add('open');
-      document.getElementById('confirmYes').onclick = () => { document.getElementById('confirmModal').classList.remove('open'); res(true); };
-      document.getElementById('confirmNo').onclick = () => { document.getElementById('confirmModal').classList.remove('open'); res(false); };
+      document.getElementById('confirmTitle').textContent = title; document.getElementById('confirmMsg').textContent = msg;
+      const backdrop = document.getElementById('confirmModal'); backdrop.classList.add('open');
+      document.getElementById('confirmYes').onclick = () => { backdrop.classList.remove('open'); res(true); };
+      document.getElementById('confirmNo').onclick = () => { backdrop.classList.remove('open'); res(false); };
     });
   }
 
   function save() {
+    if (isReadOnly) return;
     localStorage.setItem(SK_STATE, JSON.stringify(state));
     localStorage.setItem(SK_UNDO, JSON.stringify(undoStack));
   }
 
   function load() {
-    const r = localStorage.getItem(SK_STATE), ru = localStorage.getItem(SK_UNDO);
-    if (r) { try { state = Object.assign(state, JSON.parse(r)); } catch (e) {} }
-    if (ru) { try { undoStack = JSON.parse(ru); } catch (e) {} }
-    if (state.players.length === 0) {
+    const hash = window.location.hash;
+    if (hash && hash.startsWith('#state=')) {
+      try {
+        const decoded = JSON.parse(decodeURIComponent(atob(hash.substring(7))));
+        if (decoded && typeof decoded === 'object') {
+          state = Object.assign({}, state, decoded);
+          isReadOnly = true;
+          document.getElementById('addPlayerCard').classList.add('hidden');
+          document.getElementById('settingsCard').classList.add('hidden');
+          document.getElementById('btnCorrectState').classList.add('hidden');
+          document.querySelectorAll('.nav-tab[data-tab="tonight"], .nav-tab[data-tab="alltime"]').forEach(b => b.classList.add('hidden'));
+          toast('Read-Only Live View actief', 'info');
+        }
+      } catch (e) { toast('Ongeldige live-link', 'error'); }
+    }
+
+    if (!isReadOnly) {
+      const r = localStorage.getItem(SK_STATE), ru = localStorage.getItem(SK_UNDO);
+      if (r) { try { state = Object.assign({}, state, JSON.parse(r)); } catch (e) {} }
+      if (ru) { try { const p = JSON.parse(ru); if (Array.isArray(p)) undoStack = p; } catch (e) {} }
+    }
+
+    if (!Array.isArray(state.players) || state.players.length === 0) {
+      state.players = [];
       ['Alex', 'Sam', 'Jordan', 'Taylor'].forEach((n, i) => {
-        state.players.push({
-          id: 'p_' + Date.now() + '_' + i, name: n, stack: state.defaultBuyin, buyin: state.defaultBuyin,
-          cashedOut: 0, betThisStreet: 0, totalInHand: 0, folded: false, allIn: false, activeInHand: false, leftTable: false
-        });
+        state.players.push({ id: 'p_' + Date.now() + '_' + i, name: n, stack: state.defaultBuyin, buyin: state.defaultBuyin, cashedOut: 0, betThisStreet: 0, totalInHand: 0, folded: false, allIn: false, activeInHand: false, leftTable: false });
       });
     }
+    if (!Array.isArray(state.handHistory)) state.handHistory = [];
+
     document.getElementById('baseSbInput').value = state.baseSb;
     document.getElementById('baseBbInput').value = state.baseBb;
+    document.getElementById('anteInput').value = state.ante || 0;
+    document.getElementById('straddleSelect').value = state.straddle ? '1' : '0';
     document.getElementById('defaultBuyinInput').value = state.defaultBuyin;
     document.getElementById('newPlayerBuyin').value = state.defaultBuyin.toFixed(2);
     document.getElementById('bounty72Input').value = state.bounty72;
-    document.getElementById('undoBtn').disabled = undoStack.length === 0;
+    document.getElementById('timerToggle').checked = Boolean(state.timerEnabled);
+    document.getElementById('undoBtn').disabled = undoStack.length === 0 || isReadOnly;
+
     syncModeUI(); updateKnownPlayersDatalist(); renderAll();
   }
 
-  function pushUndo() {
-    undoStack.push(JSON.stringify(state));
-    if (undoStack.length > 40) undoStack.shift();
-    document.getElementById('undoBtn').disabled = false;
-    localStorage.setItem(SK_UNDO, JSON.stringify(undoStack));
-  }
-
+  function pushUndo() { if (isReadOnly) return; undoStack.push(JSON.stringify(state)); if (undoStack.length > 40) undoStack.shift(); document.getElementById('undoBtn').disabled = false; localStorage.setItem(SK_UNDO, JSON.stringify(undoStack)); }
   function undoLastAction() {
-    if (!undoStack.length) return;
-    state = JSON.parse(undoStack.pop());
-    document.getElementById('undoBtn').disabled = undoStack.length === 0;
-    save(); renderAll(); toast('Undone', 'info');
+    if (!undoStack.length || isReadOnly) return;
+    try { state = Object.assign({}, state, JSON.parse(undoStack.pop())); } catch (e) { return toast('Kon vorige stap niet herstellen', 'error'); }
+    document.getElementById('undoBtn').disabled = undoStack.length === 0; save(); renderAll(); toast('Undone', 'info');
   }
 
   function switchTab(tab) {
-    ['table', 'tonight', 'alltime'].forEach(t => {
-      document.getElementById('tab-' + t).classList.toggle('hidden', t !== tab);
-      document.querySelector(`.nav-tab[data-tab="${t}"]`).classList.toggle('active', t === tab);
-    });
-    if (tab === 'tonight') renderTonight();
-    if (tab === 'alltime') renderAllTime();
+    if (isReadOnly && tab !== 'table') return;
+    ['table', 'tonight', 'alltime'].forEach(t => { document.getElementById('tab-' + t).classList.toggle('hidden', t !== tab); document.querySelector(`.nav-tab[data-tab="${t}"]`).classList.toggle('active', t === tab); });
+    if (tab === 'tonight') { renderTonight(); renderHandHistory(); }
+    if (tab === 'alltime') { renderAllTime(); renderChart(); }
   }
 
   function syncModeUI() {
     const b = blinds(), badge = document.getElementById('headerModeBadge'), plhBtn = document.getElementById('modePLHBtn'), ploBtn = document.getElementById('modePLOBtn');
-    if (state.mode === 'PLO') {
-      badge.className = 'badge plo'; badge.textContent = `PLO (${f(b.sb)}/${f(b.bb)})`;
-      ploBtn.classList.add('active', 'plo'); plhBtn.classList.remove('active');
-    } else {
-      badge.className = 'badge'; badge.textContent = `PLH (${f(b.sb)}/${f(b.bb)})`;
-      plhBtn.classList.add('active'); ploBtn.classList.remove('active', 'plo');
-    }
+    if (state.mode === 'PLO') { badge.className = 'badge plo'; badge.textContent = `PLO (${f(b.sb)}/${f(b.bb)})`; ploBtn.classList.add('active', 'plo'); plhBtn.classList.remove('active'); }
+    else { badge.className = 'badge'; badge.textContent = `PLH (${f(b.sb)}/${f(b.bb)})`; plhBtn.classList.add('active'); ploBtn.classList.remove('active', 'plo'); }
   }
 
-  function setGameMode(m) { if (state.mode === m) return; pushUndo(); state.mode = m; syncModeUI(); save(); renderAll(); }
-  function updateStakes() { pushUndo(); state.baseSb = Math.max(0.01, rc(document.getElementById('baseSbInput').value || 0.05)); state.baseBb = Math.max(state.baseSb, rc(document.getElementById('baseBbInput').value || 0.10)); syncModeUI(); save(); renderAll(); }
-  function updateDefaultBuyin() { state.defaultBuyin = Math.max(0.10, rc(document.getElementById('defaultBuyinInput').value || 5.00)); document.getElementById('newPlayerBuyin').value = state.defaultBuyin.toFixed(2); save(); }
-  function updateBounty72() { state.bounty72 = Math.max(0, rc(document.getElementById('bounty72Input').value || 0)); save(); }
+  function setGameMode(m) { if (state.mode === m || isReadOnly) return; pushUndo(); state.mode = m; syncModeUI(); save(); renderAll(); }
+
+  function updateStakes() {
+    if (isReadOnly) return;
+    pushUndo();
+    state.baseSb = Math.max(0.01, rc(document.getElementById('baseSbInput').value || 0.05));
+    state.baseBb = Math.max(state.baseSb, rc(document.getElementById('baseBbInput').value || 0.10));
+    state.ante = Math.max(0, rc(document.getElementById('anteInput').value || 0));
+    state.straddle = document.getElementById('straddleSelect').value === '1';
+    document.getElementById('baseSbInput').value = state.baseSb;
+    document.getElementById('baseBbInput').value = state.baseBb;
+    document.getElementById('anteInput').value = state.ante;
+    syncModeUI(); save(); renderAll();
+  }
+
+  function updateDefaultBuyin() {
+    if (isReadOnly) return;
+    state.defaultBuyin = Math.max(0.10, rc(document.getElementById('defaultBuyinInput').value || 5.00));
+    document.getElementById('defaultBuyinInput').value = state.defaultBuyin;
+    document.getElementById('newPlayerBuyin').value = state.defaultBuyin.toFixed(2);
+    save(); renderPlayers();
+  }
+
+  function updateBounty72() {
+    if (isReadOnly) return;
+    state.bounty72 = Math.max(0, rc(document.getElementById('bounty72Input').value || 0));
+    document.getElementById('bounty72Input').value = state.bounty72;
+    save();
+  }
+
+  function toggleTimerSetting() {
+    if (isReadOnly) return;
+    state.timerEnabled = document.getElementById('timerToggle').checked;
+    lastTurnId = null;
+    save(); resetTurnTimer(); renderPlayers();
+  }
+
+  function resetTurnTimer() {
+    const cur = state.handInProgress && state.turnIndex >= 0 ? state.players[state.turnIndex] : null;
+    const curId = cur ? cur.id : null;
+    if (!state.timerEnabled || !state.handInProgress || !curId || isReadOnly) {
+      clearInterval(timerInterval); timerInterval = null; lastTurnId = null;
+      return;
+    }
+    if (lastTurnId === curId && timerInterval) return;
+
+    clearInterval(timerInterval);
+    lastTurnId = curId;
+    timeLeft = TURN_SECONDS;
+
+    timerInterval = setInterval(() => {
+      timeLeft -= 1;
+      const bar = document.getElementById('activeTurnTimer');
+      if (bar) bar.style.width = Math.max(0, (timeLeft / TURN_SECONDS) * 100) + '%';
+      if (timeLeft <= 0) {
+        clearInterval(timerInterval); timerInterval = null;
+        if (cur) toast(`Tijd op voor ${cur.name}`, 'info');
+      }
+    }, 1000);
+  }
 
   function getSeatedPlayers() { return state.players.filter(p => !p.leftTable); }
 
   function moveSeat(playerId, direction) {
+    if (isReadOnly) return;
     if (state.handInProgress) return toast('Change seat order between hands', 'error');
-    const seated = getSeatedPlayers(), pos = seated.findIndex(p => p.id === playerId);
+    const seated = getSeatedPlayers();
+    const pos = seated.findIndex(p => p.id === playerId);
     if (pos < 0 || seated.length < 2) return;
     const targetPos = (pos + direction + seated.length) % seated.length;
-    const movingPlayer = seated[pos], targetPlayer = seated[targetPos];
-    const idxA = state.players.findIndex(p => p.id === movingPlayer.id), idxB = state.players.findIndex(p => p.id === targetPlayer.id);
+    const idxA = state.players.findIndex(p => p.id === seated[pos].id);
+    const idxB = state.players.findIndex(p => p.id === seated[targetPos].id);
     if (idxA < 0 || idxB < 0) return;
+
     pushUndo();
     const temp = state.players[idxA]; state.players[idxA] = state.players[idxB]; state.players[idxB] = temp;
-    save(); renderAll(); toast(`Seat updated`, 'info');
+    save(); renderAll(); toast(`Seat updated (${temp.name} ↔ ${state.players[idxA].name})`, 'info');
   }
 
   function addPlayerMidSession() {
+    if (isReadOnly) return;
     const nameIn = document.getElementById('newPlayerName'), buyinIn = document.getElementById('newPlayerBuyin');
-    const nm = nameIn.value.trim(); if (!nm) return toast('Enter a player name', 'error');
+    const nm = nameIn.value.trim();
+    if (!nm) return toast('Enter a player name', 'error');
     const bi = Math.max(0.05, rc(buyinIn.value || state.defaultBuyin));
+
     pushUndo();
     const existing = state.players.find(p => p.name.toLowerCase() === nm.toLowerCase());
     if (existing) {
       if (!existing.leftTable) { undoStack.pop(); return toast(`${existing.name} is already at the table`, 'error'); }
-      existing.leftTable = false; existing.stack = rc(existing.stack + bi); existing.buyin = rc(existing.buyin + bi); existing.activeInHand = false; existing.folded = true;
+      existing.leftTable = false; existing.stack = rc(existing.stack + bi); existing.buyin = rc(existing.buyin + bi);
+      existing.activeInHand = false; existing.folded = true; existing.allIn = false;
     } else {
-      state.players.push({ id: 'p_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6), name: nm, stack: bi, buyin: bi, cashedOut: 0, betThisStreet: 0, totalInHand: 0, folded: state.handInProgress, allIn: false, activeInHand: false, leftTable: false });
+      state.players.push({
+        id: 'p_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+        name: nm, stack: bi, buyin: bi, cashedOut: 0, betThisStreet: 0, totalInHand: 0,
+        folded: state.handInProgress, allIn: false, activeInHand: false, leftTable: false
+      });
     }
     nameIn.value = ''; updateKnownPlayersDatalist(); save(); renderAll(); toast(`${nm} added (${f(bi)})`, 'success');
   }
 
   function quickRebuy(id) {
-    const p = state.players.find(x => x.id === id); if (!p || p.leftTable) return;
-    pushUndo(); p.stack = rc(p.stack + state.defaultBuyin); p.buyin = rc(p.buyin + state.defaultBuyin);
+    if (isReadOnly) return;
+    const p = state.players.find(x => x.id === id);
+    if (!p || p.leftTable) return;
+    pushUndo();
+    p.stack = rc(p.stack + state.defaultBuyin); p.buyin = rc(p.buyin + state.defaultBuyin);
     save(); renderAll(); toast(`${p.name} +${f(state.defaultBuyin)}`, 'success');
   }
 
   async function quickCashOut(id) {
-    const p = state.players.find(x => x.id === id); if (!p || p.leftTable) return;
+    if (isReadOnly) return;
+    const p = state.players.find(x => x.id === id);
+    if (!p || p.leftTable) return;
     if (state.handInProgress && p.activeInHand && !p.folded) return toast('Finish or fold hand before leaving', 'error');
-    const ok = await confirmMod('Cash Out', `${p.name} leaves with ${f(p.stack)}?`); if (!ok) return;
+    const ok = await confirmMod('Cash Out', `${p.name} leaves with ${f(p.stack)}?`);
+    if (!ok) return;
     pushUndo();
-    p.cashedOut = rc(p.cashedOut + p.stack); p.stack = 0; p.betThisStreet = 0; p.activeInHand = false; p.folded = true; p.leftTable = true;
+    p.cashedOut = rc(p.cashedOut + p.stack); p.stack = 0; p.betThisStreet = 0; p.totalInHand = 0;
+    p.allIn = false; p.activeInHand = false; p.folded = true; p.leftTable = true;
     save(); renderAll(); toast(`${p.name} cashed out`, 'success');
   }
 
   async function resetSession() {
-    const ok = await confirmMod('Reset Session', 'Clear table and Tonight ledger? All-Time stays saved.'); if (!ok) return;
+    if (isReadOnly) return;
+    const ok = await confirmMod('Reset Session', 'Clear table and Tonight ledger? All-Time stays saved.');
+    if (!ok) return;
     pushUndo();
-    state.players = []; state.pot = 0; state.handInProgress = false; state.turnIndex = -1; state.dealerId = null; state.sbId = null; state.bbId = null; state.street = 'PREFLOP'; state.currentBet = 0; state.actedThisStreet = [];
+    state.players = []; state.pot = 0; state.handInProgress = false; state.turnIndex = -1;
+    state.dealerId = null; state.sbId = null; state.bbId = null; state.straddleId = null;
+    state.street = 'PREFLOP'; state.currentBet = 0; state.actedThisStreet = []; state.handHistory = [];
+    lastTurnId = null;
     save(); renderAll(); switchTab('table'); toast('Session reset', 'success');
   }
 
   function startNewHand() {
-    if (state.handInProgress) return toast('Hand already in progress', 'error');
+    if (isReadOnly) return;
+    if (state.handInProgress) return toast('Hand already in progress — award pot first', 'error');
     const eligible = getSeatedPlayers().filter(p => p.stack > 0);
     if (eligible.length < 2) return toast('Need at least 2 players with chips', 'error');
+
     pushUndo();
     const b = blinds();
+
     state.players.forEach(p => {
       p.betThisStreet = 0; p.totalInHand = 0; p.allIn = false;
-      if (!p.leftTable && p.stack > 0) { p.folded = false; p.activeInHand = true; } else { p.folded = true; p.activeInHand = false; }
+      if (!p.leftTable && p.stack > 0) { p.folded = false; p.activeInHand = true; }
+      else { p.folded = true; p.activeInHand = false; }
     });
+
     const active = state.players.filter(p => p.activeInHand);
     const prevDealerIdx = state.dealerId ? active.findIndex(p => p.id === state.dealerId) : -1;
     const nextDealerIdx = prevDealerIdx < 0 ? 0 : (prevDealerIdx + 1) % active.length;
     state.dealerId = active[nextDealerIdx].id;
-    const sbIdx = active.length === 2 ? nextDealerIdx : (nextDealerIdx + 1) % active.length, bbIdx = (sbIdx + 1) % active.length;
-    state.sbId = active[sbIdx].id; state.bbId = active[bbIdx].id;
-    postBlind(active[sbIdx], b.sb); postBlind(active[bbIdx], b.bb);
-    
-    state.street = 'PREFLOP'; state.pot = rc(active.reduce((sum, p) => sum + p.totalInHand, 0));
+
+    const sbIdx = active.length === 2 ? nextDealerIdx : (nextDealerIdx + 1) % active.length;
+    const bbIdx = (sbIdx + 1) % active.length;
+    state.sbId = active[sbIdx].id; state.bbId = active[bbIdx].id; state.straddleId = null;
+
+    if (state.ante > 0) active.forEach(p => postAnte(p, state.ante));
+    postBlind(active[sbIdx], b.sb);
+    postBlind(active[bbIdx], b.bb);
+
+    state.street = 'PREFLOP';
     state.currentBet = Math.max(active[sbIdx].betThisStreet, active[bbIdx].betThisStreet);
-    state.minRaiseDiff = b.bb; state.actedThisStreet = []; state.handInProgress = true;
-    
+    state.minRaiseDiff = b.bb;
+    state.actedThisStreet = [];
+    state.handInProgress = true;
+
     if (active[sbIdx].allIn) state.actedThisStreet.push(active[sbIdx].id);
     if (active[bbIdx].allIn) state.actedThisStreet.push(active[bbIdx].id);
-    
-    const firstPos = (bbIdx + 1) % active.length;
+
+    let firstPos = (bbIdx + 1) % active.length;
+    if (state.straddle && active.length >= 3) {
+      const straddler = active[firstPos];
+      const straddleAmt = rc(b.bb * 2);
+      if (straddler && !straddler.folded && !straddler.allIn && straddler.stack > b.bb) {
+        const addAmt = Math.min(straddler.stack, straddleAmt);
+        straddler.stack = rc(straddler.stack - addAmt);
+        straddler.betThisStreet = rc(addAmt);
+        straddler.totalInHand = rc(straddler.totalInHand + addAmt);
+        if (straddler.stack === 0) straddler.allIn = true;
+        state.straddleId = straddler.id;
+        state.currentBet = Math.max(state.currentBet, straddler.betThisStreet);
+        state.minRaiseDiff = straddleAmt;
+        firstPos = (firstPos + 1) % active.length;
+      }
+    }
+
+    state.pot = rc(active.reduce((sum, p) => sum + p.totalInHand, 0));
+    lastTurnId = null;
+
     state.turnIndex = -1;
     for (let i = 0; i < active.length; i++) {
       const cand = active[(firstPos + i) % active.length];
       if (!cand.folded && !cand.allIn) { state.turnIndex = state.players.findIndex(p => p.id === cand.id); break; }
     }
-    checkStreetOrHandProgress(true); save(); renderAll();
+
+    checkStreetOrHandProgress(true);
+    save(); renderAll();
+  }
+
+  function startBombPot() {
+    if (isReadOnly) return;
+    if (state.handInProgress) return toast('Hand already in progress — award pot first', 'error');
+    const eligible = getSeatedPlayers().filter(p => p.stack > 0);
+    if (eligible.length < 2) return toast('Need at least 2 players with chips', 'error');
+
+    pushUndo();
+    const b = blinds();
+    const bombAmt = state.ante > 0 ? state.ante : b.bb;
+
+    state.players.forEach(p => {
+      p.betThisStreet = 0; p.totalInHand = 0; p.allIn = false;
+      if (!p.leftTable && p.stack > 0) { p.folded = false; p.activeInHand = true; postAnte(p, bombAmt); }
+      else { p.folded = true; p.activeInHand = false; }
+    });
+
+    const active = state.players.filter(p => p.activeInHand);
+    const prevDealerIdx = state.dealerId ? active.findIndex(p => p.id === state.dealerId) : -1;
+    const nextDealerIdx = prevDealerIdx < 0 ? 0 : (prevDealerIdx + 1) % active.length;
+    state.dealerId = active[nextDealerIdx].id; state.sbId = null; state.bbId = null; state.straddleId = null;
+
+    state.street = 'FLOP';
+    state.pot = rc(active.reduce((sum, p) => sum + p.totalInHand, 0));
+    state.currentBet = 0; state.minRaiseDiff = b.bb; state.actedThisStreet = []; state.handInProgress = true;
+    lastTurnId = null;
+
+    const firstPos = (nextDealerIdx + 1) % active.length;
+    state.turnIndex = -1;
+    for (let i = 0; i < active.length; i++) {
+      const cand = active[(firstPos + i) % active.length];
+      if (!cand.folded && !cand.allIn) { state.turnIndex = state.players.findIndex(p => p.id === cand.id); break; }
+    }
+
+    checkStreetOrHandProgress(true);
+    save(); renderAll(); toast(`💣 Bomb Pot gestart (${f(bombAmt)} p.p.)`, 'info');
+  }
+
+  function postAnte(player, amount) {
+    const actual = Math.min(player.stack, amount);
+    player.stack = rc(player.stack - actual); player.totalInHand = rc(player.totalInHand + actual);
+    if (player.stack === 0) player.allIn = true;
   }
 
   function postBlind(player, amount) {
     const actual = Math.min(player.stack, amount);
-    player.stack = rc(player.stack - actual); player.betThisStreet = rc(actual); player.totalInHand = rc(actual);
+    player.stack = rc(player.stack - actual); player.betThisStreet = rc(player.betThisStreet + actual);
+    player.totalInHand = rc(player.totalInHand + actual);
     if (player.stack === 0) player.allIn = true;
   }
 
   function calculateMaxRaiseTo(player) {
     if (!player) return 0;
-    const toCall = Math.max(0, rc(state.currentBet - player.betThisStreet)), potAfterCall = rc(state.pot + toCall);
-    return Math.min(rc(player.betThisStreet + toCall + potAfterCall), rc(player.betThisStreet + player.stack));
+    const toCall = Math.max(0, rc(state.currentBet - player.betThisStreet));
+    const potAfterCall = rc(state.pot + toCall);
+    const maxPotRaiseTotal = rc(player.betThisStreet + toCall + potAfterCall);
+    const maxStackTotal = rc(player.betThisStreet + player.stack);
+    return Math.min(maxPotRaiseTotal, maxStackTotal);
   }
 
   function handleAction(type, customTotalBet = null) {
-    if (!state.handInProgress || state.turnIndex < 0) return;
+    if (isReadOnly || !state.handInProgress || state.turnIndex < 0) return;
     const player = state.players[state.turnIndex];
     if (!player || player.folded || player.allIn || !player.activeInHand) return;
+
     pushUndo();
-    const toCall = Math.max(0, rc(state.currentBet - player.betThisStreet)), maxAllowed = calculateMaxRaiseTo(player);
-    
-    if (type === 'fold') { player.folded = true; if (!state.actedThisStreet.includes(player.id)) state.actedThisStreet.push(player.id); } 
-    else if (type === 'call') {
+    const toCall = Math.max(0, rc(state.currentBet - player.betThisStreet));
+    const maxAllowed = calculateMaxRaiseTo(player);
+
+    if (type === 'fold') {
+      player.folded = true;
+      if (!state.actedThisStreet.includes(player.id)) state.actedThisStreet.push(player.id);
+    } else if (type === 'call') {
       const pay = Math.min(player.stack, toCall);
-      player.stack = rc(player.stack - pay); player.betThisStreet = rc(player.betThisStreet + pay); player.totalInHand = rc(player.totalInHand + pay); state.pot = rc(state.pot + pay);
+      player.stack = rc(player.stack - pay); player.betThisStreet = rc(player.betThisStreet + pay);
+      player.totalInHand = rc(player.totalInHand + pay); state.pot = rc(state.pot + pay);
       if (player.stack === 0) player.allIn = true;
       if (!state.actedThisStreet.includes(player.id)) state.actedThisStreet.push(player.id);
-    } else if (type === 'pot') { applyBetOrRaise(player, maxAllowed); } 
-    else if (type === 'allin') {
+    } else if (type === 'pot') {
+      applyBetOrRaise(player, maxAllowed);
+    } else if (type === 'allin') {
       const allInTotal = rc(player.betThisStreet + player.stack);
-      if (allInTotal > maxAllowed + 0.001) { toast(`Pot-limit cap is ${f(maxAllowed)} — capped`, 'info'); applyBetOrRaise(player, maxAllowed); } 
-      else { applyBetOrRaise(player, allInTotal); }
-    } else if (type === 'custom') { applyBetOrRaise(player, customTotalBet); }
-    checkStreetOrHandProgress(false); save(); renderAll();
+      if (allInTotal > maxAllowed + 0.001) {
+        toast(`Pot-limit cap is ${f(maxAllowed)} — capped to pot`, 'info');
+        applyBetOrRaise(player, maxAllowed);
+      } else {
+        applyBetOrRaise(player, allInTotal);
+      }
+    } else if (type === 'custom') {
+      applyBetOrRaise(player, customTotalBet);
+    }
+
+    checkStreetOrHandProgress(false);
+    save(); renderAll();
   }
 
   function handleCustomRaise() {
-    if (!state.handInProgress || state.turnIndex < 0) return;
-    const player = state.players[state.turnIndex]; if (!player) return;
+    if (isReadOnly || !state.handInProgress || state.turnIndex < 0) return;
+    const player = state.players[state.turnIndex];
+    if (!player) return;
+
     const val = rc(document.getElementById('customBetInput').value);
-    if (!val || val <= 0) return toast('Enter valid bet/raise', 'error');
-    const toCall = Math.max(0, rc(state.currentBet - player.betThisStreet)), callTarget = rc(player.betThisStreet + toCall);
-    const maxAllowed = calculateMaxRaiseTo(player), minRaiseTo = Math.min(maxAllowed, rc(state.currentBet + state.minRaiseDiff)), playerAllInTotal = rc(player.betThisStreet + player.stack);
+    if (!val || val <= 0) return toast('Enter a valid bet/raise total', 'error');
+
+    const toCall = Math.max(0, rc(state.currentBet - player.betThisStreet));
+    const callTarget = rc(player.betThisStreet + toCall);
+    const maxAllowed = calculateMaxRaiseTo(player);
+    const minRaiseTo = Math.min(maxAllowed, rc(state.currentBet + state.minRaiseDiff));
+    const playerAllInTotal = rc(player.betThisStreet + player.stack);
 
     if (val <= callTarget + 0.001 && toCall > 0) return handleAction('call');
     if (state.currentBet === 0 && val > 0 && val <= maxAllowed + 0.001) return handleAction('custom', val);
     if (val > maxAllowed + 0.001) return toast(`Max pot bet is ${f(maxAllowed)}`, 'error');
+
     const isShortAllIn = Math.abs(val - playerAllInTotal) < 0.001 && val < minRaiseTo - 0.001;
-    if (val < minRaiseTo - 0.001 && !isShortAllIn) return toast(`Min raise to ${f(minRaiseTo)}`, 'error');
-    if (state.actedThisStreet.includes(player.id) && val > state.currentBet + 0.001) return toast('Action not reopened', 'error');
+    if (val < minRaiseTo - 0.001 && !isShortAllIn) return toast(`Minimum raise to ${f(minRaiseTo)}`, 'error');
+    if (state.actedThisStreet.includes(player.id) && val > state.currentBet + 0.001) {
+      return toast('Raise is smaller than last raise — action not reopened', 'error');
+    }
+
     handleAction('custom', val);
   }
 
   function applyBetOrRaise(player, targetTotalBet) {
     const needed = rc(targetTotalBet - player.betThisStreet);
-    if (needed <= 0) { if (!state.actedThisStreet.includes(player.id)) state.actedThisStreet.push(player.id); return; }
-    const actualAdd = Math.min(player.stack, needed), newTotalBet = rc(player.betThisStreet + actualAdd);
+    if (needed <= 0) {
+      if (!state.actedThisStreet.includes(player.id)) state.actedThisStreet.push(player.id);
+      return;
+    }
+
+    const actualAdd = Math.min(player.stack, needed);
+    const newTotalBet = rc(player.betThisStreet + actualAdd);
+
     if (newTotalBet > state.currentBet + 0.001) {
       const diff = rc(newTotalBet - state.currentBet);
-      if (diff >= state.minRaiseDiff - 0.001) { state.minRaiseDiff = diff; state.currentBet = newTotalBet; state.actedThisStreet = [player.id]; } 
-      else { state.currentBet = newTotalBet; if (!state.actedThisStreet.includes(player.id)) state.actedThisStreet.push(player.id); }
-    } else { if (!state.actedThisStreet.includes(player.id)) state.actedThisStreet.push(player.id); }
-    player.stack = rc(player.stack - actualAdd); player.betThisStreet = newTotalBet; player.totalInHand = rc(player.totalInHand + actualAdd); state.pot = rc(state.pot + actualAdd);
+      if (diff >= state.minRaiseDiff - 0.001) {
+        state.minRaiseDiff = diff;
+        state.currentBet = newTotalBet;
+        state.actedThisStreet = [player.id];
+      } else {
+        state.currentBet = Math.max(state.currentBet, newTotalBet);
+        if (!state.actedThisStreet.includes(player.id)) state.actedThisStreet.push(player.id);
+      }
+    } else {
+      if (!state.actedThisStreet.includes(player.id)) state.actedThisStreet.push(player.id);
+    }
+
+    player.stack = rc(player.stack - actualAdd); player.betThisStreet = newTotalBet;
+    player.totalInHand = rc(player.totalInHand + actualAdd); state.pot = rc(state.pot + actualAdd);
     if (player.stack === 0) player.allIn = true;
+  }
+
+  function recordHandSummary(winnersText, amountWon) {
+    state.handHistory.unshift({
+      time: new Date().toLocaleTimeString('nl-BE', { hour: '2-digit', minute: '2-digit' }),
+      street: state.street, winners: winnersText, amount: rc(amountWon)
+    });
+    if (state.handHistory.length > 50) state.handHistory.pop();
   }
 
   function checkStreetOrHandProgress(justDealt) {
     const contenders = state.players.filter(p => p.activeInHand && !p.folded);
+
     if (contenders.length === 1) {
-      contenders[0].stack = rc(contenders[0].stack + state.pot); toast(`${contenders[0].name} wins ${f(state.pot)}`, 'success');
-      state.pot = 0; state.currentBet = 0; state.handInProgress = false; state.turnIndex = -1; return;
+      const wonAmt = state.pot;
+      contenders[0].stack = rc(contenders[0].stack + wonAmt);
+      recordHandSummary(contenders[0].name, wonAmt);
+      toast(`${contenders[0].name} wins ${f(wonAmt)}`, 'success');
+      state.players.forEach(p => { p.betThisStreet = 0; p.totalInHand = 0; p.allIn = false; p.activeInHand = false; });
+      state.pot = 0; state.currentBet = 0; state.straddleId = null; state.handInProgress = false; state.turnIndex = -1;
+      lastTurnId = null;
+      return;
     }
-    if (contenders.length === 0) { state.pot = 0; state.currentBet = 0; state.handInProgress = false; state.turnIndex = -1; return; }
+    if (contenders.length === 0) {
+      state.pot = 0; state.currentBet = 0; state.straddleId = null; state.handInProgress = false; state.turnIndex = -1;
+      lastTurnId = null;
+      return;
+    }
+
     const canAct = contenders.filter(p => !p.allIn);
     if (canAct.length <= 1 && !justDealt) {
-      const onlyActor = canAct[0], needsCall = onlyActor && onlyActor.betThisStreet < state.currentBet - 0.001 && !state.actedThisStreet.includes(onlyActor.id);
+      const onlyActor = canAct[0];
+      const needsCall = onlyActor && onlyActor.betThisStreet < state.currentBet - 0.001 && !state.actedThisStreet.includes(onlyActor.id);
       if (!needsCall) { advanceToNextStreetOrShowdown(); return; }
     }
+
     const roundComplete = canAct.every(p => Math.abs(p.betThisStreet - state.currentBet) < 0.001 && state.actedThisStreet.includes(p.id));
     if (roundComplete && !justDealt) { advanceToNextStreetOrShowdown(); return; }
+
     const cur = state.players[state.turnIndex];
-    if (!cur || !cur.activeInHand || cur.folded || cur.allIn) advanceTurn();
-    else if (!justDealt) advanceTurn();
+    if (!cur || !cur.activeInHand || cur.folded || cur.allIn || !justDealt) advanceTurn();
   }
 
   function advanceTurn() {
-    const len = state.players.length; if (len === 0) { state.turnIndex = -1; return; }
+    const len = state.players.length;
+    if (len === 0) { state.turnIndex = -1; return; }
     let idx = state.turnIndex < 0 ? 0 : (state.turnIndex + 1) % len;
     for (let i = 0; i < len; i++) {
-      const cand = state.players[idx]; if (cand.activeInHand && !cand.folded && !cand.allIn) { state.turnIndex = idx; return; }
+      const cand = state.players[idx];
+      if (cand.activeInHand && !cand.folded && !cand.allIn) { state.turnIndex = idx; return; }
       idx = (idx + 1) % len;
     }
     state.turnIndex = -1;
   }
 
   function advanceToNextStreetOrShowdown() {
-    const streets = ['PREFLOP', 'FLOP', 'TURN', 'RIVER'], curIdx = streets.indexOf(state.street), b = blinds();
+    const streets = ['PREFLOP', 'FLOP', 'TURN', 'RIVER'];
+    const curIdx = streets.indexOf(state.street);
+    const b = blinds();
+
     state.players.forEach(p => { p.betThisStreet = 0; });
     state.currentBet = 0; state.minRaiseDiff = b.bb; state.actedThisStreet = [];
-    const active = state.players.filter(p => p.activeInHand), canAct = active.filter(p => !p.folded && !p.allIn);
-    if (curIdx >= streets.length - 1 || canAct.length <= 1) { state.turnIndex = -1; toast('Betting complete — award pot', 'info'); return; }
+
+    const active = state.players.filter(p => p.activeInHand);
+    const canAct = active.filter(p => !p.folded && !p.allIn);
+
+    if (curIdx >= streets.length - 1 || canAct.length <= 1) {
+      state.turnIndex = -1; toast('Betting complete — award pot', 'info'); return;
+    }
+
     state.street = streets[curIdx + 1];
-    const dIdx = active.findIndex(p => p.id === state.dealerId), startPos = (dIdx + 1) % active.length;
+    const dIdx = active.findIndex(p => p.id === state.dealerId);
+    const startPos = (dIdx + 1) % active.length;
     state.turnIndex = -1;
+
     for (let i = 0; i < active.length; i++) {
-      const cand = active[(startPos + i) % active.length]; if (!cand.folded && !cand.allIn) { state.turnIndex = state.players.findIndex(p => p.id === cand.id); break; }
+      const cand = active[(startPos + i) % active.length];
+      if (!cand.folded && !cand.allIn) { state.turnIndex = state.players.findIndex(p => p.id === cand.id); break; }
     }
   }
 
-  function updateBetFromSlider() { document.getElementById('customBetInput').value = rc(document.getElementById('betSlider').value).toFixed(2); renderAll(); }
-  function updateSliderFromInput() { const sl = document.getElementById('betSlider'); const v = rc(document.getElementById('customBetInput').value); if (!Number.isNaN(v)) sl.value = Math.min(rc(sl.max), Math.max(rc(sl.min), v)); renderAll(); }
-  
-  function setFractionPot(frac) {
-    if (!state.handInProgress || state.turnIndex < 0) return;
-    const player = state.players[state.turnIndex]; if (!player) return;
-    const toCall = Math.max(0, rc(state.currentBet - player.betThisStreet)), potAfterCall = rc(state.pot + toCall);
-    const raiseAdd = rc(potAfterCall * frac), targetTotal = rc(player.betThisStreet + toCall + raiseAdd), maxAllowed = calculateMaxRaiseTo(player);
-    const finalTotal = Math.min(maxAllowed, Math.max(0.05, targetTotal));
-    document.getElementById('customBetInput').value = finalTotal.toFixed(2); updateSliderFromInput();
+  function updateBetFromSlider() {
+    document.getElementById('customBetInput').value = rc(document.getElementById('betSlider').value).toFixed(2);
+  }
+
+  function updateSliderFromInput() {
+    const slider = document.getElementById('betSlider');
+    const maxV = rc(slider.max), minV = rc(slider.min);
+    let v = rc(document.getElementById('customBetInput').value);
+    if (Number.isNaN(v)) v = minV;
+    slider.value = Math.min(maxV, Math.max(minV, v));
+  }
+
+  function setQuickBet(mode) {
+    if (isReadOnly || !state.handInProgress || state.turnIndex < 0) return;
+    const player = state.players[state.turnIndex];
+    if (!player) return;
+
+    const maxAllowed = calculateMaxRaiseTo(player);
+    const minRaiseTo = Math.min(maxAllowed, rc(state.currentBet + state.minRaiseDiff));
+    const baseUnit = Math.max(state.currentBet, blinds().bb);
+
+    let target = minRaiseTo;
+    if (mode === '2.5x') target = rc(baseUnit * 2.5);
+    else if (mode === '3x') target = rc(baseUnit * 3);
+    else if (mode === 'pot') target = maxAllowed;
+
+    const clamped = Math.min(maxAllowed, Math.max(minRaiseTo, target));
+    document.getElementById('customBetInput').value = clamped.toFixed(2);
+    updateSliderFromInput();
   }
 
   function computeSidePots() {
-    const contributors = state.players.filter(p => p.activeInHand && p.totalInHand > 0); if (contributors.length === 0) return [];
-    const levels = [...new Set(contributors.map(p => p.totalInHand))].sort((a, b) => a - b), pots = []; let prevLevel = 0;
+    const contributors = state.players.filter(p => p.activeInHand && p.totalInHand > 0);
+    if (contributors.length === 0) return [];
+    const levels = [...new Set(contributors.map(p => p.totalInHand))].sort((a, b) => a - b);
+    const pots = [];
+    let prevLevel = 0;
+
     for (const lvl of levels) {
-      const slice = rc(lvl - prevLevel); if (slice <= 0) continue;
-      const inSlice = contributors.filter(p => p.totalInHand >= lvl), amount = rc(slice * inSlice.length), eligiblePlayers = inSlice.filter(p => !p.folded);
-      if (amount > 0 && eligiblePlayers.length > 0) pots.push({ amount, eligiblePlayers });
+      const slice = rc(lvl - prevLevel);
+      if (slice <= 0) continue;
+      const inSlice = contributors.filter(p => p.totalInHand >= lvl);
+      const amount = rc(slice * inSlice.length);
+      const eligible = inSlice.filter(p => !p.folded);
+      if (amount > 0 && eligible.length > 0) {
+        pots.push({ amount, eligibleIds: eligible.map(p => p.id), eligibleNames: eligible.map(p => p.name) });
+      }
       prevLevel = lvl;
     }
-    return pots;
+    return pots.length <= 1 ? [] : pots;
   }
 
   function openAwardModal() {
+    if (isReadOnly) return;
     if (state.pot <= 0) return toast('Pot is €0.00', 'error');
-    document.getElementById('modalPotTotal').textContent = f(state.pot); document.getElementById('modal72Amt').textContent = rc(state.bounty72).toFixed(2);
-    document.getElementById('win72Checkbox').checked = false; document.getElementById('win72WinnerSelector').classList.add('hidden');
+    document.getElementById('modalPotTotal').textContent = f(state.pot);
+    document.getElementById('modal72Amt').textContent = rc(state.bounty72).toFixed(2);
+    document.getElementById('win72Checkbox').checked = false;
+    document.getElementById('win72WinnerSelector').classList.add('hidden');
+    document.getElementById('splitTypeSelect').value = 'single';
 
-    const pots = computeSidePots(), hasSidePots = pots.length > 1;
-    document.getElementById('splitTypeContainer').style.display = hasSidePots ? 'none' : 'block';
-    document.getElementById('awardPlayersContainer').style.display = hasSidePots ? 'none' : 'block';
-    document.getElementById('sidePotsAwardContainer').style.display = hasSidePots ? 'block' : 'none';
+    const win72Sel = document.getElementById('win72WinnerSelect');
+    win72Sel.innerHTML = getSeatedPlayers().map(p => `<option value="${esc(p.id)}">${esc(p.name)} (${f(p.stack)})</option>`).join('');
 
-    if (hasSidePots) {
-      document.getElementById('sidePotsAwardContainer').innerHTML = pots.map((pot, i) => {
-        const options = pot.eligiblePlayers.map(p => `<option value="${esc(p.id)}">${esc(p.name)}</option>`).join('');
-        return `
-          <div class="field" style="margin-bottom: 8px;">
-            <label>${i === 0 ? 'Main Pot' : 'Side Pot ' + i} (${f(pot.amount)})</label>
-            <select class="side-pot-winner" data-pot-index="${i}" data-amount="${pot.amount}" onchange="toggleWin72Selector()">
-              <option value="split">-- Split Evenly --</option>
-              ${options}
-            </select>
-          </div>
-        `;
-      }).join('');
-    } else {
-      document.getElementById('splitTypeSelect').value = 'single';
-      renderAwardPlayers();
-    }
+    renderAwardPlayers();
     document.getElementById('awardModal').classList.add('open');
   }
 
   function closeAwardModal() { document.getElementById('awardModal').classList.remove('open'); }
 
   function toggleWin72Selector() {
-    const checked = document.getElementById('win72Checkbox').checked;
-    document.getElementById('win72WinnerSelector').classList.toggle('hidden', !checked);
-    if (!checked) return;
-
-    let winnerIds = new Set();
-    const hasSidePots = document.getElementById('sidePotsAwardContainer').style.display === 'block';
-    if (hasSidePots) {
-      document.querySelectorAll('.side-pot-winner').forEach(sel => { if (sel.value !== 'split') winnerIds.add(sel.value); });
-    } else {
-      const splitType = document.getElementById('splitTypeSelect').value;
-      if (splitType === 'single') { const w = document.getElementById('singleWinnerSelect').value; if (w) winnerIds.add(w); } 
-      else { document.querySelectorAll('.split-winner-select').forEach(s => winnerIds.add(s.value)); }
-    }
-    document.getElementById('win72WinnerSelect').innerHTML = [...winnerIds].map(id => {
-      const p = state.players.find(x => x.id === id); return p ? `<option value="${esc(p.id)}">${esc(p.name)}</option>` : '';
-    }).join('');
+    document.getElementById('win72WinnerSelector').classList.toggle('hidden', !document.getElementById('win72Checkbox').checked);
   }
 
   function renderAwardPlayers() {
-    const splitType = document.getElementById('splitTypeSelect').value, container = document.getElementById('awardPlayersContainer');
-    const contenders = state.players.filter(p => p.activeInHand && !p.folded), candidates = contenders.length > 0 ? contenders : getSeatedPlayers();
-    
-    if (splitType === 'single') {
-      container.innerHTML = `<div class="field"><label>Winner</label><select id="singleWinnerSelect" onchange="toggleWin72Selector()">${candidates.map(p => `<option value="${esc(p.id)}">${esc(p.name)} (${f(p.stack)})</option>`).join('')}</select></div>`;
-      if (document.getElementById('win72Checkbox').checked) toggleWin72Selector();
+    const sidePots = computeSidePots();
+    const splitContainer = document.getElementById('splitTypeContainer');
+    const container = document.getElementById('awardPlayersContainer');
+    const sideContainer = document.getElementById('sidePotsAwardContainer');
+    const contenders = state.players.filter(p => p.activeInHand && !p.folded);
+    const candidates = contenders.length > 0 ? contenders : getSeatedPlayers();
+
+    if (sidePots.length > 0) {
+      splitContainer.classList.add('hidden');
+      container.innerHTML = '';
+      sideContainer.innerHTML = sidePots.map((sp, idx) => {
+        const eligiblePlayers = state.players.filter(p => sp.eligibleIds.includes(p.id));
+        const pool = eligiblePlayers.length > 0 ? eligiblePlayers : candidates;
+        const label = idx === 0 ? `Main Pot (${f(sp.amount)})` : `Side Pot ${idx} (${f(sp.amount)})`;
+        return `<div class="sidepot-box"><div class="field"><label>${esc(label)} — ${esc(sp.eligibleNames.join(', '))}</label><select class="sidepot-winner-select" data-amount="${sp.amount}">${pool.map(p => `<option value="${esc(p.id)}">${esc(p.name)} (${f(p.stack)})</option>`).join('')}</select></div></div>`;
+      }).join('');
       return;
     }
-    const needed = splitType === 'even' ? candidates.length : 2, count = Math.max(2, needed);
+
+    splitContainer.classList.remove('hidden');
+    sideContainer.innerHTML = '';
+
+    const splitType = document.getElementById('splitTypeSelect').value;
+    if (splitType === 'single') {
+      container.innerHTML = `<div class="field"><label>Winner</label><select id="singleWinnerSelect">${candidates.map(p => `<option value="${esc(p.id)}">${esc(p.name)} (${f(p.stack)})</option>`).join('')}</select></div>`;
+      return;
+    }
+
+    const count = Math.max(2, splitType === 'even' ? candidates.length : 2);
     let html = `<div class="field"><label>Select ${count} winners (in order)</label>`;
     for (let i = 0; i < count; i++) {
-      html += `<div class="winner-item"><span>#${i + 1}</span><select class="split-winner-select" style="flex:1;" onchange="toggleWin72Selector()">${candidates.map((p, idx) => `<option value="${esc(p.id)}" ${idx === i ? 'selected' : ''}>${esc(p.name)}</option>`).join('')}</select></div>`;
+      html += `<div class="winner-item"><span>#${i + 1}</span><select class="split-winner-select" style="flex:1;">${candidates.map((p, idx) => `<option value="${esc(p.id)}" ${idx === i ? 'selected' : ''}>${esc(p.name)}</option>`).join('')}</select></div>`;
     }
-    html += `</div>`; container.innerHTML = html;
-    if (document.getElementById('win72Checkbox').checked) toggleWin72Selector();
+    container.innerHTML = html + `</div>`;
   }
 
   function confirmAwardPot() {
-    pushUndo(); const totalPot = state.pot;
-    const hasSidePots = document.getElementById('sidePotsAwardContainer').style.display === 'block';
-    
-    if (hasSidePots) {
-      const selects = document.querySelectorAll('.side-pot-winner'), pots = computeSidePots();
-      selects.forEach(sel => {
-        const potIdx = parseInt(sel.dataset.potIndex), potAmt = rc(sel.dataset.amount), val = sel.value, pot = pots[potIdx];
-        if (val === 'split') {
-          const share = rc(potAmt / pot.eligiblePlayers.length); let rem = potAmt;
-          pot.eligiblePlayers.forEach((p, i) => {
-            const amt = i === pot.eligiblePlayers.length - 1 ? rem : share;
-            rem = rc(rem - amt);
-            const realP = state.players.find(x => x.id === p.id); if (realP) realP.stack = rc(realP.stack + amt);
-          });
-        } else {
-          const winner = state.players.find(x => x.id === val); if (winner) winner.stack = rc(winner.stack + potAmt);
-        }
+    if (isReadOnly) return;
+    pushUndo();
+    const totalPot = state.pot;
+    const sidePots = computeSidePots();
+    const shares = [];
+
+    if (sidePots.length > 0) {
+      const sels = [...document.querySelectorAll('.sidepot-winner-select')];
+      let allocated = 0;
+      sels.forEach((sel, i) => {
+        const amt = i === sels.length - 1 ? rc(totalPot - allocated) : rc(sel.dataset.amount);
+        allocated = rc(allocated + amt);
+        shares.push({ id: sel.value, amt });
       });
     } else {
-      const splitType = document.getElementById('splitTypeSelect').value, shares = [];
+      const splitType = document.getElementById('splitTypeSelect').value;
       if (splitType === 'single') {
-        const wid = document.getElementById('singleWinnerSelect').value; shares.push({ id: wid, amt: totalPot });
+        shares.push({ id: document.getElementById('singleWinnerSelect').value, amt: totalPot });
       } else {
-        const sels = [...document.querySelectorAll('.split-winner-select')], ids = sels.map(s => s.value);
-        if (new Set(ids).size !== ids.length) { undoStack.pop(); return toast('Pick distinct players', 'error'); }
+        const sels = [...document.querySelectorAll('.split-winner-select')];
+        const ids = sels.map(s => s.value);
+        if (new Set(ids).size !== ids.length) { undoStack.pop(); return toast('Pick distinct players for split', 'error'); }
         if (splitType === 'even') {
-          const each = rc(totalPot / ids.length); let rem = totalPot;
+          const each = rc(totalPot / ids.length);
+          let rem = totalPot;
           ids.forEach((id, idx) => { const part = idx === ids.length - 1 ? rem : each; rem = rc(rem - part); shares.push({ id, amt: part }); });
         } else if (splitType === '3_1') {
-          const first = rc(totalPot * 0.75); shares.push({ id: ids[0], amt: first }, { id: ids[1], amt: rc(totalPot - first) });
+          const first = rc(totalPot * 0.75);
+          shares.push({ id: ids[0], amt: first }, { id: ids[1], amt: rc(totalPot - first) });
         } else if (splitType === '2_1') {
-          const first = rc(totalPot * (2 / 3)); shares.push({ id: ids[0], amt: first }, { id: ids[1], amt: rc(totalPot - first) });
+          const first = rc(totalPot * (2 / 3));
+          shares.push({ id: ids[0], amt: first }, { id: ids[1], amt: rc(totalPot - first) });
         }
       }
-      shares.forEach(s => { const p = state.players.find(x => x.id === s.id); if (p) p.stack = rc(p.stack + s.amt); });
     }
 
+    const winnerNames = [];
+    shares.forEach(s => {
+      const p = state.players.find(x => x.id === s.id);
+      if (p) { p.stack = rc(p.stack + s.amt); winnerNames.push(`${p.name} (${f(s.amt)})`); }
+    });
+
     let bountyMsg = '';
-    const bountyChecked = document.getElementById('win72Checkbox').checked, bountyAmt = rc(document.getElementById('bounty72Input').value || state.bounty72);
+    const bountyChecked = document.getElementById('win72Checkbox').checked;
+    const bountyAmt = rc(document.getElementById('bounty72Input').value || state.bounty72);
     if (bountyChecked && bountyAmt > 0) {
-      const bWinId = document.getElementById('win72WinnerSelect').value, bWinner = state.players.find(x => x.id === bWinId);
+      const bWinner = state.players.find(x => x.id === document.getElementById('win72WinnerSelect').value);
       if (bWinner) {
         let collected = 0;
-        getSeatedPlayers().forEach(p => { if (p.id !== bWinner.id && p.stack > 0) { const take = Math.min(p.stack, bountyAmt); p.stack = rc(p.stack - take); collected = rc(collected + take); } });
+        getSeatedPlayers().forEach(p => {
+          if (p.id !== bWinner.id && p.stack > 0) {
+            const take = Math.min(p.stack, bountyAmt);
+            p.stack = rc(p.stack - take); collected = rc(collected + take);
+          }
+        });
         bWinner.stack = rc(bWinner.stack + collected);
         if (collected > 0) bountyMsg = ` · 7-2 bounty ${f(collected)} to ${bWinner.name}`;
       }
     }
 
+    recordHandSummary(winnerNames.join(', '), totalPot);
     state.players.forEach(p => { p.betThisStreet = 0; p.totalInHand = 0; p.allIn = false; p.activeInHand = false; });
-    state.pot = 0; state.currentBet = 0; state.actedThisStreet = []; state.turnIndex = -1; state.handInProgress = false;
-    
+    state.pot = 0; state.currentBet = 0; state.straddleId = null; state.actedThisStreet = []; state.turnIndex = -1; state.handInProgress = false;
+    lastTurnId = null;
+
     closeAwardModal(); save(); renderAll(); toast(`Awarded ${f(totalPot)}${bountyMsg}`, 'success');
   }
 
   function openStackModal(pid) {
-    const p = state.players.find(x => x.id === pid); if (!p) return;
+    if (isReadOnly) return;
+    const p = state.players.find(x => x.id === pid);
+    if (!p) return;
     selectedPlayerId = pid;
+    const outVal = p.leftTable ? p.cashedOut : rc(p.cashedOut + p.stack);
     document.getElementById('stackModalTitle').textContent = `${p.name} (${f(p.stack)})`;
+    document.getElementById('manualBuyinInput').value = p.buyin.toFixed(2);
+    document.getElementById('manualCashoutInput').value = outVal.toFixed(2);
     document.getElementById('rebuyAmountInput').value = state.defaultBuyin.toFixed(2);
     document.getElementById('directStackInput').value = p.stack.toFixed(2);
     document.getElementById('stackModal').classList.add('open');
@@ -814,17 +1105,41 @@
 
   function closeStackModal() { selectedPlayerId = null; document.getElementById('stackModal').classList.remove('open'); }
 
+  function applyManualLedger() {
+    if (isReadOnly) return;
+    const p = state.players.find(x => x.id === selectedPlayerId);
+    if (!p) return;
+    if (state.handInProgress && p.activeInHand && !p.folded) return toast('Finish or fold hand before manual ledger update', 'error');
+    const bi = Math.max(0, rc(document.getElementById('manualBuyinInput').value));
+    const co = Math.max(0, rc(document.getElementById('manualCashoutInput').value));
+
+    pushUndo();
+    p.buyin = bi; p.cashedOut = co; p.stack = 0; p.betThisStreet = 0; p.totalInHand = 0;
+    p.allIn = false; p.activeInHand = false; p.folded = true; p.leftTable = true;
+
+    closeStackModal(); save(); renderAll();
+    if (!document.getElementById('tab-tonight').classList.contains('hidden')) renderTonight();
+    toast(`Handmatig resultaat opgeslagen voor ${p.name}`, 'success');
+  }
+
   function applyRebuy() {
-    const p = state.players.find(x => x.id === selectedPlayerId); if (!p) return;
+    if (isReadOnly) return;
+    const p = state.players.find(x => x.id === selectedPlayerId);
+    if (!p) return;
     const amt = Math.max(0.05, rc(document.getElementById('rebuyAmountInput').value));
-    pushUndo(); p.stack = rc(p.stack + amt); p.buyin = rc(p.buyin + amt);
+    pushUndo();
+    p.stack = rc(p.stack + amt); p.buyin = rc(p.buyin + amt);
     closeStackModal(); save(); renderAll(); toast(`${p.name} rebuy +${f(amt)}`, 'success');
   }
 
   function applyDirectStack() {
-    const p = state.players.find(x => x.id === selectedPlayerId); if (!p) return;
+    if (isReadOnly) return;
+    const p = state.players.find(x => x.id === selectedPlayerId);
+    if (!p) return;
     const nextStack = Math.max(0, rc(document.getElementById('directStackInput').value));
-    pushUndo(); const diff = rc(nextStack - p.stack); if (diff > 0) p.buyin = rc(p.buyin + diff);
+    pushUndo();
+    const diff = rc(nextStack - p.stack);
+    if (diff > 0) p.buyin = rc(p.buyin + diff);
     p.stack = nextStack; p.allIn = p.stack === 0 && p.activeInHand && !p.folded;
     closeStackModal(); save(); renderAll(); toast(`${p.name} stack set to ${f(nextStack)}`, 'success');
   }
@@ -832,10 +1147,15 @@
   function cashOutAndLeave() { const pid = selectedPlayerId; closeStackModal(); if (pid) quickCashOut(pid); }
 
   function openCorrectionModal() {
-    document.getElementById('corrPot').value = state.pot.toFixed(2); document.getElementById('corrBet').value = state.currentBet.toFixed(2); document.getElementById('corrStreet').value = state.street;
-    const sel = document.getElementById('corrNextAct'), seated = getSeatedPlayers();
-    sel.innerHTML = `<option value="-1">None / Pause</option>` + seated.map(p => {
-      const realIdx = state.players.findIndex(x => x.id === p.id); return `<option value="${realIdx}" ${realIdx === state.turnIndex ? 'selected' : ''}>${esc(p.name)}</option>`;
+    if (isReadOnly) return;
+    document.getElementById('corrPot').value = state.pot.toFixed(2);
+    document.getElementById('corrBet').value = state.currentBet.toFixed(2);
+    document.getElementById('corrStreet').value = state.street;
+
+    const sel = document.getElementById('corrNextAct');
+    sel.innerHTML = `<option value="-1">None / Pause</option>` + getSeatedPlayers().map(p => {
+      const realIdx = state.players.findIndex(x => x.id === p.id);
+      return `<option value="${realIdx}" ${realIdx === state.turnIndex ? 'selected' : ''}>${esc(p.name)}</option>`;
     }).join('');
     document.getElementById('correctionModal').classList.add('open');
   }
@@ -843,97 +1163,242 @@
   function closeCorrectionModal() { document.getElementById('correctionModal').classList.remove('open'); }
 
   function applyCorrection() {
-    pushUndo(); state.pot = Math.max(0, rc(document.getElementById('corrPot').value)); state.currentBet = Math.max(0, rc(document.getElementById('corrBet').value));
-    state.street = document.getElementById('corrStreet').value; state.turnIndex = Number(document.getElementById('corrNextAct').value);
+    if (isReadOnly) return;
+    pushUndo();
+    state.pot = Math.max(0, rc(document.getElementById('corrPot').value));
+    state.currentBet = Math.max(0, rc(document.getElementById('corrBet').value));
+    state.street = document.getElementById('corrStreet').value;
+    state.turnIndex = Number(document.getElementById('corrNextAct').value);
     state.handInProgress = state.pot > 0 || state.turnIndex >= 0;
+    lastTurnId = null;
     closeCorrectionModal(); save(); renderAll(); toast('State updated', 'success');
   }
 
   function renderTonight() {
     const tbody = document.getElementById('tonightTableBody');
-    if (state.players.length === 0) { tbody.innerHTML = `<tr><td colspan="5" style="color:var(--muted);">No players.</td></tr>`; return; }
+    if (state.players.length === 0) {
+      tbody.innerHTML = `<tr><td colspan="5" style="color:var(--muted);">No players in session.</td></tr>`; return;
+    }
     tbody.innerHTML = state.players.map(p => {
-      const outVal = p.leftTable ? p.cashedOut : rc(p.cashedOut + p.stack), net = rc(outVal - p.buyin), cls = net > 0 ? 'pos' : net < 0 ? 'neg' : '', status = p.leftTable ? 'Left' : (p.stack > 0 ? 'Seated' : 'Broke');
+      const outVal = p.leftTable ? p.cashedOut : rc(p.cashedOut + p.stack);
+      const net = rc(outVal - p.buyin);
+      const cls = net > 0 ? 'pos' : net < 0 ? 'neg' : '';
+      const status = p.leftTable ? 'Left' : (p.stack > 0 ? 'Seated' : 'Broke');
       return `<tr><td><strong>${esc(p.name)}</strong></td><td>${status}</td><td>${f(p.buyin)}</td><td>${f(outVal)}</td><td class="${cls}">${net >= 0 ? '+' : ''}${f(net)}</td></tr>`;
     }).join('');
   }
 
+  function renderHandHistory() {
+    const el = document.getElementById('handHistoryList');
+    if (!el) return;
+    if (!state.handHistory || state.handHistory.length === 0) { el.textContent = 'Nog geen handen gespeeld.'; return; }
+    el.innerHTML = state.handHistory.map((h, i) => `
+      <div class="history-item"><strong>#${state.handHistory.length - i}</strong> · ${esc(h.time)} · <span style="color:var(--accent);">${esc(h.street)}</span> — <strong>${esc(h.winners)}</strong> (${f(h.amount)})</div>
+    `).join('');
+  }
+
+  async function shareResults() {
+    if (state.players.length === 0) return toast('Geen spelers om te delen', 'error');
+    const lines = state.players.map(p => {
+      const outVal = p.leftTable ? p.cashedOut : rc(p.cashedOut + p.stack);
+      const net = rc(outVal - p.buyin);
+      return `${p.name}: In ${f(p.buyin)} | Out ${f(outVal)} | ${net >= 0 ? '+' : ''}${f(net)}`;
+    });
+    const text = `♠️ Poker Tonight (${state.mode})\n` + lines.join('\n');
+
+    if (navigator.share) {
+      try { await navigator.share({ title: 'Poker Tonight', text }); return toast('Uitslag gedeeld', 'success'); }
+      catch (e) { if (e && e.name === 'AbortError') return; }
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      try { await navigator.clipboard.writeText(text); return toast('Uitslag gekopieerd naar klembord', 'success'); } catch (e) {}
+    }
+    toast('Kon niet automatisch delen', 'error');
+  }
+
+  async function shareLiveTable() {
+    try {
+      const compact = Object.assign({}, state, { handHistory: state.handHistory.slice(0, 10) });
+      const encoded = btoa(encodeURIComponent(JSON.stringify(compact)));
+      const url = `${window.location.origin}${window.location.pathname}#state=${encoded}`;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(url); return toast('Live read-only link gekopieerd', 'success');
+      }
+      if (navigator.share) {
+        await navigator.share({ title: 'Poker Live Table', url }); return toast('Live link gedeeld', 'success');
+      }
+      toast('Kopieer de link uit de adresbalk', 'info');
+    } catch (e) { toast('Kon live link niet maken', 'error'); }
+  }
+
   function loadAllTimeStore() {
-    const raw = localStorage.getItem(SK_ALL); if (!raw) return { players: {}, sessions: [] };
-    try { const parsed = JSON.parse(raw); return { players: parsed.players || {}, sessions: parsed.sessions || [] }; } catch (e) { return { players: {}, sessions: [] }; }
+    const raw = localStorage.getItem(SK_ALL);
+    if (!raw) return { players: {}, sessions: [] };
+    try {
+      const parsed = JSON.parse(raw);
+      return { players: parsed.players || {}, sessions: parsed.sessions || [] };
+    } catch (e) { return { players: {}, sessions: [] }; }
   }
 
   function saveSessionToAllTime() {
-    if (state.handInProgress) return toast('Finish hand first', 'error');
-    if (state.players.length === 0) return toast('No data to save', 'error');
-    const store = loadAllTimeStore(), sessionEntries = state.players.map(p => {
-      const outVal = p.leftTable ? p.cashedOut : rc(p.cashedOut + p.stack), net = rc(outVal - p.buyin), prev = store.players[p.name] || { nights: 0, inAmt: 0, outAmt: 0, net: 0 };
-      store.players[p.name] = { nights: prev.nights + 1, inAmt: rc(prev.inAmt + p.buyin), outAmt: rc(prev.outAmt + outVal), net: rc(prev.net + net) };
+    if (isReadOnly) return;
+    if (state.handInProgress) return toast('Finish current hand before saving session', 'error');
+    if (state.players.length === 0) return toast('No session data to save', 'error');
+
+    const store = loadAllTimeStore();
+    const sessionEntries = state.players.map(p => {
+      const outVal = p.leftTable ? p.cashedOut : rc(p.cashedOut + p.stack);
+      const net = rc(outVal - p.buyin);
+      const prev = store.players[p.name] || { nights: 0, inAmt: 0, outAmt: 0, net: 0 };
+      store.players[p.name] = {
+        nights: prev.nights + 1, inAmt: rc(prev.inAmt + p.buyin),
+        outAmt: rc(prev.outAmt + outVal), net: rc(prev.net + net)
+      };
       return { name: p.name, buyin: p.buyin, out: outVal, net };
     });
-    store.sessions.unshift({ date: new Date().toLocaleString('nl-BE', { dateStyle: 'short', timeStyle: 'short' }), mode: state.mode, entries: sessionEntries });
+
+    store.sessions.unshift({
+      date: new Date().toLocaleString('nl-BE', { dateStyle: 'short', timeStyle: 'short' }),
+      mode: state.mode, entries: sessionEntries
+    });
     if (store.sessions.length > 30) store.sessions.pop();
-    localStorage.setItem(SK_ALL, JSON.stringify(store)); updateKnownPlayersDatalist(); renderAllTime(); toast('Saved!', 'success');
+
+    localStorage.setItem(SK_ALL, JSON.stringify(store));
+    updateKnownPlayersDatalist(); renderAllTime(); renderChart(); toast('Saved to All-Time', 'success');
+  }
+
+  function openProfileModal(name) {
+    const store = loadAllTimeStore();
+    const d = store.players[name];
+    if (!d) return;
+    const avgNet = d.nights > 0 ? rc(d.net / d.nights) : 0;
+    const roi = d.inAmt > 0 ? ((d.net / d.inAmt) * 100).toFixed(1) : '0.0';
+    document.getElementById('profileName').textContent = `♠️ ${name}`;
+    document.getElementById('profileStats').innerHTML = `
+      <div><strong>Avonden gespeeld:</strong> ${d.nights}</div>
+      <div><strong>Totale inleg:</strong> ${f(d.inAmt)}</div>
+      <div><strong>Totale cash-out:</strong> ${f(d.outAmt)}</div>
+      <div><strong>Totaal netto:</strong> <span class="${d.net >= 0 ? 'pos' : 'neg'}">${d.net >= 0 ? '+' : ''}${f(d.net)}</span></div>
+      <div><strong>Gemiddeld per avond:</strong> ${avgNet >= 0 ? '+' : ''}${f(avgNet)}</div>
+      <div><strong>ROI:</strong> ${roi}%</div>
+    `;
+    document.getElementById('profileModal').classList.add('open');
   }
 
   function renderAllTime() {
-    const store = loadAllTimeStore(), tbody = document.getElementById('allTimeTableBody'), histEl = document.getElementById('sessionHistoryList');
+    const store = loadAllTimeStore();
+    const tbody = document.getElementById('allTimeTableBody');
+    const histEl = document.getElementById('sessionHistoryList');
+
     const names = Object.keys(store.players).sort((a, b) => store.players[b].net - store.players[a].net);
-    if (names.length === 0) tbody.innerHTML = `<tr><td colspan="5" style="color:var(--muted);">No records.</td></tr>`;
-    else tbody.innerHTML = names.map(name => {
-      const d = store.players[name], cls = d.net > 0 ? 'pos' : d.net < 0 ? 'neg' : '';
-      return `<tr><td><strong>${esc(name)}</strong></td><td>${d.nights}</td><td>${f(d.inAmt)}</td><td>${f(d.outAmt)}</td><td class="${cls}">${d.net >= 0 ? '+' : ''}${f(d.net)}</td></tr>`;
-    }).join('');
-    if (store.sessions.length === 0) histEl.textContent = 'No sessions yet.';
-    else histEl.innerHTML = store.sessions.map(s => `<div class="history-item"><strong>${esc(s.date)}</strong> · <span style="color:var(--accent);">${esc(s.mode)}</span><br/>${s.entries.map(e => `${esc(e.name)} (${e.net >= 0 ? '+' : ''}${f(e.net)})`).join(', ')}</div>`).join('');
+    if (names.length === 0) {
+      tbody.innerHTML = `<tr><td colspan="5" style="color:var(--muted);">No all-time records yet.</td></tr>`;
+    } else {
+      tbody.innerHTML = names.map(name => {
+        const d = store.players[name];
+        const cls = d.net > 0 ? 'pos' : d.net < 0 ? 'neg' : '';
+        return `<tr class="clickable" onclick="openProfileModal('${esc(name)}')"><td><strong>${esc(name)}</strong></td><td>${d.nights}</td><td>${f(d.inAmt)}</td><td>${f(d.outAmt)}</td><td class="${cls}">${d.net >= 0 ? '+' : ''}${f(d.net)}</td></tr>`;
+      }).join('');
+    }
+
+    if (store.sessions.length === 0) {
+      histEl.textContent = 'No sessions yet.';
+    } else {
+      histEl.innerHTML = store.sessions.map(s => {
+        const summary = s.entries.map(e => `${esc(e.name)} (${e.net >= 0 ? '+' : ''}${f(e.net)})`).join(', ');
+        return `<div class="history-item"><strong>${esc(s.date)}</strong> · <span style="color:var(--accent);">${esc(s.mode)}</span><br/>${summary}</div>`;
+      }).join('');
+    }
+  }
+
+  function renderChart() {
+    const canvas = document.getElementById('historyChart');
+    if (!canvas || typeof Chart === 'undefined') return;
+    const store = loadAllTimeStore();
+    const chronological = [...store.sessions].reverse();
+    const labels = chronological.map((s, idx) => s.date || `#${idx + 1}`);
+    const playerNames = Object.keys(store.players);
+    const palette = ['#38bdf8', '#22c55e', '#f59e0b', '#a855f7', '#ef4444', '#ec4899'];
+
+    const datasets = playerNames.map((name, idx) => {
+      let running = 0;
+      const points = chronological.map(sess => {
+        const found = (sess.entries || []).find(e => e.name === name);
+        running = rc(running + (found ? found.net : 0));
+        return running;
+      });
+      const color = palette[idx % palette.length];
+      return { label: name, data: points, borderColor: color, backgroundColor: color, tension: 0.25, fill: false };
+    });
+
+    if (chartInstance) chartInstance.destroy();
+    chartInstance = new Chart(canvas.getContext('2d'), {
+      type: 'line',
+      data: { labels, datasets },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        plugins: { legend: { labels: { color: '#f8fafc' } } },
+        scales: {
+          x: { ticks: { color: '#94a3b8' }, grid: { color: 'rgba(148,163,184,0.15)' } },
+          y: { ticks: { color: '#94a3b8' }, grid: { color: 'rgba(148,163,184,0.15)' } }
+        }
+      }
+    });
   }
 
   function exportAllTimeCSV() {
-    const store = loadAllTimeStore(), rows = [['Player', 'Nights', 'In', 'Out', 'Net']];
-    Object.keys(store.players).forEach(name => { const d = store.players[name]; rows.push([name, d.nights, d.inAmt.toFixed(2), d.outAmt.toFixed(2), d.net.toFixed(2)]); });
+    const store = loadAllTimeStore();
+    const rows = [['Player', 'Nights', 'In', 'Out', 'Net']];
+    Object.keys(store.players).forEach(name => {
+      const d = store.players[name];
+      rows.push([name, d.nights, d.inAmt.toFixed(2), d.outAmt.toFixed(2), d.net.toFixed(2)]);
+    });
     const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
-    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' }), url = URL.createObjectURL(blob), a = document.createElement('a');
-    a.href = url; a.download = 'pot-limit-alltime.csv'; a.click(); URL.revokeObjectURL(url); toast('CSV exported', 'success');
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a'); a.href = url; a.download = 'pot-limit-alltime.csv'; a.click();
+    URL.revokeObjectURL(url); toast('CSV exported', 'success');
   }
 
   function exportBackupJSON() {
     const payload = { version: 1, exportedAt: new Date().toISOString(), allTime: loadAllTimeStore(), activeState: state };
-    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' }), url = URL.createObjectURL(blob), a = document.createElement('a');
-    a.href = url; a.download = `pot-limit-backup-${new Date().toISOString().slice(0, 10)}.json`; a.click();
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a'); a.href = url; a.download = `pot-limit-backup-${new Date().toISOString().slice(0, 10)}.json`; a.click();
     URL.revokeObjectURL(url); toast('JSON backup downloaded', 'success');
   }
 
   function importBackupJSON() { document.getElementById('jsonRestoreInput').click(); }
 
   async function handleRestoreFile(event) {
-    const file = event.target.files && event.target.files[0]; event.target.value = ''; if (!file) return;
+    const file = event.target.files && event.target.files[0];
+    event.target.value = '';
+    if (!file) return;
     try {
-      const text = await file.text(), parsed = JSON.parse(text);
-      if (!parsed || typeof parsed !== 'object' || !parsed.allTime || typeof parsed.allTime !== 'object') return toast('Invalid backup JSON format', 'error');
-      const ok = await confirmMod('Restore Backup', 'Overwrite current data with this JSON backup?'); if (!ok) return;
-
-      const cleanAll = { players: parsed.allTime.players && typeof parsed.allTime.players === 'object' ? parsed.allTime.players : {}, sessions: Array.isArray(parsed.allTime.sessions) ? parsed.allTime.sessions : [] };
-      localStorage.setItem(SK_ALL, JSON.stringify(cleanAll));
-      
-      if (parsed.activeState) {
-        state = Object.assign({}, state, parsed.activeState);
-        localStorage.setItem(SK_STATE, JSON.stringify(state));
-        undoStack = []; localStorage.setItem(SK_UNDO, JSON.stringify(undoStack));
-        load();
-      } else {
-        updateKnownPlayersDatalist(); renderAllTime();
+      const parsed = JSON.parse(await file.text());
+      if (!parsed || typeof parsed !== 'object' || !parsed.allTime || typeof parsed.allTime !== 'object') {
+        return toast('Invalid backup JSON format', 'error');
       }
-      toast('Data restored from JSON', 'success');
+      const ok = await confirmMod('Restore Backup', 'Overwrite All-Time data with this JSON backup?');
+      if (!ok) return;
+      const cleanAll = {
+        players: parsed.allTime.players && typeof parsed.allTime.players === 'object' ? parsed.allTime.players : {},
+        sessions: Array.isArray(parsed.allTime.sessions) ? parsed.allTime.sessions : []
+      };
+      localStorage.setItem(SK_ALL, JSON.stringify(cleanAll));
+      updateKnownPlayersDatalist(); renderAllTime(); renderChart(); toast('All-Time restored from JSON', 'success');
     } catch (e) { toast('Could not read JSON file', 'error'); }
   }
 
   async function clearAllTimeData() {
-    const ok = await confirmMod('Clear All-Time', 'Delete all All-Time stats and session history?'); if (!ok) return;
-    localStorage.removeItem(SK_ALL); renderAllTime(); toast('All-Time cleared', 'success');
+    const ok = await confirmMod('Clear All-Time', 'Delete all All-Time stats and session history?');
+    if (!ok) return;
+    localStorage.removeItem(SK_ALL); renderAllTime(); renderChart(); toast('All-Time cleared', 'success');
   }
 
   function updateKnownPlayersDatalist() {
-    const store = loadAllTimeStore(), set = new Set([...Object.keys(store.players), ...state.players.map(p => p.name)]);
+    const store = loadAllTimeStore();
+    const set = new Set([...Object.keys(store.players), ...state.players.map(p => p.name)]);
     document.getElementById('knownPlayersList').innerHTML = [...set].map(n => `<option value="${esc(n)}"></option>`).join('');
   }
 
@@ -944,74 +1409,135 @@
   }
 
   function renderPlayers() {
-    const layer = document.getElementById('playersGrid'), seated = getSeatedPlayers();
+    const layer = document.getElementById('playersGrid');
+    const seated = getSeatedPlayers();
     if (seated.length === 0) { layer.innerHTML = ''; return; }
-    const canReorder = !state.handInProgress && seated.length >= 2;
+    const canReorder = !state.handInProgress && seated.length >= 2 && !isReadOnly;
+
     layer.innerHTML = seated.map((p, idx) => {
-      const realIdx = state.players.findIndex(x => x.id === p.id), coords = getSeatCoords(idx, seated.length);
-      const isTurn = state.handInProgress && realIdx === state.turnIndex, outVal = rc(p.cashedOut + p.stack), net = rc(outVal - p.buyin), netCls = net > 0 ? 'pos' : net < 0 ? 'neg' : '';
+      const realIdx = state.players.findIndex(x => x.id === p.id);
+      const coords = getSeatCoords(idx, seated.length);
+      const isTurn = state.handInProgress && realIdx === state.turnIndex;
+      const outVal = rc(p.cashedOut + p.stack);
+      const net = rc(outVal - p.buyin);
+      const netCls = net > 0 ? 'pos' : net < 0 ? 'neg' : '';
+
       const badges = [];
       if (p.id === state.dealerId) badges.push(`<span class="p-badge b-dealer">D</span>`);
       if (p.id === state.sbId) badges.push(`<span class="p-badge b-sb">SB</span>`);
       if (p.id === state.bbId) badges.push(`<span class="p-badge b-bb">BB</span>`);
+      if (p.id === state.straddleId) badges.push(`<span class="p-badge b-straddle">ST</span>`);
       if (p.allIn) badges.push(`<span class="p-badge b-allin">AI</span>`);
+
       const classes = ['player-card'];
       if (isTurn) classes.push('active-turn');
       if (p.folded && state.handInProgress) classes.push('folded');
       if (p.stack === 0 && !p.allIn) classes.push('sitting-out');
-      const moveRow = canReorder ? `<div class="p-seat-move"><button class="p-move-btn" onclick="moveSeat('${esc(p.id)}', -1)">◀</button><button class="p-move-btn" onclick="moveSeat('${esc(p.id)}', 1)">▶</button></div>` : '';
-      return `<div class="${classes.join(' ')}" style="left:${coords.x.toFixed(1)}%; top:${coords.y.toFixed(1)}%;">
+
+      const moveRow = canReorder
+        ? `<div class="p-seat-move"><button class="p-move-btn" onclick="moveSeat('${esc(p.id)}', -1)" title="Move Seat Left">◀</button><button class="p-move-btn" onclick="moveSeat('${esc(p.id)}', 1)" title="Move Seat Right">▶</button></div>`
+        : '';
+
+      const actionsRow = isReadOnly
+        ? ''
+        : `<div class="p-actions"><button class="p-mini-btn" onclick="openStackModal('${esc(p.id)}')" title="Manage Stack">Stack</button><button class="p-mini-btn btn-quick-rebuy" onclick="quickRebuy('${esc(p.id)}')" title="Quick Rebuy +${f(state.defaultBuyin)}">+</button><button class="p-mini-btn btn-quick-out" onclick="quickCashOut('${esc(p.id)}')" title="Cash Out">Out</button></div>`;
+
+      const timerBar = (isTurn && state.timerEnabled && !isReadOnly)
+        ? `<div class="p-timer" id="activeTurnTimer" style="width:${Math.max(0, (timeLeft / TURN_SECONDS) * 100)}%;"></div>`
+        : '';
+
+      return `
+        <div class="${classes.join(' ')}" style="left:${coords.x.toFixed(1)}%; top:${coords.y.toFixed(1)}%;">
           <div class="p-seat-num">S${idx + 1}</div>
           <div class="p-header"><span class="p-name" title="${esc(p.name)}">${esc(p.name)}</span><div class="p-badges">${badges.join('')}</div></div>
           <div class="p-stack">${f(p.stack)}</div>
           <div class="p-bet">${p.betThisStreet > 0 ? 'Bet ' + f(p.betThisStreet) : ''}</div>
           <div class="p-net"><span class="${netCls}">${net >= 0 ? '+' : ''}${f(net)}</span></div>
-          ${moveRow}
-          <div class="p-actions">
-            <button class="p-mini-btn" onclick="openStackModal('${esc(p.id)}')">Stack</button>
-            <button class="p-mini-btn btn-quick-rebuy" onclick="quickRebuy('${esc(p.id)}')">+</button>
-            <button class="p-mini-btn btn-quick-out" onclick="quickCashOut('${esc(p.id)}')">Out</button>
-          </div>
-        </div>`;
+          ${moveRow}${actionsRow}${timerBar}
+        </div>
+      `;
     }).join('');
   }
 
   function renderAll() {
     renderPlayers();
-    document.getElementById('streetBadge').textContent = state.street; document.getElementById('totalPotDisplay').textContent = f(state.pot);
-    const sidePots = computeSidePots(), spBar = document.getElementById('sidePotsBar');
-    spBar.textContent = sidePots.length > 1 ? 'Side pots: ' + sidePots.map((sp, i) => `P${i + 1} ${f(sp.amount)} (${sp.eligiblePlayers.map(p=>p.name).join('/')})`).join(' · ') : '';
-    
-    const dealBtn = document.getElementById('btnDeal'); dealBtn.disabled = state.handInProgress;
-    const turnDot = document.getElementById('turnDot'), turnText = document.getElementById('turnText'), btnFold = document.getElementById('btnFold'), btnCall = document.getElementById('btnCall'), btnRaise = document.getElementById('btnRaise'), btnPot = document.getElementById('btnPot'), btnAllin = document.getElementById('btnAllin'), btnAward = document.getElementById('btnAward'), slider = document.getElementById('betSlider'), customInput = document.getElementById('customBetInput'), fracBtns = ['btnP33', 'btnP50', 'btnP75', 'btnP100'].map(id => document.getElementById(id));
-    
-    btnAward.disabled = !(state.pot > 0 && (!state.handInProgress || state.turnIndex < 0));
-    const cur = state.handInProgress && state.turnIndex >= 0 ? state.players[state.turnIndex] : null;
-    
-    if (!cur || !cur.activeInHand || cur.folded || cur.allIn) {
-      turnDot.classList.add('idle'); turnText.textContent = state.handInProgress ? 'Hand ready to award' : 'Ready to deal';
-      document.getElementById('toCallDisplay').textContent = '€0.00'; document.getElementById('maxRaiseDisplay').textContent = '€0.00';
-      [btnFold, btnCall, btnRaise, btnPot, btnAllin, slider, customInput, ...fracBtns].forEach(el => { el.disabled = true; });
+    document.getElementById('streetBadge').textContent = state.street;
+    document.getElementById('totalPotDisplay').textContent = f(state.pot);
+
+    const sidePots = computeSidePots();
+    document.getElementById('sidePotsBar').textContent = sidePots.length > 0
+      ? 'Side pots: ' + sidePots.map((sp, i) => `P${i + 1} ${f(sp.amount)} (${sp.eligibleNames.join('/')})`).join(' · ')
+      : '';
+
+    const dealBtn = document.getElementById('btnDeal'), bombBtn = document.getElementById('btnBomb');
+    const turnDot = document.getElementById('turnDot'), turnText = document.getElementById('turnText');
+    const btnFold = document.getElementById('btnFold'), btnCall = document.getElementById('btnCall'), btnRaise = document.getElementById('btnRaise');
+    const btnPot = document.getElementById('btnPot'), btnAllin = document.getElementById('btnAllin'), btnAward = document.getElementById('btnAward');
+    const slider = document.getElementById('betSlider'), customInput = document.getElementById('customBetInput');
+    const quickBtns = ['btnQ1', 'btnQ2', 'btnQ3', 'btnQ4'].map(id => document.getElementById(id));
+
+    if (isReadOnly) {
+      [dealBtn, bombBtn, btnAward, document.getElementById('undoBtn')].forEach(b => { b.disabled = true; });
+      turnDot.classList.add('idle');
+      turnText.textContent = state.handInProgress ? 'Live hand in progress (Read-Only)' : 'Live table (Read-Only)';
+      document.getElementById('toCallDisplay').textContent = '€0.00';
+      document.getElementById('maxRaiseDisplay').textContent = '€0.00';
+      [btnFold, btnCall, btnRaise, btnPot, btnAllin, slider, customInput, ...quickBtns].forEach(el => { el.disabled = true; });
+      clearInterval(timerInterval); timerInterval = null;
       return;
     }
-    
-    turnDot.classList.remove('idle'); turnText.textContent = `${cur.name}'s turn`;
-    const toCall = Math.max(0, rc(state.currentBet - cur.betThisStreet)), maxAllowed = calculateMaxRaiseTo(cur), minRaiseTo = Math.min(maxAllowed, rc(state.currentBet + state.minRaiseDiff));
-    document.getElementById('toCallDisplay').textContent = f(toCall); document.getElementById('maxRaiseDisplay').textContent = f(maxAllowed);
-    
-    btnFold.disabled = false; btnCall.disabled = false;
-    if (toCall <= 0.001) btnCall.textContent = 'Check'; else if (cur.stack <= toCall + 0.001) btnCall.textContent = `Call ${f(cur.stack)}`; else btnCall.textContent = `Call ${f(toCall)}`;
-    
+
+    dealBtn.disabled = state.handInProgress;
+    bombBtn.disabled = state.handInProgress;
+    btnAward.disabled = !(state.pot > 0 && (!state.handInProgress || state.turnIndex < 0));
+
+    const cur = state.handInProgress && state.turnIndex >= 0 ? state.players[state.turnIndex] : null;
+    if (!cur || !cur.activeInHand || cur.folded || cur.allIn) {
+      clearInterval(timerInterval); timerInterval = null; lastTurnId = null;
+      turnDot.classList.add('idle');
+      turnText.textContent = state.handInProgress ? 'Hand ready to award' : 'Ready to deal';
+      document.getElementById('toCallDisplay').textContent = '€0.00';
+      document.getElementById('maxRaiseDisplay').textContent = '€0.00';
+      [btnFold, btnCall, btnRaise, btnPot, btnAllin, slider, customInput, ...quickBtns].forEach(el => { el.disabled = true; });
+      return;
+    }
+
+    turnDot.classList.remove('idle');
+    turnText.textContent = `${cur.name}'s turn`;
+
+    const toCall = Math.max(0, rc(state.currentBet - cur.betThisStreet));
+    const maxAllowed = calculateMaxRaiseTo(cur);
+    const minRaiseTo = Math.min(maxAllowed, rc(state.currentBet + state.minRaiseDiff));
+
+    document.getElementById('toCallDisplay').textContent = f(toCall);
+    document.getElementById('maxRaiseDisplay').textContent = f(maxAllowed);
+
+    btnFold.disabled = false;
+    btnCall.disabled = false;
+    if (toCall <= 0.001) btnCall.textContent = 'Check';
+    else if (cur.stack <= toCall + 0.001) btnCall.textContent = `Call ${f(cur.stack)}`;
+    else btnCall.textContent = `Call ${f(toCall)}`;
+
     const canRaise = cur.stack > toCall + 0.001 && maxAllowed > cur.betThisStreet + toCall + 0.001;
-    btnRaise.disabled = !canRaise; btnRaise.textContent = state.currentBet === 0 ? 'Bet' : 'Raise'; btnPot.disabled = !canRaise; btnAllin.disabled = cur.stack <= 0; slider.disabled = !canRaise; customInput.disabled = !canRaise; fracBtns.forEach(b => { b.disabled = !canRaise; });
-    
+    btnRaise.disabled = !canRaise;
+    btnRaise.textContent = state.currentBet === 0 ? 'Bet' : 'Raise';
+    btnPot.disabled = !canRaise;
+    btnAllin.disabled = cur.stack <= 0;
+    slider.disabled = !canRaise;
+    customInput.disabled = !canRaise;
+    quickBtns.forEach(b => { b.disabled = !canRaise; });
+
     if (canRaise) {
-      slider.min = minRaiseTo; slider.max = maxAllowed; customInput.min = minRaiseTo; customInput.max = maxAllowed;
-      let curVal = rc(customInput.value);
-      if (!curVal || curVal < minRaiseTo || curVal > maxAllowed) { curVal = minRaiseTo; slider.value = curVal; customInput.value = curVal.toFixed(2); } 
-      else { slider.value = curVal; customInput.value = curVal.toFixed(2); }
-      btnRaise.textContent = (state.currentBet === 0 ? 'Bet ' : 'Raise to ') + f(curVal);
-    } else { customInput.value = ''; }
+      slider.min = minRaiseTo; slider.max = maxAllowed;
+      const curVal = rc(customInput.value);
+      const nextVal = (!curVal || curVal < minRaiseTo || curVal > maxAllowed) ? minRaiseTo : curVal;
+      slider.value = nextVal;
+      customInput.min = minRaiseTo; customInput.max = maxAllowed; customInput.value = nextVal.toFixed(2);
+    } else {
+      customInput.value = '';
+    }
+
+    resetTurnTimer();
   }
 
   window.addEventListener('DOMContentLoaded', load);
