@@ -141,6 +141,48 @@
   .simple-pot-btn:active { transform: scale(0.97); }
   .b-sitout { background: #475569; color: #e2e8f0; }
   .btn-sit-back { color: var(--green); border-color: var(--green); }
+  .switch { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px 6px 8px; border-radius: 999px; border: 1px solid var(--border); background: #1e293b; color: var(--muted); font-size: 0.78rem; font-weight: 700; cursor: pointer; }
+  .switch-knob { width: 32px; height: 18px; border-radius: 999px; background: #334155; position: relative; transition: background .15s ease; flex: 0 0 auto; }
+  .switch-knob::after { content: ''; position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 50%; background: #94a3b8; transition: transform .15s ease, background .15s ease; }
+  .switch.on { color: var(--text); border-color: var(--green); }
+  .switch.on .switch-knob { background: rgba(34,197,94,0.35); }
+  .switch.on .switch-knob::after { transform: translateX(14px); background: var(--green); }
+  body.simple-mode #dealBar { display: none; }
+  .warn-box { margin-top: 8px; padding: 8px 10px; border-radius: 10px; border: 1px solid rgba(234,179,8,0.5); background: rgba(234,179,8,0.1); font-size: 0.78rem; color: #fde68a; }
+  .warn-box ul { margin: 4px 0 0 16px; padding: 0; }
+  .warn-box li { margin-bottom: 2px; }
+  /* spelerrijen op Vanavond */
+  .s-row { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 12px; background: rgba(15,23,42,0.6); margin-bottom: 8px; cursor: pointer; transition: background .12s ease, transform .08s ease; }
+  .s-row:active { transform: scale(0.995); }
+  .s-row:hover { background: rgba(30,41,59,0.85); }
+  .s-row.is-out { opacity: 0.6; }
+  .s-row-main { flex: 1; min-width: 0; }
+  .s-row-name { font-size: 0.95rem; }
+  .s-row-status { font-size: 0.7rem; color: var(--muted); margin-left: 4px; }
+  .s-row-sub { font-size: 0.72rem; color: var(--muted); }
+  .s-row-net { font-weight: 800; font-size: 0.95rem; min-width: 74px; text-align: right; }
+  .s-row-actions { display: flex; gap: 6px; }
+  .s-btn { width: 40px; height: 40px; border-radius: 12px; border: 1px solid var(--border); background: #1e293b; color: var(--text); font-weight: 800; font-size: 1rem; cursor: pointer; }
+  .s-btn:disabled { opacity: 0.35; cursor: default; }
+  .s-btn-in { color: var(--green); border-color: rgba(34,197,94,0.5); }
+  .s-btn-out { color: var(--red); border-color: rgba(239,68,68,0.5); }
+  /* paneel en eindstand */
+  .sheet { max-height: 86vh; overflow-y: auto; }
+  .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 8px; }
+  .stat-grid > div { background: rgba(15,23,42,0.6); border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; display: flex; flex-direction: column; gap: 2px; }
+  .stat-grid strong { font-size: 0.95rem; }
+  .sheet-actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); gap: 8px; margin-top: 12px; }
+  .sheet-btn { padding: 12px 8px; border-radius: 12px; border: 1px solid var(--border); background: #1e293b; color: var(--text); font-weight: 700; font-size: 0.82rem; cursor: pointer; }
+  .sheet-btn.on { border-color: var(--green); color: var(--green); }
+  .sheet-btn.danger { border-color: rgba(239,68,68,0.5); color: var(--red); }
+  .sheet-btn:disabled { opacity: 0.35; cursor: default; }
+  .res-row { display: flex; align-items: center; gap: 10px; padding: 9px 10px; border-radius: 10px; border: 1px solid var(--border); margin-bottom: 6px; background: rgba(15,23,42,0.6); }
+  .res-row.win { border-color: rgba(34,197,94,0.45); }
+  .res-row.lose { border-color: rgba(239,68,68,0.35); }
+  .res-rank { width: 20px; text-align: center; color: var(--muted); font-size: 0.8rem; }
+  .res-name { font-weight: 700; min-width: 74px; }
+  .res-detail { flex: 1; }
+  .res-net { font-weight: 800; }
   .book-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
   .book-chip { padding: 6px 12px; border-radius: 999px; border: 1px solid var(--border); background: #1e293b; color: var(--text); font-size: 0.78rem; cursor: pointer; }
   .book-chip:active { transform: scale(0.96); }
@@ -154,7 +196,53 @@
   .sp-check { display: flex; align-items: center; gap: 5px; font-size: 0.8rem; padding: 6px 9px; border: 1px solid var(--border); border-radius: 8px; background: rgba(15,23,42,0.7); cursor: pointer; }
   .sp-check:has(input:checked) { border-color: var(--amber); background: rgba(245,158,11,0.12); }
   .sp-check input { accent-color: var(--amber); }
-  body.big-stacks .p-stack { font-size: 1.35rem !important; font-weight: 800; }
+  /* ------------------------------- Play Mode: one hand on a phone, nothing else */
+  .play-mode { position: fixed; inset: 0; z-index: 5000; background: var(--bg); display: flex; flex-direction: column;
+    gap: 8px; padding: 10px; padding-bottom: max(10px, env(safe-area-inset-bottom)); overflow-y: auto; }
+  .play-mode.hidden { display: none; }
+  .pm-head { display: flex; align-items: center; gap: 8px; }
+  .pm-spacer { flex: 1; }
+  .pm-pill { background: var(--card); border: 1px solid var(--border); border-radius: 999px; padding: 5px 11px; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.04em; }
+  .pm-muted { color: var(--muted); font-weight: 600; }
+  .pm-icon { background: var(--card); border: 1px solid var(--border); color: var(--text); border-radius: 10px; width: 38px; height: 38px; font-size: 1rem; }
+  .pm-setup { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 10px; display: flex; flex-direction: column; gap: 8px; }
+  .pm-setup.hidden { display: none; }
+  .pm-setup-row { display: flex; justify-content: space-between; align-items: center; font-size: 0.85rem; }
+  .pm-check.ok { color: var(--green); }
+  .pm-check.warn { color: var(--accent); }
+  .pm-setup-actions { display: grid; grid-template-columns: 1fr 1fr 1.2fr; gap: 6px; }
+  .pm-turn { background: linear-gradient(160deg, rgba(242,193,78,0.18), rgba(242,193,78,0.05)); border: 1px solid rgba(242,193,78,0.45); border-radius: 16px; padding: 14px 12px; text-align: center; }
+  .pm-turn.idle { background: var(--card); border-color: var(--border); }
+  .pm-turn-name { font-size: 1.45rem; font-weight: 800; line-height: 1.15; }
+  .pm-turn-sub { font-size: 0.82rem; color: var(--muted); margin-top: 3px; }
+  .pm-readout { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+  .pm-readout > div { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 8px 6px; text-align: center; }
+  .pm-readout strong { display: block; font-size: 1rem; margin-top: 2px; }
+  .pm-bets { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 8px; display: flex; flex-direction: column; gap: 6px; }
+  .pm-bets.hidden { display: none; }
+  .pm-bets input[type="number"] { width: 100%; font-size: 1.15rem; text-align: center; padding: 9px; border-radius: 10px; background: var(--bg); border: 1px solid var(--border); color: var(--text); }
+  .pm-bets input[type="range"] { width: 100%; }
+  .pm-chips { display: grid; grid-template-columns: repeat(6, 1fr); gap: 5px; }
+  .pm-chip { background: var(--bg); border: 1px solid var(--border); color: var(--text); border-radius: 9px; padding: 8px 2px; font-size: 0.75rem; font-weight: 700; }
+  .pm-actions { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .pm-actions.hidden { display: none; }
+  .pm-btn { border: 1px solid var(--border); border-radius: 14px; padding: 16px 10px; font-size: 1.02rem; font-weight: 800; color: var(--text); background: var(--card); touch-action: manipulation; }
+  .pm-btn:disabled { opacity: 0.4; }
+  .pm-btn-primary { background: var(--accent); color: #0f172a; border-color: var(--accent); }
+  .pm-btn-secondary { background: var(--bg); font-size: 0.85rem; padding: 12px 6px; }
+  .pm-fold { background: #7f1d1d; border-color: #b91c1c; }
+  .pm-call { background: #14532d; border-color: #16a34a; }
+  .pm-raise { background: #1e3a8a; border-color: #3b82f6; }
+  .pm-allin { background: #4c1d95; border-color: #8b5cf6; }
+  .pm-award.hidden { display: none; }
+  .pm-foot { display: flex; flex-direction: column; gap: 2px; text-align: center; font-size: 0.75rem; padding-bottom: 4px; }
+  .stat-details { margin-top: 6px; border-top: 1px solid var(--border); padding-top: 4px; }
+  .stat-details summary { cursor: pointer; font-size: 0.82rem; font-weight: 700; color: var(--accent); padding: 3px 0; }
+  .stat-size-row { display: grid; grid-template-columns: 66px 1fr 78px; align-items: center; gap: 6px; font-size: 0.75rem; padding: 2px 0; }
+  .stat-bar { display: block; height: 7px; background: var(--bg); border-radius: 4px; overflow: hidden; }
+  .stat-bar i { display: block; height: 100%; background: var(--accent); }
+  @media (max-width: 420px) { .pm-chips { grid-template-columns: repeat(3, 1fr); } .pm-turn-name { font-size: 1.3rem; } }
+  body.big-stacks .p-stack { font-size: 1.35rem; font-weight: 800; }
   .fab-row { position: fixed; right: 14px; bottom: 76px; display: flex; flex-direction: column; gap: 10px; z-index: 60; }
   .fab { width: 52px; height: 52px; border-radius: 50%; border: 1px solid var(--border); background: #1e293b; color: #e2e8f0; font-size: 1.15rem; font-weight: 800; cursor: pointer; box-shadow: 0 6px 18px rgba(0,0,0,0.5); }
   .fab:active { transform: scale(0.94); }
@@ -170,6 +258,38 @@
     .player-card { min-width: 128px; }
   }
     .chart-container { width: 100%; height: 280px; position: relative; }
+
+    /* ---- table themes: four palettes as CSS variables (emerald is the default) ---- */
+    body { --t-rail-top:#3E2C1E; --t-rail-bot:#1E140C; --t-trim:#9C7A45; --t-trim-glow:transparent; --t-felt-hi:#2E8C5C; --t-felt-mid:#1B6B45; --t-felt-lo:#0E3F28; --t-accent:#F2C14E; }
+    body[data-table="emerald"]  { --t-rail-top:#3E2C1E; --t-rail-bot:#1E140C; --t-trim:#9C7A45; --t-trim-glow:transparent; --t-felt-hi:#2E8C5C; --t-felt-mid:#1B6B45; --t-felt-lo:#0E3F28; --t-accent:#F2C14E; }
+    body[data-table="slate"]    { --t-rail-top:#2A2C33; --t-rail-bot:#111216; --t-trim:#5B7396; --t-trim-glow:transparent; --t-felt-hi:#2F6399; --t-felt-mid:#1C4570; --t-felt-lo:#0C2340; --t-accent:#8CC4FF; }
+    body[data-table="crimson"]  { --t-rail-top:#4A2016; --t-rail-bot:#210C07; --t-trim:#B98B4E; --t-trim-glow:transparent; --t-felt-hi:#9A3040; --t-felt-mid:#6E1C2B; --t-felt-lo:#3A0B14; --t-accent:#E9B872; }
+    body[data-table="obsidian"] { --t-rail-top:#2E2938; --t-rail-bot:#17141D; --t-trim:#9D6BFF; --t-trim-glow:rgba(157,107,255,.45); --t-felt-hi:#3D2470; --t-felt-mid:#170D2B; --t-felt-lo:#050309; --t-accent:#B794FF; }
+    body[data-felt="theme"] .table-felt {
+      background: radial-gradient(circle at center, var(--t-felt-hi) 0%, var(--t-felt-mid) 70%, var(--t-felt-lo) 100%);
+      border-color: var(--t-rail-bot);
+      box-shadow: inset 0 0 40px rgba(0,0,0,.6), 0 10px 20px rgba(0,0,0,.4), 0 0 0 3px var(--t-trim), 0 0 18px var(--t-trim-glow);
+    }
+    .theme-swatches { display:flex; gap:8px; flex-wrap:wrap; }
+    .theme-swatch { flex:1 1 120px; border:2px solid var(--border); border-radius:10px; padding:8px 10px; background:var(--surface); text-align:left; cursor:pointer; }
+    .theme-swatch.is-on { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(56,189,248,.25); }
+    .theme-swatch b { display:block; font-size:0.85rem; }
+    .theme-swatch span { font-size:0.7rem; color:var(--muted); }
+    .theme-dot { display:inline-block; width:14px; height:14px; border-radius:50%; margin-right:6px; vertical-align:-2px; border:1px solid rgba(255,255,255,.25); }
+    .hall-row { display:grid; grid-template-columns: 28px 1fr auto auto; gap:8px; align-items:center; padding:8px 6px; border-bottom:1px solid var(--border); font-size:0.88rem; }
+    .hall-row:last-child { border-bottom:none; }
+    .hall-rank { font-weight:800; color:var(--muted); text-align:right; }
+    .hall-row.top .hall-rank { color:var(--amber); }
+    .hall-sub { font-size:0.7rem; color:var(--muted); }
+    .pals-list { display:flex; flex-wrap:wrap; gap:6px; }
+    .pal-chip { background:var(--surface-2); border:1px solid var(--border); border-radius:999px; padding:5px 10px; font-size:0.8rem; cursor:pointer; }
+    .pal-chip.seated { opacity:.45; cursor:default; }
+    .pal-avatar { display:inline-flex; align-items:center; justify-content:center; width:20px; height:20px; border-radius:50%; font-size:0.62rem; font-weight:800; color:#0f172a; margin-right:6px; }
+    .calc-grid { display:grid; grid-template-columns: 1fr 84px 84px 30px; gap:6px; align-items:center; margin-bottom:6px; }
+    .calc-grid input { width:100%; padding:7px 8px; font-size:0.9rem; }
+    .calc-head { font-size:0.7rem; color:var(--muted); text-transform:uppercase; letter-spacing:.04em; }
+    .share-box { display:flex; gap:6px; flex-wrap:wrap; }
+    .share-box input { flex:1 1 220px; font-size:0.78rem; }
     .modal-note { font-size: 0.78rem; color: var(--muted); margin-bottom: 10px; line-height: 1.4; }
     .hint { font-size: 0.72rem; color: var(--muted); }
 
@@ -185,11 +305,15 @@
   <div class="brand">
     <span>♠️ Tracker Pro</span>
     <span id="headerModeBadge" class="badge">PLH</span>
+    <button id="integrityBadge" onclick="switchTab('hall')" title="Controleer de tafel" style="background:none;border:none;font-size:1rem;cursor:pointer;padding:0 2px;">✅</button>
+    <button class="preset-btn" onclick="togglePlayMode(true)" title="Speelmodus: grote knoppen op je telefoon" style="font-size:0.75rem;padding:4px 8px;">📱 Speel</button>
   </div>
   <div class="nav-tabs">
     <button class="nav-tab active" data-tab="table" onclick="switchTab('table')">Tafel</button>
     <button class="nav-tab" data-tab="tonight" onclick="switchTab('tonight')">Vanavond</button>
     <button class="nav-tab" data-tab="alltime" onclick="switchTab('alltime')">All-Time</button>
+    <button class="nav-tab" data-tab="hall" onclick="switchTab('hall')">🏆 Hall of Fame</button>
+    <button class="nav-tab" data-tab="calc" onclick="switchTab('calc')">🧮 Calculator</button>
     <button class="nav-tab" data-tab="settle" onclick="switchTab('settle')">💸 Afrekenen</button>
   </div>
 </header>
@@ -222,8 +346,8 @@
       </div>
       <div class="bet-controls">
         <div class="slider-row">
-          <input type="range" id="betSlider" min="0" max="100" step="0.05" oninput="updateBetFromSlider()" disabled />
-          <input type="number" id="customBetInput" step="0.05" min="0.05" placeholder="€" oninput="updateSliderFromInput()" disabled />
+          <input type="range" id="betSlider" min="0" max="100" step="1" oninput="updateBetFromSlider()" disabled />
+          <input type="number" id="customBetInput" step="1" min="1" placeholder="¢" class="money-input" data-cents="1" oninput="updateSliderFromInput()" disabled />
         </div>
         <div class="quick-chips">
           <button class="chip-btn" id="btnQ1" onclick="setQuickBet('min')" disabled>Min</button>
@@ -264,7 +388,7 @@
       <div class="controls-row">
         <input type="text" id="newPlayerName" placeholder="Naam" style="flex:1; min-width:110px;" list="knownPlayersList" onkeydown="if(event.key==='Enter'){event.preventDefault();addPlayerMidSession();}" />
         <datalist id="knownPlayersList"></datalist>
-        <input type="number" id="newPlayerBuyin" step="0.50" value="5.00" style="width:84px;" title="Buy-in (€)" />
+        <input type="number" id="newPlayerBuyin" step="1" value="500" style="width:84px;" class="money-input" data-cents="1" title="Buy-in in centen (500 = €5,00)" />
         <label style="display:flex; align-items:center; gap:5px; font-size:0.75rem; cursor:pointer;" title="A new player posts the big blind when they sit down (cash-game rule)">
           <input type="checkbox" id="newPlayerPostBb" /> post BB
         </label>
@@ -274,6 +398,8 @@
 
     <div class="card" id="settingsCard">
       <h3>⚙️ Instellingen</h3>
+      <div class="hint" style="margin-bottom:6px;">Tafelthema</div>
+      <div class="theme-swatches" id="themeSwatches" style="margin-bottom:12px;"></div>
       <div class="controls-row" style="margin-bottom:12px;">
         <div class="mode-switch">
           <button id="modeNLHMBtn" class="mode-btn active" onclick="setGameMode('NLHM')">NLHM</button>
@@ -283,9 +409,10 @@
         <label style="display:flex; align-items:center; gap:6px; font-size:0.8rem; cursor:pointer;">
           <input type="checkbox" id="timerToggle" onchange="toggleTimerSetting()" /> Turn Timer (30s)
         </label>
-        <label style="display:flex; align-items:center; gap:6px; font-size:0.8rem; cursor:pointer;" title="Off = Simple mode: no per-action tracking, only buy-ins, rebuys and cash-outs">
-          <input type="checkbox" id="trackHandsToggle" onchange="toggleTrackHands()" /> Track every hand
-        </label>
+        <button class="switch" id="simpleModeSwitch" onclick="toggleSimpleMode()" role="switch" aria-checked="false" title="Aan = simpele modus: alleen buy-ins, rebuys en cash-outs, geen handen">
+          <span class="switch-knob"></span>
+          <span class="switch-label" id="simpleModeLabel">Simpele modus</span>
+        </button>
         <label style="display:flex; align-items:center; gap:6px; font-size:0.8rem; cursor:pointer;" title="A short tone for fold, call and raise">
           <input type="checkbox" id="soundToggle" onchange="toggleSound()" /> 🔔 Sound
         </label>
@@ -295,6 +422,12 @@
         <label style="display:flex; align-items:center; gap:6px; font-size:0.8rem; cursor:pointer;" title="Show stacks in big blinds as well">
           <input type="checkbox" id="bbToggle" onchange="toggleBbView()" /> 📏 BB
         </label>
+        <select class="preset-btn" id="themeSelect" onchange="setTheme(this.value)" title="Tafelthema" style="padding:6px 8px;">
+          <option value="emerald">Emerald</option>
+          <option value="slate">Slate</option>
+          <option value="crimson">Crimson</option>
+          <option value="obsidian">Obsidian</option>
+        </select>
         <select class="preset-btn" id="feltSelect" onchange="setFelt(this.value)" title="Table colour" style="padding:6px 8px;">
           <option value="blue">Blauw vilt</option>
           <option value="green">Groen vilt</option>
@@ -305,9 +438,9 @@
         <button class="preset-btn" onclick="openChipsModal()">🪙 Chip colours</button>
       </div>
       <div class="controls-row">
-        <div class="field"><label>SB (€)</label><input type="number" id="baseSbInput" step="0.05" value="0.05" style="width:65px;" onchange="updateStakes()" /></div>
-        <div class="field"><label>BB (€)</label><input type="number" id="baseBbInput" step="0.05" value="0.10" style="width:65px;" onchange="updateStakes()" /></div>
-        <div class="field"><label>Ante (€)</label><input type="number" id="anteInput" step="0.05" value="0.00" style="width:65px;" onchange="updateStakes()" /></div>
+        <div class="field"><label>SB (¢)</label><input type="number" id="baseSbInput" step="1" value="5" style="width:65px;" class="money-input" data-cents="1" onchange="updateStakes()" title="In centen: 5 = €0,05" /></div>
+        <div class="field"><label>BB (¢)</label><input type="number" id="baseBbInput" step="1" value="10" style="width:65px;" class="money-input" data-cents="1" onchange="updateStakes()" title="In centen: 10 = €0,10" /></div>
+        <div class="field"><label>Ante (¢)</label><input type="number" id="anteInput" step="1" value="0" style="width:65px;" class="money-input" data-cents="1" onchange="updateStakes()" title="In centen: 10 = €0,10" /></div>
         <div class="field">
           <label>Straddle</label>
           <select id="straddleSelect" style="width:80px;" onchange="updateStakes()">
@@ -315,9 +448,9 @@
             <option value="1">Yes</option>
           </select>
         </div>
-        <div class="field"><label>Buy-In (€)</label><input type="number" id="defaultBuyinInput" step="0.50" value="5.00" style="width:75px;" onchange="updateDefaultBuyin()" /></div>
-        <div class="field"><label>7-2 Bounty (€)</label><input type="number" id="bounty72Input" step="0.05" value="0.20" style="width:75px;" onchange="updateBounty72()" /></div>
-        <div class="field"><label>Bomb Pot (€)</label><input type="number" id="bombDefaultInput" step="0.05" value="1.00" style="width:75px;" onchange="updateBombDefault()" /></div>
+        <div class="field"><label>Buy-In (¢)</label><input type="number" id="defaultBuyinInput" step="1" value="500" style="width:75px;" class="money-input" data-cents="1" onchange="updateDefaultBuyin()" title="In centen: 500 = €5,00" /></div>
+        <div class="field"><label>7-2 Bounty (¢)</label><input type="number" id="bounty72Input" step="1" value="20" style="width:75px;" class="money-input" data-cents="1" onchange="updateBounty72()" /></div>
+        <div class="field"><label>Bomb Pot (¢)</label><input type="number" id="bombDefaultInput" step="1" value="100" style="width:75px;" class="money-input" data-cents="1" onchange="updateBombDefault()" /></div>
       </div>
       <div class="preset-row">
         <span class="hint" style="align-self:center;">Quick stakes:</span>
@@ -354,7 +487,8 @@
         <button class="simple-pot-btn small" onclick="openSimplePot('quads')" title="Quads of full house">🃏🃏<br><span>Quads</span></button>
         <button class="simple-pot-btn small" onclick="openSimplePot('allinlost')" title="All-in verloren">📉<br><span>All-in kwijt</span></button>
       </div>
-      <div class="hint" style="margin-top:6px;">Alleen voor de statistieken — de chips verhuizen niet vanzelf. Bedrag mag leeg blijven.</div>
+      <div class="hint" style="margin-top:6px;">Telt alleen mee voor de statistieken; de chips verhuizen niet. Bedrag mag leeg blijven.</div>
+      <div id="simpleWarn" class="warn-box hidden"></div>
       <div class="controls-row" style="margin-top:8px;">
         <input type="text" id="simpleNoteInput" placeholder="Notitie van de avond (bv. river 2-outer)" style="flex:1; min-width:140px;" onkeydown="if(event.key==='Enter'){event.preventDefault();addSimpleNote();}" />
         <button class="preset-btn" onclick="addSimpleNote()">+ Notitie</button>
@@ -362,17 +496,21 @@
       <div id="simpleLogList" class="simple-log"></div>
     </div>
     <div class="card" id="simpleCard">
-      <h3><span>⚡ Snel bijboeken</span><span class="hint">Simple mode: alleen buy-ins, rebuys en cash-outs</span></h3>
+      <h3><span>⚡ Spelers vanavond</span><span class="hint">tik een naam voor alle stats · + is een buy-in</span></h3>
+      <div class="controls-row" style="margin-bottom:8px;">
+        <span class="hint" style="flex:1;">Buy-in-bedrag:</span>
+        <input type="number" id="simpleBuyinStep" step="1" value="500" style="width:84px;" class="money-input" data-cents="1" oninput="saveBuyinStep()" title="Bedrag voor de + knop, in centen" />
+      </div>
       <div id="simpleRows"></div>
       <div class="controls-row" style="margin-top:10px;">
         <input type="text" id="simpleName" placeholder="Naam" style="flex:1; min-width:110px;" />
-        <input type="number" id="simpleBuyin" step="0.50" placeholder="Buy-in €" style="width:96px;" />
+        <input type="number" id="simpleBuyin" step="1" placeholder="Buy-in ¢" style="width:96px;" class="money-input" data-cents="1" />
         <button class="btn btn-raise" style="padding:8px 14px;" onclick="simpleAddPlayer()">+ Speler</button>
       </div>
       <div id="bookChips" class="book-chips"></div>
       <div class="controls-row" style="margin-top:8px;">
         <button class="preset-btn" id="simpleRebuyAllBtn" onclick="simpleRebuyAll()" title="Iedereen die nog aan tafel zit boekt hetzelfde bij">🔄 Iedereen bijboeken</button>
-        <button class="preset-btn" onclick="simpleCashOutAll()" title="Iedereen die nog aan tafel zit levert in">💸 Iedereen casht uit</button>
+        <button class="preset-btn" onclick="simpleCashOutAll()" title="Iedereen die nog aan tafel zit levert in en je ziet meteen de eindstand">🏁 Avond afronden</button>
       </div>
     </div>
     <div class="card">
@@ -431,6 +569,74 @@
       <div id="sessionHistoryList" style="font-size:0.85rem; color:var(--muted);">Nog geen avonden.</div>
     </div>
   </div>
+  <div id="tab-hall" class="hidden">
+    <div class="card">
+      <h3><span>🏆 Hall of Fame</span><span class="hint" id="hallRange">alle avonden</span></h3>
+      <div class="controls-row" style="margin-bottom:10px;">
+        <select class="preset-btn" id="hallSort" onchange="renderHall()" style="padding:6px 8px;">
+          <option value="net">Op netto winst</option>
+          <option value="nights">Op avonden</option>
+          <option value="winrate">Op winstpercentage</option>
+          <option value="best">Op beste avond</option>
+          <option value="worst">Op slechtste avond</option>
+        </select>
+      </div>
+      <div id="hallList" style="font-size:0.9rem;">—</div>
+      <div class="hint" style="margin-top:8px;">Komt uit je All-Time opslag. Sla een avond op onder Vanavond om hem hier te laten meetellen.</div>
+    </div>
+    <div class="card">
+      <h3>🏅 Records</h3>
+      <div id="hallRecords" style="font-size:0.9rem;">—</div>
+    </div>
+    <div class="card">
+      <h3><span>🛡️ Controle &amp; herstel</span><span class="hint">je gegevens veilig houden</span></h3>
+      <div id="integrityBox" style="font-size:0.88rem;margin-bottom:10px;">—</div>
+      <div class="controls-row" style="margin-bottom:10px;">
+        <button class="preset-btn" onclick="writeSnapshot('handmatig'); renderSnapshots(); toast('Momentopname gemaakt','success')">📸 Momentopname</button>
+        <button class="preset-btn" onclick="renderSnapshots()">↻ Lijst vernieuwen</button>
+      </div>
+      <div id="snapshotList" style="font-size:0.85rem;">—</div>
+      <div class="hint" style="margin-top:8px;">Er worden automatisch momentopnames gemaakt bij het opslaan van een avond (de laatste 6 blijven staan). Een import voegt toe en overschrijft niets.</div>
+    </div>
+    <div class="card">
+      <h3><span>👥 Pals</span><span class="hint" id="palsCount"></span></h3>
+      <div class="hint" style="margin-bottom:8px;">Tik een pal aan om hem of haar met het standaard buy-in aan tafel te zetten.</div>
+      <div class="pals-list" id="palsList">—</div>
+      <div class="controls-row" style="margin-top:10px;">
+        <input type="text" id="palName" placeholder="Naam van een nieuwe pal" style="flex:1;" maxlength="24" />
+        <button class="preset-btn" onclick="addPal()">+ Pal</button>
+      </div>
+    </div>
+    <div class="card">
+      <h3><span>🎯 Crews</span><span class="hint">zet een hele groep in één tik aan tafel</span></h3>
+      <div id="crewsList" style="font-size:0.9rem;">—</div>
+      <div class="controls-row" style="margin-top:10px;">
+        <input type="text" id="crewName" placeholder="Naam van de crew" style="flex:1;" maxlength="24" />
+        <input type="text" id="crewMembers" placeholder="Alex, Sam, Jordan" style="flex:1.4;" />
+        <button class="preset-btn" onclick="addCrew()">+ Crew</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="tab-calc" class="hidden">
+    <div class="card">
+      <h3><span>🧮 Afreken-calculator</span><span class="hint">los van je tafel</span></h3>
+      <div class="hint" style="margin-bottom:10px;">Vul per speler in wat er in ging en wat er uit kwam. Je krijgt de minste overschrijvingen — ook als je niet aan het spelen bent.</div>
+      <div class="calc-grid calc-head"><span>Speler</span><span>In (€)</span><span>Uit (€)</span><span></span></div>
+      <div id="calcRows"></div>
+      <div class="controls-row" style="margin-top:8px;">
+        <button class="preset-btn" onclick="calcAddRow()">+ Speler</button>
+        <button class="preset-btn" onclick="calcFromTable()">↩︎ Neem vanavond over</button>
+        <button class="preset-btn" onclick="calcClear()">Wissen</button>
+      </div>
+    </div>
+    <div class="card">
+      <h3><span>💸 Wie betaalt wie</span><button class="chip-btn" onclick="calcCopy()">📋 Kopieer</button></h3>
+      <div id="calcResult" style="font-size:0.9rem;">—</div>
+      <div class="hint" id="calcCheck" style="margin-top:8px;"></div>
+    </div>
+  </div>
+
   <div id="tab-settle" class="hidden">
     <div class="card">
       <h3><span>💸 Afrekenen</span>
@@ -444,6 +650,17 @@
       <div id="chipCheckBox" style="font-size:0.9rem;">—</div>
       <div class="hint" style="margin-top:8px;">Stacks + pot moeten gelijk zijn aan buy-ins − cash-outs.</div>
     </div>
+    <div class="card">
+      <h3><span>🔗 Deel deze tafel</span><span class="hint">alleen-lezen</span></h3>
+      <div class="hint" style="margin-bottom:8px;">Iedereen met de link ziet de tafel, de pot en de stacks live meelopen — zonder account en zonder iets te kunnen aanpassen.</div>
+      <div class="share-box">
+        <input type="text" id="shareLinkInput" readonly placeholder="Nog geen link" onfocus="this.select()" />
+        <button class="preset-btn" onclick="makeShareLink()">Maak link</button>
+        <button class="preset-btn" onclick="copyShareLink()">📋 Kopieer</button>
+        <button class="preset-btn" onclick="downloadShareFile()">💾 Bestand</button>
+      </div>
+      <div class="hint" style="margin-top:8px;">De link bevat de hele tafel in de URL zelf. Werk je de tafel bij, maak dan een nieuwe link — of stuur het bestand door, dat is de kleinste optie.</div>
+    </div>
   </div>
 </div>
 
@@ -453,7 +670,7 @@
   <p class="modal-note">Everyone posts the same amount, then the flop is dealt and action starts left of the dealer. Choose the amount per player.</p>
   <div class="field" style="margin-bottom:10px;">
     <label>Amount per player (€)</label>
-    <input type="number" id="bombAmountInput" step="0.05" min="0.05" style="width:100%; font-size:1.1rem; font-weight:800; text-align:right;" />
+    <input type="number" id="bombAmountInput" step="1" min="1" style="width:100%; font-size:1.1rem; font-weight:800; text-align:right;" class="money-input" data-cents="1" />
   </div>
   <div class="quick-chips" style="margin-bottom:10px;">
     <button class="chip-btn" id="bombQ1" onclick="setBombQuick(1)">1 BB</button>
@@ -467,6 +684,51 @@
     <button class="btn btn-bomb" style="padding:11px 16px;" onclick="confirmBombPot()">Start Bomb Pot</button>
   </div>
 </div></div>
+
+<div class="modal-backdrop" id="cashOutModal" role="dialog" aria-modal="true" aria-label="Cashen">
+  <div class="modal">
+    <h2 id="cashOutName" style="margin-bottom:6px;">€ Cashen</h2>
+    <div class="hint" id="cashOutHint" style="margin-bottom:10px;"></div>
+    <div class="controls-row" style="margin-bottom:8px;">
+      <input type="number" id="cashOutInput" step="1" min="0" inputmode="numeric" class="money-input" data-cents="1" style="flex:1; font-size:1.4rem; font-weight:800; text-align:right;"
+        oninput="updateCashOutPreview()" onkeydown="if(event.key==='Enter'){event.preventDefault();confirmCashOut();}" />
+    </div>
+    <div class="controls-row" style="margin-bottom:10px;">
+      <button class="preset-btn" onclick="cashOutPreset('buyin')">= buy-in</button>
+      <button class="preset-btn" onclick="cashOutPreset('half')">½ buy-in</button>
+      <button class="preset-btn" onclick="cashOutPreset('double')">2× buy-in</button>
+      <button class="preset-btn" onclick="cashOutPreset('stack')">= stack</button>
+    </div>
+    <div style="display:flex; align-items:center; gap:8px; font-size:0.9rem;">
+      <span class="hint" style="flex:1;">Resultaat vanavond</span>
+      <strong id="cashOutResult">€0.00</strong>
+    </div>
+    <div class="modal-buttons" style="margin-top:14px;">
+      <button class="btn btn-fold" onclick="closeCashOut()">Terug</button>
+      <button class="btn btn-raise" onclick="confirmCashOut()">Cash out</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="nightResult" role="dialog" aria-modal="true" aria-label="Eindstand">
+  <div class="modal">
+    <h2 style="margin-bottom:8px;">🏁 Eindstand vanavond</h2>
+    <div id="nightResultBody"></div>
+    <div class="modal-buttons" style="margin-top:14px;">
+      <button class="btn btn-fold" onclick="closeNightResult()">Terug</button>
+      <button class="btn btn-raise" id="nightResultSaveBtn" onclick="nightResultSave()">Opslaan in All-Time</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="playerSheet" role="dialog" aria-modal="true" aria-label="Speler">
+  <div class="modal sheet">
+    <div id="playerSheetBody"></div>
+    <div class="modal-buttons" style="margin-top:14px;">
+      <button class="btn btn-fold" onclick="closePlayerSheet()">Sluiten</button>
+    </div>
+  </div>
+</div>
 
 <div class="modal-backdrop" id="profileModal" role="dialog" aria-modal="true" aria-label="Spelerprofiel"><div class="modal">
   <h2 id="profileName">Player Profile</h2>
@@ -506,14 +768,14 @@
   <h2 id="stackModalTitle">Manage Player</h2>
   <div style="background:var(--bg); padding:10px; border-radius:8px; border:1px solid var(--border); margin-bottom:16px;">
     <h4>✍️ Manual Result</h4>
-    <div class="field" style="margin-bottom:8px;"><label>Total Buy-In (€)</label><input type="number" id="manualBuyinInput" step="0.05" min="0" style="width:100%;" /></div>
-    <div class="field" style="margin-bottom:8px;"><label>Total Cash-Out (€)</label><input type="number" id="manualCashoutInput" step="0.05" min="0" style="width:100%;" /></div>
+    <div class="field" style="margin-bottom:8px;"><label>Total Buy-In (¢)</label><input type="number" id="manualBuyinInput" step="1" min="0" class="money-input" data-cents="1" style="width:100%;" /></div>
+    <div class="field" style="margin-bottom:8px;"><label>Total Cash-Out (¢)</label><input type="number" id="manualCashoutInput" step="1" min="0" class="money-input" data-cents="1" style="width:100%;" /></div>
     <button class="btn btn-raise" style="width:100%;" onclick="applyManualLedger()">Save Result</button>
     <div class="hint" style="margin-top:6px;">Saving a manual result cashes the player out and takes them off the table.</div>
   </div>
   <h4>🎲 Live Control</h4>
-  <div class="field" style="margin-bottom:10px;"><label>Add Rebuy (€)</label><div style="display:flex; gap:6px;"><input type="number" id="rebuyAmountInput" step="0.50" value="5.00" style="flex:1;" /><button class="btn btn-raise" onclick="applyRebuy()">+</button></div></div>
-  <div class="field" style="margin-bottom:12px;"><label>Stack instellen (€)</label><div style="display:flex; gap:6px;"><input type="number" id="directStackInput" step="0.05" style="flex:1;" /><button class="btn btn-call" onclick="applyDirectStack()">Zet</button></div></div>
+  <div class="field" style="margin-bottom:10px;"><label>Add Rebuy (¢)</label><div style="display:flex; gap:6px;"><input type="number" id="rebuyAmountInput" step="1" value="500" class="money-input" data-cents="1" style="flex:1;" /><button class="btn btn-raise" onclick="applyRebuy()">+</button></div></div>
+  <div class="field" style="margin-bottom:12px;"><label>Stack instellen (¢)</label><div style="display:flex; gap:6px;"><input type="number" id="directStackInput" step="1" class="money-input" data-cents="1" style="flex:1;" /><button class="btn btn-call" onclick="applyDirectStack()">Zet</button></div></div>
   <div style="display:flex; justify-content:space-between; border-top:1px solid var(--border); padding-top:12px;">
     <button class="btn btn-allin" onclick="cashOutAndLeave()">Cashen en weg</button><button class="btn btn-fold" onclick="closeStackModal()">Sluiten</button>
   </div>
@@ -521,8 +783,8 @@
 
 <div class="modal-backdrop" id="correctionModal"><div class="modal">
   <h2>⚙️ Stand corrigeren</h2>
-  <div class="field" style="margin-bottom:10px;"><label>Pot (€)</label><input type="number" id="corrPot" step="0.05" /></div>
-  <div class="field" style="margin-bottom:10px;"><label>Current Bet (€)</label><input type="number" id="corrBet" step="0.05" /></div>
+  <div class="field" style="margin-bottom:10px;"><label>Pot (¢)</label><input type="number" id="corrPot" step="1" class="money-input" data-cents="1" /></div>
+  <div class="field" style="margin-bottom:10px;"><label>Current Bet (¢)</label><input type="number" id="corrBet" step="1" class="money-input" data-cents="1" /></div>
   <div class="field" style="margin-bottom:10px;"><label>Straat</label><select id="corrStreet"><option value="PREFLOP">PREFLOP</option><option value="FLOP">FLOP</option><option value="TURN">TURN</option><option value="RIVER">RIVER</option></select></div>
   <div class="field" style="margin-bottom:12px;"><label>Next to Act</label><select id="corrNextAct"></select></div>
   <label style="display:flex; align-items:center; gap:8px; font-weight:700; margin-bottom:12px; cursor:pointer;">
@@ -566,7 +828,7 @@
     <div id="simplePotPlayers" class="sp-checks" style="margin-bottom:12px;"></div>
     <div class="field" style="margin-bottom:12px;">
       <label>Bedrag (optioneel — alleen voor de statistieken)</label>
-      <input type="number" id="simplePotAmount" step="0.50" min="0" placeholder="€" style="width:100%;" />
+      <input type="number" id="simplePotAmount" step="1" min="0" placeholder="¢" style="width:100%;" class="money-input" data-cents="1" />
     </div>
     <div class="modal-buttons">
       <button class="btn btn-fold" onclick="closeSimplePot()">Annuleren</button>
@@ -584,6 +846,71 @@
     <button class="btn btn-raise" onclick="saveChips()">Bewaren</button>
   </div>
 </div></div>
+
+<!-- ===================== Play Mode: the whole table, phone-sized ===================== -->
+<div id="playMode" class="play-mode hidden" role="dialog" aria-modal="true" aria-label="Speelmodus">
+  <div class="pm-head">
+    <button class="pm-icon" onclick="togglePlayMode(false)" title="Terug naar de tafel">✕</button>
+    <span id="pmStreet" class="pm-pill">PREFLOP</span>
+    <span class="pm-spacer"></span>
+    <span id="pmHand" class="pm-pill pm-muted">#0</span>
+    <button class="pm-icon" onclick="toggleCentsMode()" id="pmCentsBtn" title="Centen / euro's">€</button>
+    <button class="pm-icon" onclick="undoLastAction()" id="pmUndo" title="Undo">↩</button>
+  </div>
+
+  <div class="pm-setup" id="pmSetup">
+    <div class="pm-setup-row">
+      <span>Spelers aan tafel: <strong id="pmSeatCount">0</strong></span>
+      <span id="pmBuyinCheck" class="pm-check">—</span>
+    </div>
+    <div class="pm-setup-actions">
+      <button class="pm-btn pm-btn-secondary" onclick="pmQuickSeat()">+ Speler</button>
+      <button class="pm-btn pm-btn-secondary" onclick="toggleStraddleNextHand()" id="pmStraddleBtn">Straddle: uit</button>
+      <button class="pm-btn pm-btn-primary" id="pmDeal" onclick="startNewHand()">▶ Deal</button>
+    </div>
+  </div>
+
+  <div class="pm-turn" id="pmTurnCard">
+    <div class="pm-turn-name" id="pmTurnName">Klaar om te delen</div>
+    <div class="pm-turn-sub" id="pmTurnSub">Zet spelers aan tafel en druk op Deal</div>
+  </div>
+
+  <div class="pm-readout">
+    <div><span class="hint">Pot</span><strong id="pmPot">€0.00</strong></div>
+    <div><span class="hint">To call</span><strong id="pmToCall">€0.00</strong></div>
+    <div><span class="hint">Min</span><strong id="pmMin">—</strong></div>
+    <div><span class="hint">Max</span><strong id="pmMax">—</strong></div>
+  </div>
+
+  <div class="pm-bets" id="pmBets">
+    <input type="number" id="pmBetInput" inputmode="numeric" placeholder="inzet" oninput="pmSyncSlider()" />
+    <input type="range" id="pmBetSlider" min="0" max="100" step="1" oninput="pmSyncInput()" />
+    <div class="pm-chips">
+      <button class="pm-chip" onclick="pmAddCents(50)">+50¢</button>
+      <button class="pm-chip" onclick="pmAddCents(100)">+100¢</button>
+      <button class="pm-chip" onclick="pmAddCents(-50)">−50¢</button>
+      <button class="pm-chip" onclick="pmFraction(0.5)">½ Pot</button>
+      <button class="pm-chip" onclick="pmFraction(0.75)">¾ Pot</button>
+      <button class="pm-chip" onclick="pmFraction(1)">Pot</button>
+    </div>
+  </div>
+
+  <div class="pm-actions">
+    <button class="pm-btn pm-fold" id="pmFold" onclick="handleAction('fold')" disabled>Fold</button>
+    <button class="pm-btn pm-call" id="pmCall" onclick="handleAction('call')" disabled>Check</button>
+    <button class="pm-btn pm-raise" id="pmRaise" onclick="pmRaise()" disabled>Bet</button>
+    <button class="pm-btn pm-allin" id="pmAllin" onclick="handleAction('allin')" disabled>All-In</button>
+  </div>
+
+  <div class="pm-award hidden" id="pmAward">
+    <button class="pm-btn pm-btn-primary" onclick="openAwardModal()">🏆 Pot toekennen</button>
+  </div>
+
+  <div class="pm-foot">
+    <span id="pmSidePots" class="hint"></span>
+    <span id="pmLast" class="hint"></span>
+  </div>
+</div>
 
 <div id="toastContainer"></div>
 
@@ -612,6 +939,8 @@
   const LEGACY_STATE = ['pl_v17_state', 'pl_v17_all', 'pl_v17_undo'];
   const TURN_SECONDS = 30;
   const STREETS = ['PREFLOP', 'FLOP', 'TURN', 'RIVER'];
+  // everything is integer cents, so "effectively zero" is less than half a cent
+  const EPS = 0.5;
 
   let chartInstance = null;
   let timerInterval = null;
@@ -621,12 +950,14 @@
   let lastTurnIdx = -1;
 
   let state = {
-    mode: 'NLHM', baseSb: 0.05, baseBb: 0.10, ante: 0, straddle: false, defaultBuyin: 5.00, bounty72: 0.20, bombDefault: 1.00,
+    mode: 'NLHM', baseSb: 5, baseBb: 10, ante: 0, straddle: false, defaultBuyin: 500, bounty72: 20, bombDefault: 100,
+    moneyUnit: 'cents', centsMode: false, playMode: false, handLog: [],
     timerEnabled: false, players: [], dealerId: null, sbId: null, bbId: null, straddleId: null,
     bombPot: false, bombAmount: 0,
     turnIndex: -1, roundStartId: null,
-    street: 'PREFLOP', pot: 0, currentBet: 0, minRaiseDiff: 0.10, actedThisStreet: [], handInProgress: false,
-    handHistory: [], sessionSaved: false, chips: null, trackHands: true, soundOn: true, bigStacks: false, showBb: false, felt: 'blue', simpleLog: []
+    street: 'PREFLOP', pot: 0, currentBet: 0, minRaiseDiff: 10, actedThisStreet: [], handInProgress: false,
+    handHistory: [], sessionSaved: false, chips: null, trackHands: true, soundOn: true, bigStacks: false, showBb: false,     felt: 'blue', theme: 'emerald', simpleLog: [],
+    pals: [], crews: [], ledger: []
   };
 
   let undoStack = [];
@@ -634,8 +965,31 @@
   let selectedPlayerId = null;
 
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const rc = v => { const num = Number(v); if (!Number.isFinite(num)) return 0; return Math.round((num + Number.EPSILON) * 100) / 100; };
-  const f = v => '€' + rc(v).toFixed(2);
+  /* Money lives in integer cents, everywhere.
+     The whole app (state, players, pot, bets, All-Time) keeps amounts as whole
+     cents: 250 = €2.50. `rc()` still rounds to the cent and is kept as the single
+     place every amount passes through, so a stray float can never get in. */
+  const rc = v => { const num = Number(v); if (!Number.isFinite(num)) return 0; return Math.round(num); };
+  // €12.50, or 1250¢ when the user has switched to cents
+  const f = v => {
+    const c = rc(v);
+    if (state && state.centsMode) return c + '¢';
+    return '€' + (c / 100).toFixed(2);
+  };
+  // plain digits for a cents field, e.g. 250
+  const cIn = v => String(rc(v));
+  // what the user typed -> cents: "2.50", "2,50", "€2.50" and "250" (cents mode) all work
+  function parseAmount(raw, opts) {
+    const o = opts || {};
+    let str = String(raw == null ? '' : raw).trim().replace(/\s+/g, '');
+    if (!str) return 0;
+    const hadDecimal = /[.,]/.test(str);
+    str = str.replace(/[€$£¥₩¢]/g, '').replace(/,/g, '.');
+    const num = Number(str);
+    if (!Number.isFinite(num)) return 0;
+    const cents = (state && state.centsMode && !hadDecimal) ? Math.round(num) : Math.round(num * 100);
+    return o.min != null && cents < o.min ? o.min : cents;
+  }
   const blinds = () => { const m = state.mode === 'PLO' ? 2 : 1; return { sb: rc(state.baseSb * m), bb: rc(state.baseBb * m) }; };
   const isNoLimit = () => state.mode === 'NLHM';
   const MODE_LABEL = { NLHM: 'NLHM', PLH: 'PLH', PLO: 'PLO' };
@@ -686,21 +1040,32 @@
   function applyBodyFlags() {
     document.body.classList.toggle('big-stacks', state.bigStacks === true);
     document.body.dataset.felt = state.felt || 'blue';
+    document.body.dataset.table = state.theme || 'emerald';
     const bigBox = document.getElementById('bigStacksToggle');
     if (bigBox) bigBox.checked = state.bigStacks === true;
     const sndBox = document.getElementById('soundToggle');
     if (sndBox) sndBox.checked = state.soundOn !== false;
-    const trackBox = document.getElementById('trackHandsToggle');
-    if (trackBox) trackBox.checked = state.trackHands !== false;
+    syncSimpleModeUI();
     const bbBox = document.getElementById('bbToggle');
     if (bbBox) bbBox.checked = state.showBb === true;
     const feltSel = document.getElementById('feltSelect');
     if (feltSel) feltSel.value = state.felt || 'blue';
+    const thSel = document.getElementById('themeSelect');
+    if (thSel) thSel.value = state.theme || 'emerald';
   }
 
   function load() {
     const hash = window.location.hash;
-    if (hash && hash.startsWith('#state=')) {
+    let stashed = null;
+    try { stashed = sessionStorage.getItem('pl_shared_payload'); } catch (e) {}
+    if (stashed) {
+      try { sessionStorage.removeItem('pl_shared_payload'); } catch (e) {}
+      if (loadSharedPayload(stashed)) return;
+    }
+    if (hash && (hash.startsWith('#live=') || hash.startsWith('#state='))) {
+      if (hash.startsWith('#live=') && loadSharedPayload(hash.substring(6))) {
+        return;
+      }
       try {
         const decoded = JSON.parse(decodeURIComponent(atob(hash.substring(7))));
         if (decoded && typeof decoded === 'object') {
@@ -736,7 +1101,10 @@
     if (!Array.isArray(state.handHistory)) state.handHistory = [];
     if (!Array.isArray(state.actedThisStreet)) state.actedThisStreet = [];
     delete state.bettingReopened; delete state.lastFullRaiseBy;
-    if (typeof state.bombDefault !== 'number') state.bombDefault = 1.00;
+    // the per-hand straddle: allowed for the evening (state.straddle), chosen per hand
+    if (typeof state.handStraddle !== 'boolean' && state.handStraddle != null) delete state.handStraddle;
+    if (typeof state.straddleAmount !== 'number') state.straddleAmount = 0;
+    if (typeof state.bombDefault !== 'number') state.bombDefault = 100;
     if (typeof state.roundStartId === 'undefined') state.roundStartId = null;
     if (typeof state.sessionSaved !== 'boolean') state.sessionSaved = false;
     if (state.savedSessionDate == null) state.savedSessionDate = null;
@@ -745,6 +1113,12 @@
     if (typeof state.bigStacks !== 'boolean') state.bigStacks = false;
     if (typeof state.showBb !== 'boolean') state.showBb = false;
     if (!Array.isArray(state.simpleLog)) state.simpleLog = [];
+    if (!Array.isArray(state.handLog)) state.handLog = [];
+    if (!Array.isArray(state.handLogs)) state.handLogs = [];
+    if (!Array.isArray(state.raiseAllowedIds)) state.raiseAllowedIds = [];
+    if (typeof state.handSeq !== 'number') state.handSeq = 0;
+    if (typeof state.centsMode !== 'boolean') state.centsMode = false;
+    if (typeof state.playMode !== 'boolean') state.playMode = false;
     // per-session stats used by the player profile and the evening badges
     state.players.forEach(p => {
       if (typeof p.potsWon !== 'number') p.potsWon = 0;
@@ -758,17 +1132,50 @@
       if (typeof p.moments !== 'object' || p.moments === null) p.moments = {};
       if (typeof p.rebuys !== 'number') p.rebuys = 0;
     });
+    // v18 stored euros (0.05 = 5 cents). Everything from v19 on is integer cents,
+    // so an older save is converted once, in place, the moment it is read.
+    if (state.moneyUnit !== 'cents') {
+      const toC = v => Math.round((Number(v) || 0) * 100);
+      ['baseSb', 'baseBb', 'ante', 'defaultBuyin', 'bounty72', 'bombDefault', 'pot', 'currentBet', 'minRaiseDiff', 'bombAmount']
+        .forEach(k => { state[k] = toC(state[k]); });
+      (state.players || []).forEach(p => {
+        ['stack', 'buyin', 'cashedOut', 'betThisStreet', 'totalInHand', 'biggestPot', 'biggestLoss']
+          .forEach(k => { p[k] = toC(p[k]); });
+      });
+      (state.simpleLog || []).forEach(e => { e.amt = toC(e.amt); });
+      try {
+        const raw = localStorage.getItem(SK_ALL);
+        if (raw) {
+          const store = JSON.parse(raw);
+          if (store && store.moneyUnit !== 'cents') {
+            Object.values(store.players || {}).forEach(d => {
+              ['inAmt', 'outAmt', 'net', 'bestNight', 'worstNight'].forEach(k => { if (d[k] != null) d[k] = toC(d[k]); });
+            });
+            (store.sessions || []).forEach(sn => (sn.entries || []).forEach(e => {
+              e.buyin = toC(e.buyin); e.out = toC(e.out); e.net = toC(e.net);
+            }));
+            store.moneyUnit = 'cents';
+            localStorage.setItem(SK_ALL, JSON.stringify(store));
+          }
+        }
+      } catch (e) { /* a broken store is left alone; the live state is still converted */ }
+      state.moneyUnit = 'cents';
+      undoStack = [];   // old undo snapshots hold euros: never replay one onto cents
+      try { localStorage.setItem(SK_UNDO, '[]'); } catch (e) {}
+      toast('Bedragen omgezet naar hele centen (250 = €2,50)', 'info');
+    }
     if (!['blue', 'green', 'red', 'navy', 'purple'].includes(state.felt)) state.felt = 'blue';
+    if (!TABLE_THEMES.some(t => t.id === state.theme)) state.theme = DEFAULT_THEME;
     if (!MODE_LABEL[state.mode]) state.mode = state.mode === 'PLO' ? 'PLO' : 'PLH';
 
-    document.getElementById('baseSbInput').value = state.baseSb;
-    document.getElementById('baseBbInput').value = state.baseBb;
-    document.getElementById('anteInput').value = state.ante || 0;
+    document.getElementById('baseSbInput').value = cIn(state.baseSb);
+    document.getElementById('baseBbInput').value = cIn(state.baseBb);
+    document.getElementById('anteInput').value = cIn(state.ante || 0);
     document.getElementById('straddleSelect').value = state.straddle ? '1' : '0';
-    document.getElementById('defaultBuyinInput').value = state.defaultBuyin;
-    document.getElementById('newPlayerBuyin').value = state.defaultBuyin.toFixed(2);
-    document.getElementById('bounty72Input').value = state.bounty72;
-    document.getElementById('bombDefaultInput').value = state.bombDefault;
+    document.getElementById('defaultBuyinInput').value = cIn(state.defaultBuyin);
+    document.getElementById('newPlayerBuyin').value = cIn(state.defaultBuyin);
+    document.getElementById('bounty72Input').value = cIn(state.bounty72);
+    document.getElementById('bombDefaultInput').value = cIn(state.bombDefault);
     document.getElementById('timerToggle').checked = Boolean(state.timerEnabled);
     document.getElementById('undoBtn').disabled = undoStack.length === 0 || isReadOnly;
 
@@ -809,14 +1216,22 @@
     Object.assign(state, restored);
     applyBodyFlags();
     document.getElementById('undoBtn').disabled = undoStack.length === 0;
+    assertInvariants('undo');
     save(); renderAll(); toast('Ongedaan: vorige actie teruggedraaid', 'info');
   }
 
   function switchTab(tab) {
-    if (isReadOnly && tab !== 'table' && tab !== 'settle') return;
-    ['table', 'tonight', 'alltime', 'settle'].forEach(t => { document.getElementById('tab-' + t).classList.toggle('hidden', t !== tab); document.querySelector(`.nav-tab[data-tab="${t}"]`).classList.toggle('active', t === tab); });
+    if (isReadOnly && !['table', 'settle', 'calc', 'hall'].includes(tab)) return;
+    ['table', 'tonight', 'alltime', 'hall', 'calc', 'settle'].forEach(t => {
+      const pane = document.getElementById('tab-' + t);
+      const btn = document.querySelector(`.nav-tab[data-tab="${t}"]`);
+      if (pane) pane.classList.toggle('hidden', t !== tab);
+      if (btn) btn.classList.toggle('active', t === tab);
+    });
     if (tab === 'tonight') { renderTonight(); renderHandHistory(); }
     if (tab === 'alltime') { renderAllTime(); renderChart(); }
+    if (tab === 'hall') { renderHall(); renderIntegrity(); renderSnapshots(); }
+    if (tab === 'calc') renderCalc();
   }
 
   function syncModeUI() {
@@ -826,19 +1241,35 @@
     Object.entries(btns).forEach(([m, btn]) => { if (!btn) return; btn.classList.toggle('active', state.mode === m); btn.classList.toggle('plo', m === 'PLO' && state.mode === m); });
     badge.className = 'badge' + (state.mode === 'PLO' ? ' plo' : '');
     badge.textContent = `${MODE_LABEL[state.mode] || state.mode} (${f(b.sb)}/${f(b.bb)})${isNoLimit() ? ' · NL' : ''}`;
-    const trackBox = document.getElementById('trackHandsToggle');
-    if (trackBox) trackBox.checked = state.trackHands !== false;
+    syncSimpleModeUI();
     const sndBox = document.getElementById('soundToggle');
     if (sndBox) sndBox.checked = state.soundOn !== false;
     const bigBox = document.getElementById('bigStacksToggle');
     if (bigBox) bigBox.checked = state.bigStacks === true;
   }
 
-  function toggleTrackHands() {
+  // Simpele modus aan/uit: één schakelaar die overal dezelfde bron gebruikt (state.trackHands).
+  function toggleSimpleMode() {
     if (isReadOnly) return;
-    if (state.handInProgress) { document.getElementById('trackHandsToggle').checked = state.trackHands !== false; return toast('Maak eerst de huidige hand af', 'error'); }
-    state.trackHands = document.getElementById('trackHandsToggle').checked;
-    save(); renderAll(); toast(state.trackHands ? 'Tracking every hand' : 'Simple mode: only buy-ins and cash-outs', 'info');
+    if (state.handInProgress) return toast('Maak eerst de huidige hand af', 'error');
+    state.trackHands = (state.trackHands === false);
+    syncSimpleModeUI();
+    save(); renderAll();
+    if (!document.getElementById('tab-tonight').classList.contains('hidden')) renderTonight();
+    toast(state.trackHands === false ? 'Simpele modus aan — alleen buy-ins en cash-outs' : 'Handen bijhouden aan', 'info');
+  }
+
+  function syncSimpleModeUI() {
+    const simple = state.trackHands === false;
+    const sw = document.getElementById('simpleModeSwitch');
+    if (sw) {
+      sw.classList.toggle('on', simple);
+      sw.setAttribute('aria-checked', simple ? 'true' : 'false');
+    }
+    const lbl = document.getElementById('simpleModeLabel');
+    if (lbl) lbl.textContent = simple ? 'Simpele modus' : 'Simpele modus';
+    // de tafel heeft in simpele modus niets te doen: geen deal-knop, geen acties
+    document.body.classList.toggle('simple-mode', simple);
   }
 
   function toggleFullscreen() {
@@ -855,6 +1286,20 @@
 
   function setFelt(v) {
     state.felt = v; applyBodyFlags(); save();
+  }
+
+  // Every write to the game also lands in an append-only ledger: what happened,
+  // when, and in which settlement — so undo, a co-host and a recount can all
+  // be checked against the same source of truth.
+  function logLedger(type, player, amount, extra) {
+    if (isReadOnly) return;
+    if (!Array.isArray(state.ledger)) state.ledger = [];
+    state.ledger.push(Object.assign({
+      id: 'tx_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
+      type, player: String(player || ''), amount: rc(amount),
+      timestamp: new Date().toISOString(), night: state.savedSessionDate || null, settlementId: null
+    }, extra || {}));
+    if (state.ledger.length > 4000) state.ledger = state.ledger.slice(-4000);
   }
 
   function toggleSound() {
@@ -877,20 +1322,20 @@
   function updateStakes() {
     if (isReadOnly) return;
     if (state.handInProgress) {
-      document.getElementById('baseSbInput').value = state.baseSb;
-      document.getElementById('baseBbInput').value = state.baseBb;
-      document.getElementById('anteInput').value = state.ante;
+      document.getElementById('baseSbInput').value = cIn(state.baseSb);
+      document.getElementById('baseBbInput').value = cIn(state.baseBb);
+      document.getElementById('anteInput').value = cIn(state.ante);
       document.getElementById('straddleSelect').value = state.straddle ? '1' : '0';
       return toast('Maak eerst de hand af voor je de blinds wijzigt', 'error');
     }
     pushUndo();
-    state.baseSb = Math.max(0.01, rc(document.getElementById('baseSbInput').value || 0.05));
-    state.baseBb = Math.max(state.baseSb, rc(document.getElementById('baseBbInput').value || 0.10));
-    state.ante = Math.max(0, rc(document.getElementById('anteInput').value || 0));
+    state.baseSb = Math.max(1, parseAmount(document.getElementById('baseSbInput').value));
+    state.baseBb = Math.max(state.baseSb, parseAmount(document.getElementById('baseBbInput').value));
+    state.ante = Math.max(0, parseAmount(document.getElementById('anteInput').value));
     state.straddle = document.getElementById('straddleSelect').value === '1';
-    document.getElementById('baseSbInput').value = state.baseSb;
-    document.getElementById('baseBbInput').value = state.baseBb;
-    document.getElementById('anteInput').value = state.ante;
+    document.getElementById('baseSbInput').value = cIn(state.baseSb);
+    document.getElementById('baseBbInput').value = cIn(state.baseBb);
+    document.getElementById('anteInput').value = cIn(state.ante);
     syncModeUI(); save(); renderAll();
   }
 
@@ -905,23 +1350,23 @@
 
   function updateDefaultBuyin() {
     if (isReadOnly) return;
-    state.defaultBuyin = Math.max(0.10, rc(document.getElementById('defaultBuyinInput').value || 5.00));
-    document.getElementById('defaultBuyinInput').value = state.defaultBuyin;
-    document.getElementById('newPlayerBuyin').value = state.defaultBuyin.toFixed(2);
+    state.defaultBuyin = Math.max(10, parseAmount(document.getElementById('defaultBuyinInput').value) || 500);
+    document.getElementById('defaultBuyinInput').value = cIn(state.defaultBuyin);
+    document.getElementById('newPlayerBuyin').value = cIn(state.defaultBuyin);
     save(); renderPlayers(); renderSimpleRows();
   }
 
   function updateBounty72() {
     if (isReadOnly) return;
-    state.bounty72 = Math.max(0, rc(document.getElementById('bounty72Input').value || 0));
-    document.getElementById('bounty72Input').value = state.bounty72;
+    state.bounty72 = Math.max(0, parseAmount(document.getElementById('bounty72Input').value));
+    document.getElementById('bounty72Input').value = cIn(state.bounty72);
     save();
   }
 
   function updateBombDefault() {
     if (isReadOnly) return;
-    state.bombDefault = Math.max(0.05, rc(document.getElementById('bombDefaultInput').value || 1));
-    document.getElementById('bombDefaultInput').value = state.bombDefault;
+    state.bombDefault = Math.max(5, parseAmount(document.getElementById('bombDefaultInput').value) || 100);
+    document.getElementById('bombDefaultInput').value = cIn(state.bombDefault);
     save();
   }
 
@@ -948,7 +1393,7 @@
     const cur = currentActor();
     if (!cur || isReadOnly) return;
     const toCall = Math.max(0, rc(state.currentBet - cur.betThisStreet));
-    if (toCall <= 0.001) { toast(`${cur.name} timed out — checked`, 'info'); handleAction('call'); }
+    if (toCall <= EPS) { toast(`${cur.name} timed out — checked`, 'info'); handleAction('call'); }
     else { toast(`${cur.name} timed out — folded`, 'info'); handleAction('fold'); }
   }
 
@@ -979,6 +1424,180 @@
     }, 1000);
   }
 
+  /* ------------------------------------------------------------- Play Mode */
+
+  // One screen for the phone: whose turn, what it costs, and four big buttons.
+  // It is a second view of the same state, never a second copy of it.
+  function togglePlayMode(force) {
+    state.playMode = typeof force === 'boolean' ? force : !state.playMode;
+    applyPlayMode();
+    save();
+    if (state.playMode) renderPlayMode();
+  }
+
+  function applyPlayMode() {
+    const el = document.getElementById('playMode');
+    if (!el) return;
+    el.classList.toggle('hidden', !state.playMode);
+    document.body.classList.toggle('playing', Boolean(state.playMode));
+    if (state.playMode) renderPlayMode();
+  }
+
+  // €2.50 ↔ 250: one switch, everywhere, so nobody types "2.50" into a cents field.
+  function toggleCentsMode() {
+    state.centsMode = !state.centsMode;
+    save();
+    document.querySelectorAll('.money-input').forEach(inp => {
+      if (inp.dataset.cents === '1') inp.value = cIn(parseAmount(inp.value));
+    });
+    const btn = document.getElementById('pmCentsBtn');
+    if (btn) btn.textContent = state.centsMode ? '¢' : '€';
+    renderAll(); renderSettle(); renderTonight(); renderPlayMode();
+    toast(state.centsMode ? 'Bedragen in centen (250 = €2,50)' : 'Bedragen in euro (€2,50)', 'info');
+  }
+
+  function toggleStraddleNextHand() {
+    if (isReadOnly) return;
+    state.handStraddle = !(state.handStraddle != null ? state.handStraddle : state.straddle);
+    save(); renderPlayMode();
+    toast(state.handStraddle ? 'Volgende hand: straddle' : 'Volgende hand: geen straddle', 'info');
+  }
+
+  function pmQuickSeat() {
+    const nm = prompt('Naam van de speler?');
+    if (!nm || !nm.trim()) return;
+    pushUndo();
+    const bi = rc(state.defaultBuyin);
+    const existing = findPlayerByName(nm.trim());
+    if (existing) { existing.leftTable = false; existing.folded = false; doRebuy(existing, bi); }
+    else state.players.push(createPlayer(nm.trim(), bi));
+    rememberPlayer(nm.trim());
+    save(); renderAll(); renderPlayMode();
+  }
+
+  function pmBetRange() {
+    const cur = currentActor();
+    if (!cur) return { min: 0, max: 0 };
+    const minRaiseTo = minRaiseToFor(cur);
+    const maxAllowed = calculateMaxRaiseTo(cur);
+    const min = minRaiseTo == null ? rc(cur.betThisStreet + Math.max(0, state.currentBet - cur.betThisStreet)) : minRaiseTo;
+    return { min: Math.max(0, min), max: Math.max(0, maxAllowed) };
+  }
+
+  function pmSyncSlider() {
+    const slider = document.getElementById('pmBetSlider');
+    const input = document.getElementById('pmBetInput');
+    const r = pmBetRange();
+    slider.min = r.min; slider.max = Math.max(r.min, r.max);
+    const v = parseAmount(input.value);
+    slider.value = Math.min(r.max, Math.max(r.min, v || r.min));
+  }
+
+  function pmSyncInput() {
+    const slider = document.getElementById('pmBetSlider');
+    const input = document.getElementById('pmBetInput');
+    input.value = cIn(rc(slider.value));
+  }
+
+  function pmAddCents(delta) {
+    const input = document.getElementById('pmBetInput');
+    const r = pmBetRange();
+    const cur = parseAmount(input.value) || r.min;
+    input.value = cIn(Math.min(r.max, Math.max(r.min, rc(cur + delta))));
+    pmSyncSlider();
+  }
+
+  function pmFraction(frac) {
+    const cur = currentActor();
+    if (!cur) return;
+    const toCall = Math.max(0, rc(state.currentBet - cur.betThisStreet));
+    const r = pmBetRange();
+    // a pot-sized raise: call first, then the pot after the call
+    const target = frac >= 1
+      ? r.max
+      : rc(cur.betThisStreet + toCall + Math.round((rc(state.pot) + toCall) * frac));
+    document.getElementById('pmBetInput').value = cIn(Math.min(r.max, Math.max(r.min, target)));
+    pmSyncSlider();
+  }
+
+  function pmRaise() {
+    const val = parseAmount(document.getElementById('pmBetInput').value);
+    if (!val || val <= 0) return toast('Vul een inzet in', 'error');
+    raiseTo(val);
+  }
+
+  function renderPlayMode() {
+    const root = document.getElementById('playMode');
+    if (!root || !state.playMode) return;
+    const seated = getSeatedPlayers();
+    const cur = currentActor();
+
+    document.getElementById('pmStreet').textContent = state.bombPot ? `💣 ${state.street}` : state.street;
+    document.getElementById('pmHand').textContent = '#' + (state.handSeq || 0);
+    const centsBtn = document.getElementById('pmCentsBtn');
+    if (centsBtn) centsBtn.textContent = state.centsMode ? '¢' : '€';
+
+    // setup: only before a hand, and only when the table isn't ready yet
+    const setup = document.getElementById('pmSetup');
+    setup.classList.toggle('hidden', state.handInProgress || (seated.length >= 2 && !state.playModeSetupOpen));
+    document.getElementById('pmSeatCount').textContent = seated.length;
+    const ready = seated.filter(p => rc(p.stack) > 0 && rc(p.buyin) > 0).length;
+    const chk = document.getElementById('pmBuyinCheck');
+    chk.textContent = seated.length === 0 ? 'geen spelers'
+      : ready === seated.length ? `✅ buy-ins klaar (${ready})`
+      : `⚠️ ${seated.length - ready} zonder buy-in`;
+    chk.className = 'pm-check ' + (ready === seated.length && seated.length >= 2 ? 'ok' : 'warn');
+    const straddleOn = state.handStraddle != null ? state.handStraddle : state.straddle;
+    document.getElementById('pmStraddleBtn').textContent = `Straddle: ${straddleOn ? 'aan' : 'uit'}`;
+    document.getElementById('pmDeal').disabled = state.handInProgress || seated.length < 2;
+
+    // whose turn
+    const card = document.getElementById('pmTurnCard');
+    const nameEl = document.getElementById('pmTurnName'), subEl = document.getElementById('pmTurnSub');
+    if (cur) {
+      card.classList.remove('idle');
+      nameEl.textContent = cur.name;
+      const toCall = Math.max(0, rc(state.currentBet - cur.betThisStreet));
+      subEl.textContent = toCall > 0 ? `moet ${f(toCall)} callen` : 'kan checken of inzetten';
+    } else if (state.handInProgress) {
+      card.classList.add('idle');
+      nameEl.textContent = 'Pot toekennen';
+      subEl.textContent = 'inzetrondes klaar';
+    } else {
+      card.classList.add('idle');
+      nameEl.textContent = 'Klaar om te delen';
+      subEl.textContent = seated.length >= 2 ? `${seated.length} spelers aan tafel` : 'zet minstens 2 spelers aan tafel';
+    }
+
+    // the numbers
+    const toCall = cur ? Math.max(0, rc(state.currentBet - cur.betThisStreet)) : 0;
+    const r = pmBetRange();
+    document.getElementById('pmPot').textContent = f(state.pot);
+    document.getElementById('pmToCall').textContent = f(toCall);
+    document.getElementById('pmMin').textContent = cur && minRaiseToFor(cur) != null ? f(r.min) : '—';
+    document.getElementById('pmMax').textContent = cur ? f(r.max) : '—';
+
+    // buttons
+    const canAct = Boolean(cur) && !isReadOnly;
+    const canRaise = canAct && minRaiseToFor(cur) != null && r.max >= r.min && r.max > rc(cur.betThisStreet + toCall) + EPS;
+    const fold = document.getElementById('pmFold'), call = document.getElementById('pmCall'),
+      raise = document.getElementById('pmRaise'), allin = document.getElementById('pmAllin');
+    fold.disabled = !canAct; call.disabled = !canAct; raise.disabled = !canRaise; allin.disabled = !canAct || rc(cur && cur.stack) <= 0;
+    call.textContent = toCall > 0 ? `Call ${f(Math.min(toCall, rc(cur.stack)))}` : 'Check';
+    raise.textContent = state.currentBet > 0 ? 'Raise' : 'Bet';
+    document.getElementById('pmBets').classList.toggle('hidden', !canRaise);
+    document.getElementById('pmAward').classList.toggle('hidden', !(state.pot > 0 && !cur));
+    const input = document.getElementById('pmBetInput');
+    if (canRaise && !parseAmount(input.value)) input.value = cIn(r.min);
+    const slider = document.getElementById('pmBetSlider');
+    if (canRaise) { slider.min = r.min; slider.max = Math.max(r.min, r.max); }
+
+    const sp = computeSidePots();
+    document.getElementById('pmSidePots').textContent = sp.length ? 'Side pots: ' + sp.map((x, i) => `P${i + 1} ${f(x.amount)}`).join(' · ') : '';
+    const last = (state.handHistory || [])[0];
+    document.getElementById('pmLast').textContent = last ? `Laatste: ${last.winners} — ${f(last.amount)}` : '';
+  }
+
   /* --------------------------------------------------------------- players */
 
   function getSeatedPlayers() { return state.players.filter(p => !p.leftTable); }
@@ -1004,7 +1623,7 @@
     const nameIn = document.getElementById('newPlayerName'), buyinIn = document.getElementById('newPlayerBuyin');
     const nm = nameIn.value.trim();
     if (!nm) return toast('Vul een naam in', 'error');
-    const bi = Math.max(0.05, rc(buyinIn.value || state.defaultBuyin));
+    const bi = Math.max(1, parseAmount(buyinIn.value) || rc(state.defaultBuyin));
 
     const existing = state.players.find(p => p.name.toLowerCase() === nm.toLowerCase());
     if (existing && !existing.leftTable) return toast(`${existing.name} is already at the table`, 'error');
@@ -1102,11 +1721,19 @@
   // list" now means exactly "acted since the last full raise" -> cannot raise
   // again (they can only call/fold). A short all-in does not reset the list.
   function raiseLockedFor(player) {
+    if (!player) return true;
+    // a short all-in (smaller than a full raise) closed the betting for everyone who
+    // had already acted and matched: raiseAllowedIds is that whitelist
+    if (Array.isArray(state.raiseAllowedIds) && state.raiseAllowedIds.length >= 0 && state.raiseAllowedIds.length > 0) {
+      const actedAndMatched = state.actedThisStreet.includes(player.id) && !state.raiseAllowedIds.includes(player.id);
+      if (actedAndMatched) return true;
+      if (state.raiseAllowedIds.includes(player.id)) return false;
+    }
     return state.actedThisStreet.includes(player.id);
   }
 
   // A bet into an unopened street is not a raise: no minimum increment applies.
-  function isOpeningBet(player) { return state.currentBet <= 0.001; }
+  function isOpeningBet(player) { return state.currentBet <= EPS; }
 
   function minRaiseToFor(player) {
     const maxAllowed = calculateMaxRaiseTo(player);
@@ -1116,7 +1743,7 @@
       return minBet > 0 ? minBet : null;
     }
     const standard = rc(state.currentBet + state.minRaiseDiff);
-    return standard <= maxAllowed + 0.001 ? standard : null;
+    return standard <= maxAllowed + EPS ? standard : null;
   }
 
   function currentActor() {
@@ -1172,6 +1799,7 @@
 
     pushUndo();
     const b = blinds();
+    state.handSeq = (Number(state.handSeq) || 0) + 1;
 
     state.players.forEach(p => {
       p.betThisStreet = 0; p.totalInHand = 0; p.allIn = false;
@@ -1200,6 +1828,8 @@
       state.actedThisStreet = [];
     } else {
       const n = active.length;
+      // heads-up the button posts the small blind and acts first preflop,
+      // and the big blind (the other seat) acts first on every street after
       const sbIdx = n === 2 ? dealerIdx : (dealerIdx + 1) % n;
       const bbIdx = n === 2 ? (dealerIdx + 1) % n : (dealerIdx + 2) % n;
       const sb = active[sbIdx], bb = active[bbIdx];
@@ -1209,16 +1839,21 @@
       postBlind(sb, b.sb);
       postBlind(bb, b.bb);
 
+      // UTG straddle: posted by the seat after the BB. The setting allows it for the
+      // evening, but each hand can post it or skip it (the phone's straddle button).
       let firstIdx = (bbIdx + 1) % n;
-      if (state.straddle && n >= 3) {
+      const wantStraddle = n >= 3 && (state.handStraddle != null ? Boolean(state.handStraddle) : Boolean(state.straddle));
+      if (wantStraddle) {
         const straddler = active[firstIdx];
         const straddleAmt = rc(b.bb * 2);
         if (straddler && straddler.stack > 0) {
           postBlind(straddler, straddleAmt);
           state.straddleId = straddler.id;
+          state.straddleAmount = rc(Math.min(straddleAmt, straddler.totalInHand));
           firstIdx = (firstIdx + 1) % n;
         }
       }
+      if (!state.straddleId) state.straddleAmount = 0;
 
       state.street = 'PREFLOP';
       state.currentBet = Math.max(sb.betThisStreet, bb.betThisStreet, ...active.map(p => p.betThisStreet));
@@ -1226,8 +1861,11 @@
       state.minRaiseDiff = state.straddleId ? rc(b.bb * 2) : b.bb;
       // Blinds and straddle are live bets, not actions: nobody has acted yet.
       state.actedThisStreet = [];
-      state.roundStartId = active[firstIdx].id;
-      firstToAct = active[firstIdx];
+      state.raiseAllowedIds = active.filter(p => !p.allIn).map(p => p.id);
+      // heads-up: the button opens the action; 3+ handed: the seat after the blinds (and straddle)
+      const hu = n === 2;
+      state.roundStartId = hu ? sb.id : active[firstIdx].id;
+      firstToAct = hu ? sb : active[firstIdx];
     }
 
     state.pot = rc(active.reduce((sum, p) => sum + p.totalInHand, 0));
@@ -1245,7 +1883,9 @@
     }
     setTurnTo(actor);
 
+    assertInvariants('deal');
     settleRound();
+    assertInvariants('deal');
     save(); renderAll();
   }
 
@@ -1253,6 +1893,11 @@
     if (isReadOnly) return;
     if (state.trackHands === false) return toast('Simpele modus: hand-tracking staat uit — gebruik Buy-in / Cashen', 'info');
     if (state.handInProgress) return toast('Er loopt al een hand — ken eerst de pot toe', 'error');
+    const seated = getSeatedPlayers();
+    const noChips = seated.filter(p => rc(p.stack) <= 0 && !p.sittingOut);
+    if (noChips.length) return toast(`${noChips.map(p => p.name).join(', ')} heeft geen chips — boek bij of zet ze op pauze`, 'error');
+    const noBuyin = seated.filter(p => rc(p.buyin) <= 0);
+    if (noBuyin.length) return toast(`${noBuyin.map(p => p.name).join(', ')} zit zonder buy-in — zet een buy-in voor je deelt`, 'error');
     dealCommon({}, false);
   }
 
@@ -1264,7 +1909,7 @@
     const eligible = getSeatedPlayers().filter(p => p.stack > 0);
     if (eligible.length < 2) return toast('Minimaal 2 spelers met chips nodig', 'error');
     const input = document.getElementById('bombAmountInput');
-    input.value = rc(state.bombDefault).toFixed(2);
+    input.value = cIn(state.bombDefault);
     updateBombHint();
     document.getElementById('bombModal').classList.add('open');
   }
@@ -1273,21 +1918,21 @@
 
   function setBombQuick(bbMultiple) {
     const input = document.getElementById('bombAmountInput');
-    input.value = rc(blinds().bb * bbMultiple).toFixed(2);
+    input.value = cIn(rc(blinds().bb * bbMultiple));
     updateBombHint();
   }
 
   function updateBombHint() {
-    const amt = Math.max(0, rc(document.getElementById('bombAmountInput').value));
+    const amt = Math.max(0, parseAmount(document.getElementById('bombAmountInput').value));
     const n = getSeatedPlayers().filter(p => p.stack > 0).length;
     document.getElementById('bombTotalHint').textContent = `${n} player${n === 1 ? '' : 's'} × ${f(amt)} = ${f(rc(amt * n))} in the pot. Short stacks post what they have.`;
   }
 
   function confirmBombPot() {
-    const amt = rc(document.getElementById('bombAmountInput').value);
+    const amt = parseAmount(document.getElementById('bombAmountInput').value);
     if (!amt || amt <= 0) return toast('Vul het bomb-bedrag per speler in', 'error');
     state.bombDefault = amt;
-    document.getElementById('bombDefaultInput').value = amt;
+    document.getElementById('bombDefaultInput').value = cIn(amt);
     closeBombModal();
     dealCommon({ bomb: amt }, true);
     toast(`💣 Bomb pot started (${f(amt)} each)`, 'info');
@@ -1304,22 +1949,29 @@
     const toCall = Math.max(0, rc(state.currentBet - player.betThisStreet));
     const maxAllowed = calculateMaxRaiseTo(player);
 
+    // what the stats need: the decision, the size of it and what it faced
+    const facing = toCall > 0;
+    const potBefore = rc(state.pot);
+    const betBefore = rc(player.betThisStreet);
+
     if (type === 'fold') {
       player.folded = true;
+      recordAction(player, 'FOLD', 0, { facing, potBefore, toCall });
     } else if (type === 'call') {
       const pay = Math.min(player.stack, toCall);
       player.stack = rc(player.stack - pay); player.betThisStreet = rc(player.betThisStreet + pay);
       player.totalInHand = rc(player.totalInHand + pay); state.pot = rc(state.pot + pay);
       if (player.stack === 0) player.allIn = true;
+      recordAction(player, toCall > 0 ? 'CALL' : 'CHECK', pay, { facing, potBefore, toCall });
     } else if (type === 'pot') {
-      if (toCall > 0 && maxAllowed <= player.betThisStreet + toCall + 0.001) { return handleAction('call'); }
+      if (toCall > 0 && maxAllowed <= player.betThisStreet + toCall + EPS) { return handleAction('call'); }
       if (raiseLockedFor(player)) { undoStack.pop(); return toast('De inzet is niet heropend — je kunt alleen callen of folden', 'error'); }
       applyBetOrRaise(player, maxAllowed);
     } else if (type === 'allin') {
       const allInTotal = rc(player.betThisStreet + player.stack);
-      const capped = allInTotal > maxAllowed + 0.001;
+      const capped = allInTotal > maxAllowed + EPS;
       if (capped) toast(`Pot-limit cap is ${f(maxAllowed)} — capped to the pot`, 'info');
-      if (allInTotal > state.currentBet + 0.001 && raiseLockedFor(player) && !capped) {
+      if (allInTotal > state.currentBet + EPS && raiseLockedFor(player) && !capped) {
         undoStack.pop(); return toast('De inzet is niet heropend — je kunt alleen callen of folden', 'error');
       }
       applyBetOrRaise(player, capped ? maxAllowed : allInTotal);
@@ -1327,18 +1979,30 @@
       applyBetOrRaise(player, customTotalBet);
     }
 
+    if (type === 'custom' || type === 'pot' || type === 'allin') {
+      const raised = rc(player.betThisStreet) > betBefore + EPS && rc(player.betThisStreet) > 0;
+      if (raised) recordAction(player, facing ? 'RAISE' : 'BET', rc(player.betThisStreet - betBefore), { facing, potBefore, toCall });
+    }
+
     if (!state.actedThisStreet.includes(player.id)) state.actedThisStreet.push(player.id);
+    assertInvariants('action');
     settleRound();
+    assertInvariants('action');
     soundFor(type); buzz(); keepAwake();
     save(); renderAll();
   }
 
   function handleCustomRaise() {
+    return raiseTo(parseAmount(document.getElementById('customBetInput').value));
+  }
+
+  // One raise path for the desktop input and the phone's big buttons: same rules,
+  // same minimums, same pot-limit cap, whichever screen asked.
+  function raiseTo(val) {
     if (isReadOnly || !state.handInProgress) return;
     const player = currentActor();
     if (!player) return;
 
-    const val = rc(document.getElementById('customBetInput').value);
     if (!val || val <= 0) return toast('Vul een geldig inzet- of verhoogbedrag in', 'error');
 
     const toCall = Math.max(0, rc(state.currentBet - player.betThisStreet));
@@ -1346,14 +2010,14 @@
     const maxAllowed = calculateMaxRaiseTo(player);
     const playerAllInTotal = rc(player.betThisStreet + player.stack);
 
-    if (toCall > 0 && val <= callTarget + 0.001) return handleAction('call');
-    if (val > maxAllowed + 0.001) return toast(`Max pot bet is ${f(maxAllowed)}`, 'error');
+    if (toCall > 0 && val <= callTarget + EPS) return handleAction('call');
+    if (val > maxAllowed + EPS) return toast(`Max pot bet is ${f(maxAllowed)}`, 'error');
 
     const minRaiseTo = minRaiseToFor(player);
     if (minRaiseTo === null) return toast('De inzet is niet heropend — je kunt alleen callen of folden', 'error');
 
-    const isShortAllIn = Math.abs(val - playerAllInTotal) < 0.001 && val < minRaiseTo - 0.001;
-    if (val < minRaiseTo - 0.001 && !isShortAllIn && !isOpeningBet(player)) return toast(`Minimum raise to ${f(minRaiseTo)}`, 'error');
+    const isShortAllIn = Math.abs(val - playerAllInTotal) < EPS && val < minRaiseTo - EPS;
+    if (val < minRaiseTo - EPS && !isShortAllIn && !isOpeningBet(player)) return toast(`Minimum raise to ${f(minRaiseTo)}`, 'error');
 
     handleAction('custom', val);
   }
@@ -1367,16 +2031,21 @@
     const actualAdd = Math.min(Math.max(0, player.stack), needed);
     const newTotalBet = rc(player.betThisStreet + actualAdd);
 
-    if (newTotalBet > state.currentBet + 0.001) {
+    if (newTotalBet > state.currentBet + EPS) {
       const diff = rc(newTotalBet - state.currentBet);
-      if (diff >= state.minRaiseDiff - 0.001) {
+      if (diff >= state.minRaiseDiff - EPS) {
         // full bet/raise: new increment, betting reopens for everyone else
         state.minRaiseDiff = diff;
         state.currentBet = newTotalBet;
         state.actedThisStreet = [player.id];   // everyone else must act again
+        state.raiseAllowedIds = state.players.filter(p => p.activeInHand && !p.folded && !p.allIn).map(p => p.id);
       } else {
-        // short all-in raise: highest bet stands, nobody's betting is reopened
+        // short all-in raise: the higher bet stands, but a player who already acted
+        // and matched the old bet may only call or fold from here on
         state.currentBet = newTotalBet;
+        if (!Array.isArray(state.raiseAllowedIds)) state.raiseAllowedIds = [];
+        const acted = state.actedThisStreet.filter(id => id !== player.id);
+        state.raiseAllowedIds = state.raiseAllowedIds.filter(id => !acted.includes(id));
       }
     }
 
@@ -1386,6 +2055,280 @@
     player.betThisStreet = rc(player.betThisStreet + taken);
     player.totalInHand = rc(player.totalInHand + taken); state.pot = rc(state.pot + taken);
     if (player.stack <= 0) { player.stack = 0; player.allIn = true; }
+  }
+
+  /* ------------------------------------------------------------ poker stats */
+
+  // The buckets the size of a bet is filed under, as a share of the pot it faced.
+  const SIZING_BUCKETS = [
+    { key: 'lt33', label: '<33%', test: r => r < 0.33 },
+    { key: '33_50', label: '33–50%', test: r => r >= 0.33 && r < 0.5 },
+    { key: '50_75', label: '50–75%', test: r => r >= 0.5 && r < 0.75 },
+    { key: '75_100', label: '75–100%', test: r => r >= 0.75 && r < 1 },
+    { key: 'over', label: 'Pot / overbet', test: r => r >= 1 }
+  ];
+
+  function emptyStatBlock() {
+    return {
+      hands: 0, vpip: 0, pfr: 0, threeBet: 0, facedThreeBet: 0,
+      folds: 0, foldsByStreet: { PREFLOP: 0, FLOP: 0, TURN: 0, RIVER: 0 },
+      foldToBet: 0, facedBet: 0, foldToCbet: 0, facedCbet: 0,
+      bets: 0, raises: 0, checks: 0, calls: 0, allins: 0,
+      betByStreet: { PREFLOP: 0, FLOP: 0, TURN: 0, RIVER: 0 },
+      raiseByStreet: { PREFLOP: 0, FLOP: 0, TURN: 0, RIVER: 0 },
+      firstToBet: 0, betFacing: 0,
+      sizeSum: 0, sizeCount: 0, sizes: {}, sizeAmounts: {},
+      potsWon: 0, potHands: 0, biggestWon: 0, biggestLost: 0,
+      rebuys: 0, bounty72: 0, bountiesPaid: 0, bombPots: 0,
+      vs: {}, beatenBy: {}
+    };
+  }
+
+  // Fold a hand timeline + its result into one player's counters.
+  function foldHandInto(block, hand, pid) {
+    const actions = (hand.actions || []);
+    const mine = actions.filter(a => a.id === pid);
+    if (mine.length === 0 && !(hand.players || []).some(p => p.id === pid)) return block;
+    const me = (hand.players || []).find(p => p.id === pid);
+    block.hands += 1;
+    if (me) {
+      block.potHands += 1;
+      if (me.won > 0) {
+        block.potsWon += 1;
+        block.biggestWon = Math.max(block.biggestWon, rc(me.won));
+      } else {
+        block.biggestLost = Math.max(block.biggestLost, rc(me.putIn || 0));
+      }
+    }
+    let vpip = false, pfr = false, threeBet = false;
+    const seenRaise = { PREFLOP: 0 };
+    mine.forEach(a => {
+      const st = a.street;
+      if (a.action === 'FOLD') {
+        block.folds += 1;
+        if (block.foldsByStreet[st] != null) block.foldsByStreet[st] += 1;
+        if (a.facing) block.foldToBet += 1;
+        if (a.facing && st === 'FLOP' && a.toCall > 0) block.foldToCbet += 1;
+      } else if (a.action === 'CHECK') {
+        block.checks += 1;
+      } else if (a.action === 'CALL') {
+        block.calls += 1;
+        if (st === 'PREFLOP') vpip = true;
+        if (a.facing) { block.facedBet += 1; if (st === 'FLOP') block.facedCbet += 1; }
+      } else if (a.action === 'BET' || a.action === 'RAISE') {
+        if (a.action === 'BET') { block.bets += 1; if (block.betByStreet[st] != null) block.betByStreet[st] += 1; if (a.facing) block.betFacing += 1; else block.firstToBet += 1; }
+        else { block.raises += 1; if (block.raiseByStreet[st] != null) block.raiseByStreet[st] += 1; }
+        if (st === 'PREFLOP') {
+          vpip = true; pfr = true;
+          if (seenRaise.PREFLOP > 0) threeBet = true;
+        }
+        // the size of the bet as a share of the pot it was made into
+        const potRef = Math.max(rc(a.potBefore), rc(a.toCall), 1);
+        const ratio = rc(a.amount) / potRef;
+        block.sizeSum += ratio; block.sizeCount += 1;
+        const bucket = SIZING_BUCKETS.find(b => b.test(ratio));
+        if (bucket) block.sizes[bucket.key] = (block.sizes[bucket.key] || 0) + 1;
+        const key = String(rc(a.amount));
+        block.sizeAmounts[key] = (block.sizeAmounts[key] || 0) + 1;
+      } else if (a.action === 'ALLIN' || (a.amount > 0 && a.stackAfter === 0 && (a.action === 'BET' || a.action === 'RAISE'))) {
+        block.allins += 1;
+      }
+      if (a.action === 'RAISE' && st === 'PREFLOP') seenRaise.PREFLOP += 1;
+      if (a.action === 'CALL' && st === 'PREFLOP' && a.facing) block.facedThreeBet += 1;
+    });
+    if (vpip) block.vpip += 1;
+    if (pfr) block.pfr += 1;
+    if (threeBet) block.threeBet += 1;
+    if (hand.bombPot) block.bombPots += 1;
+    // head-to-head: this hand's winners beat this hand's other contributors
+    const winners = (hand.winners || []).filter(w => w.id !== pid);
+    if (me && me.won > 0) {
+      (hand.players || []).filter(p => p.id !== pid && p.won === 0).forEach(l => { block.vs[l.name] = (block.vs[l.name] || 0) + 1; });
+    } else if (winners.length) {
+      winners.forEach(w => { block.beatenBy[w.name] = (block.beatenBy[w.name] || 0) + 1; });
+    }
+    return block;
+  }
+
+  // All of a player's stats: the saved All-Time hands, tonight's hands, and the
+  // session counters the app has always kept.
+  function pokerStatsFor(name, opts) {
+    const o = opts || {};
+    const block = emptyStatBlock();
+    const store = loadAllTimeStore();
+    const allHands = [];
+    (store.sessions || []).forEach(sn => (sn.hands || []).forEach(h => allHands.push(h)));
+    if (o.includeLive !== false) (state.handLogs || []).forEach(h => allHands.push(h));
+    // the hand being played right now counts too, so the stats move as the night goes
+    if (o.includeLive !== false && Array.isArray(state.handLog) && state.handLog.length) {
+      const cur = state.handSeq || 0;
+      const actions = state.handLog.filter(x => x.hand === cur);
+      if (actions.length) allHands.push({
+        hand: cur, totalPot: rc(state.pot), street: state.street, actions, winners: [],
+        players: state.players.filter(p => p.activeInHand && rc(p.totalInHand) > 0)
+          .map(p => ({ id: p.id, name: p.name, putIn: rc(p.totalInHand), won: 0, folded: p.folded, allIn: p.allIn }))
+      });
+    }
+    // a hand is keyed by the player's name: ids are per night, names are forever
+    const pidOf = h => {
+      const p = (h.players || []).find(x => x.name === name) || (h.actions || []).find(x => x.name === name);
+      return p ? p.id : null;
+    };
+    allHands.forEach(h => {
+      const pid = pidOf(h);
+      if (pid) foldHandInto(block, h, pid);
+    });
+    const live = sessionPlayerByName(name);
+    const d = (store.players || {})[name] || {};
+    block.rebuys = ((live && live.rebuys) || 0) + (d.rebuys || 0);
+    block.bounty72 = ((live && live.bounty72) || 0) + (d.bounty72 || 0);
+    block.bountiesPaid = ((live && live.bountiesPaid) || 0) + (d.bountiesPaid || 0);
+    block.bombPots = Math.max(block.bombPots, ((live && live.bombPots) || 0) + (d.bombPots || 0));
+    block.potsWon = Math.max(block.potsWon, ((live && live.potsWon) || 0) + (d.potsWon || 0));
+    block.biggestWon = Math.max(block.biggestWon, (live && live.biggestPot) || 0, d.biggestPot || 0);
+    block.biggestLost = Math.max(block.biggestLost, (live && live.biggestLoss) || 0, d.biggestLoss || 0);
+    // money: All-Time net plus what is on the table tonight
+    block.net = rc(d.net || 0);
+    block.nights = d.nights || 0;
+    block.inAmt = d.inAmt || 0;
+    block.wins = d.wins || 0;
+    block.bestNight = d.bestNight != null ? d.bestNight : null;
+    block.worstNight = d.worstNight != null ? d.worstNight : null;
+    return block;
+  }
+
+  const pctOf = (n, d) => d > 0 ? Math.round((n / d) * 100) : 0;
+  const pct1 = (n, d) => d > 0 ? ((n / d) * 100).toFixed(1) : '—';
+
+  // The headline numbers: the ones worth seeing at a glance on a phone.
+  function statHeadlines(s) {
+    const af = (s.bets + s.raises) > 0 ? ((s.bets + s.raises) / Math.max(1, s.checks + s.calls)).toFixed(2) : '—';
+    return [
+      { label: 'Handen', value: s.hands },
+      { label: 'VPIP', value: pctOf(s.vpip, s.hands) + '%' },
+      { label: 'PFR', value: pctOf(s.pfr, s.hands) + '%' },
+      { label: '3-Bet', value: pctOf(s.threeBet, s.hands) + '%' },
+      { label: 'AF', value: af },
+      { label: 'Fold', value: pctOf(s.folds, s.hands) + '%' },
+      { label: 'Wint pot', value: pctOf(s.potsWon, s.potHands) + '%' },
+      { label: 'Gem. bet', value: s.sizeCount ? Math.round((s.sizeSum / s.sizeCount) * 100) + '% pot' : '—' }
+    ];
+  }
+
+  function statDetails(s) {
+    const streetRow = (obj) => STREETS.map(st => `${st.slice(0, 4)} ${obj[st] || 0}`).join(' · ');
+    const sizeRows = SIZING_BUCKETS.map(b => {
+      const n = s.sizes[b.key] || 0;
+      const share = pctOf(n, s.sizeCount);
+      return `<div class="stat-size-row"><span>${b.label}</span><span class="stat-bar"><i style="width:${share}%"></i></span><span>${n}× (${share}%)</span></div>`;
+    }).join('');
+    const topSizes = Object.entries(s.sizeAmounts).sort((a, b) => b[1] - a[1]).slice(0, 4)
+      .map(([amt, n]) => `${f(Number(amt))} ×${n}`).join(' · ') || '—';
+    return `
+      <details class="stat-details">
+        <summary>Folds · per street en waar</summary>
+        <div class="stat-grid">
+          <div><span class="hint">Folds totaal</span><strong>${s.folds}</strong></div>
+          <div><span class="hint">Fold vs. bet</span><strong>${pctOf(s.foldToBet, s.facedBet)}% (${s.foldToBet}/${s.facedBet})</strong></div>
+          <div><span class="hint">Fold vs. c-bet</span><strong>${pctOf(s.foldToCbet, s.facedCbet)}% (${s.foldToCbet}/${s.facedCbet})</strong></div>
+        </div>
+        <div class="hint" style="margin-top:6px;">${streetRow(s.foldsByStreet)}</div>
+      </details>
+      <details class="stat-details">
+        <summary>Inzetten · straat en positie</summary>
+        <div class="stat-grid">
+          <div><span class="hint">Bets</span><strong>${s.bets}</strong></div>
+          <div><span class="hint">Raises</span><strong>${s.raises}</strong></div>
+          <div><span class="hint">Checks</span><strong>${s.checks}</strong></div>
+          <div><span class="hint">Calls</span><strong>${s.calls}</strong></div>
+          <div><span class="hint">First to bet</span><strong>${s.firstToBet}</strong></div>
+          <div><span class="hint">Bet vs. inzet</span><strong>${s.betFacing}</strong></div>
+        </div>
+        <div class="hint" style="margin-top:6px;">Bets: ${streetRow(s.betByStreet)}<br/>Raises: ${streetRow(s.raiseByStreet)}</div>
+      </details>
+      <details class="stat-details">
+        <summary>Inzetgrootte t.o.v. de pot</summary>
+        ${sizeRows}
+        <div class="hint" style="margin-top:6px;">Gemiddeld ${s.sizeCount ? Math.round((s.sizeSum / s.sizeCount) * 100) : 0}% pot · meest gebruikt: ${topSizes}</div>
+      </details>
+      <details class="stat-details">
+        <summary>Potten en bounties</summary>
+        <div class="stat-grid">
+          <div><span class="hint">Potten gewonnen</span><strong>${s.potsWon}</strong></div>
+          <div><span class="hint">Grootste pot</span><strong class="pos">${f(s.biggestWon)}</strong></div>
+          <div><span class="hint">Grootste verlies</span><strong class="neg">${f(s.biggestLost)}</strong></div>
+          <div><span class="hint">All-in</span><strong>${s.allins}</strong></div>
+          <div><span class="hint">7-2 bounties</span><strong>${s.bounty72}</strong></div>
+          <div><span class="hint">Rebuys</span><strong>${s.rebuys}</strong></div>
+        </div>
+      </details>`;
+  }
+
+  // A compact block for the player sheet and the profile: headline + fold-away detail.
+  function pokerStatsBlock(name) {
+    const s = pokerStatsFor(name);
+    if (!s.hands) {
+      return `<div class="hint" style="margin-top:8px;">Nog geen handen met acties voor ${esc(name)}. De stats beginnen te lopen zodra er handen gespeeld worden in de hand-tracking modus.</div>`;
+    }
+    const heads = statHeadlines(s).map(h => `<div><span class="hint">${h.label}</span><strong>${h.value}</strong></div>`).join('');
+    return `<div class="stat-grid" style="margin-top:8px;">${heads}</div>${statDetails(s)}`;
+  }
+
+  /* ---------------------------------------------------------- hand logging */
+
+  // Every tap becomes a line in the current hand's timeline: who, what, how much,
+  // on which street, facing what. The stats are computed from this log, so a stat
+  // can always be traced back to the hand it came from.
+  function recordAction(player, action, amount, extra) {
+    if (isReadOnly || !state.handInProgress || !player) return;
+    if (!Array.isArray(state.handLog)) state.handLog = [];
+    const o = extra || {};
+    state.handLog.push({
+      hand: state.handSeq || 0,
+      street: state.street,
+      id: player.id,
+      name: player.name,
+      action,
+      amount: rc(amount || 0),
+      toCall: rc(o.toCall || 0),
+      facing: Boolean(o.facing),
+      potBefore: rc(o.potBefore || 0),
+      betBefore: rc(player.betThisStreet || 0),
+      stackAfter: rc(player.stack || 0),
+      at: new Date().toISOString()
+    });
+    if (state.handLog.length > 1200) state.handLog = state.handLog.slice(-1200);
+  }
+
+  // Called once the pot is paid: the hand's own totals, then the log stays for the stats.
+  function closeHandLog(shares, totalPot) {
+    if (!Array.isArray(state.handLog) || state.handLog.length === 0) return;
+    const hand = state.handSeq || 0;
+    // keep the hand's actions with its result: the stats are computed from them later
+    const inThisHand = state.handLog.filter(x => x.hand === hand).map(x => Object.assign({}, x));
+    const contributors = state.players.filter(p => p.activeInHand && rc(p.totalInHand) > 0);
+    const summary = {
+      hand, totalPot: rc(totalPot),
+      street: state.street,
+      winners: (shares || []).map(s => {
+        const p = state.players.find(x => x.id === s.id);
+        return p ? { id: p.id, name: p.name, amt: rc(s.amt) } : null;
+      }).filter(Boolean),
+      players: contributors.map(p => ({
+        id: p.id, name: p.name, putIn: rc(p.totalInHand),
+        won: rc((shares || []).filter(s => s.id === p.id).reduce((a, s) => a + s.amt, 0)),
+        folded: Boolean(p.folded), allIn: Boolean(p.allIn),
+        foldedOn: (inThisHand.find(x => x.id === p.id && x.action === 'FOLD') || {}).street || null
+      })),
+      actions: inThisHand,
+      bombPot: Boolean(state.bombPot),
+      at: new Date().toISOString()
+    };
+    if (!Array.isArray(state.handLogs)) state.handLogs = [];
+    state.handLogs.push(summary);
+    if (state.handLogs.length > 600) state.handLogs = state.handLogs.slice(-600);
+    // keep only the last few hands' raw actions in the saved state
+    state.handLog = state.handLog.filter(x => x.hand > hand - 3);
   }
 
   function recordHandSummary(winnersText, amountWon) {
@@ -1410,13 +2353,13 @@
     if (canAct.length === 1) {
       const p = canAct[0];
       // one player left who can act: done unless they still owe chips
-      return p.betThisStreet >= state.currentBet - 0.001;
+      return p.betThisStreet >= state.currentBet - EPS;
     }
     // everyone who can still act has matched the bet and has had their turn since the last raise
-    const allMatched = canAct.every(p => p.betThisStreet >= state.currentBet - 0.001);
+    const allMatched = canAct.every(p => p.betThisStreet >= state.currentBet - EPS);
     if (!allMatched) {
       // a short all-in can leave one player owing chips they can only call: that just ends the round
-      const owing = canAct.filter(p => p.betThisStreet < state.currentBet - 0.001);
+      const owing = canAct.filter(p => p.betThisStreet < state.currentBet - EPS);
       return owing.length === 1 && raiseLockedFor(owing[0]);
     }
     // everyone still to act has either acted, or can no longer raise (short all-in) and has matched
@@ -1431,6 +2374,7 @@
     if (contenders.length === 1) {
       const wonAmt = state.pot;
       contenders[0].stack = rc(contenders[0].stack + wonAmt);
+      closeHandLog([{ id: contenders[0].id, amt: wonAmt }], wonAmt);
       recordHandSummary(contenders[0].name, wonAmt);
       toast(`${contenders[0].name} wins ${f(wonAmt)}`, 'success');
       endHand();
@@ -1441,8 +2385,10 @@
     if (!roundComplete()) {
       const cur = currentActor();
       if (cur) {
-        const owes = cur.betThisStreet < state.currentBet - 0.001;
-        if (!state.actedThisStreet.includes(cur.id) || owes) return;   // still their turn
+        const owes = cur.betThisStreet < state.currentBet - EPS;
+        const canRaise = !raiseLockedFor(cur);
+        // still their turn: they owe chips, or they can still raise and have not chosen yet
+        if (owes || (canRaise && !state.actedThisStreet.includes(cur.id))) return;
       }
       // whoever is next clockwise from the current player (or the round's start)
       const from = state.players[state.turnIndex] ? state.players[state.turnIndex].id : state.roundStartId;
@@ -1459,6 +2405,7 @@
     const curIdx = STREETS.indexOf(state.street);
     state.players.forEach(p => { p.betThisStreet = 0; });
     state.currentBet = 0; state.minRaiseDiff = blinds().bb; state.actedThisStreet = [];
+    state.raiseAllowedIds = seatsInHand().filter(p => !p.folded && !p.allIn).map(p => p.id);
 
     const canAct = seatsInHand().filter(p => !p.folded && !p.allIn);
 
@@ -1477,8 +2424,15 @@
     state.street = STREETS[curIdx + 1];
     // postflop action starts left of the dealer; heads-up the BB acts first
     const dealerIdx = state.players.findIndex(p => p.id === state.dealerId);
-    const ordered = state.players.slice(dealerIdx + 1).concat(state.players.slice(0, dealerIdx + 1));
-    const first = ordered.find(p => p.activeInHand && !p.folded && !p.allIn) || null;
+    const inHand = seatsInHand().filter(p => !p.folded && !p.allIn);
+    let first = null;
+    if (inHand.length === 2) {
+      // heads-up postflop: the big blind (the seat that is not the button) leads
+      first = inHand.find(p => p.id !== state.dealerId) || inHand[0];
+    } else {
+      const ordered = state.players.slice(dealerIdx + 1).concat(state.players.slice(0, dealerIdx + 1));
+      first = ordered.find(p => p.activeInHand && !p.folded && !p.allIn) || null;
+    }
     state.roundStartId = first ? first.id : null;
     setTurnTo(first);
   }
@@ -1486,13 +2440,13 @@
   /* ------------------------------------------------------- bet size helpers */
 
   function updateBetFromSlider() {
-    document.getElementById('customBetInput').value = rc(document.getElementById('betSlider').value).toFixed(2);
+    document.getElementById('customBetInput').value = cIn(document.getElementById('betSlider').value);
   }
 
   function updateSliderFromInput() {
     const slider = document.getElementById('betSlider');
     const maxV = rc(slider.max), minV = rc(slider.min);
-    let v = rc(document.getElementById('customBetInput').value);
+    let v = parseAmount(document.getElementById('customBetInput').value);
     if (Number.isNaN(v)) v = minV;
     slider.value = Math.min(maxV, Math.max(minV, v));
   }
@@ -1519,7 +2473,7 @@
     else if (mode === 'pot') target = maxAllowed;
 
     const clamped = Math.min(maxAllowed, Math.max(minRaiseTo, target));
-    document.getElementById('customBetInput').value = clamped.toFixed(2);
+    document.getElementById('customBetInput').value = cIn(clamped);
     updateSliderFromInput();
   }
 
@@ -1548,25 +2502,69 @@
     return amount;
   }
 
-  function computeSidePots() {
-    const contributors = state.players.filter(p => p.totalInHand > 0);
+  // Side pots, in integer cents: every distinct contribution level makes one layer,
+  // everybody who put in at least that much shares the layer, and folded chips stay
+  // in the pot they were paid into (dead money) without being eligible to win it.
+  function sidePotsFor(list) {
+    const contributors = (list || []).filter(p => rc(p.totalInHand) > 0);
     if (contributors.length === 0) return [];
-    const levels = [...new Set(contributors.map(p => p.totalInHand))].sort((a, b) => a - b);
+    const levels = [...new Set(contributors.map(p => rc(p.totalInHand)))].sort((a, b) => a - b);
     const pots = [];
     let prevLevel = 0;
-
-    for (const lvl of levels) {
-      const slice = rc(lvl - prevLevel);
-      if (slice <= 0) continue;
-      const inSlice = contributors.filter(p => p.totalInHand >= lvl);
-      const amount = rc(slice * inSlice.length);
+    levels.forEach(lvl => {
+      const slice = lvl - prevLevel;
+      if (slice <= 0) return;
+      const inSlice = contributors.filter(p => rc(p.totalInHand) >= lvl);
+      const amount = slice * inSlice.length;
       const eligible = inSlice.filter(p => !p.folded);
-      if (amount > 0 && eligible.length > 0) {
-        pots.push({ amount, eligibleIds: eligible.map(p => p.id), eligibleNames: eligible.map(p => p.name) });
-      }
+      if (amount > 0) pots.push({ amount, eligibleIds: eligible.map(p => p.id), eligibleNames: eligible.map(p => p.name) });
       prevLevel = lvl;
-    }
+    });
+    return pots;
+  }
+
+  function computeSidePots() {
+    const pots = sidePotsFor(state.players);
     return pots.length <= 1 ? [] : pots;
+  }
+
+  /* ------------------------------------------------------- state invariants */
+
+  // After every deal, action, rebuy, cash-out, undo or correction: is the table
+  // still a table? This never throws and never blocks play; it repairs what is
+  // mechanically impossible (a negative stack, a pot below the chips committed)
+  // and reports the rest through the integrity badge.
+  function assertInvariants(where) {
+    const issues = [];
+    const players = Array.isArray(state.players) ? state.players : [];
+
+    players.forEach(p => {
+      if (!Number.isFinite(Number(p.stack))) p.stack = 0;
+      if (rc(p.stack) < 0) { issues.push(`${p.name}: negatieve stack`); p.stack = 0; }
+      if (rc(p.betThisStreet) < 0) p.betThisStreet = 0;
+      if (rc(p.totalInHand) < 0) p.totalInHand = 0;
+      if (rc(p.stack) === 0 && p.activeInHand && !p.folded) p.allIn = true;
+    });
+
+    // folded and all-in players can never be the player to act
+    const cur = state.players[state.turnIndex];
+    if (state.handInProgress && (!cur || cur.folded || cur.allIn || !cur.activeInHand)) {
+      const nxt = cur ? nextActorFrom(cur.id) : null;
+      setTurnTo(nxt);
+      if (!nxt) { issues.push('niemand kan nog acteren'); }
+    }
+
+    // the pot must hold exactly the chips committed this hand
+    const committed = players.reduce((sum, p) => sum + rc(p.totalInHand), 0);
+    if (state.handInProgress && committed > 0 && rc(state.pot) !== committed) {
+      issues.push(`pot ${f(state.pot)} ≠ inzet ${f(committed)}`);
+      state.pot = committed;
+    }
+    if (rc(state.pot) < 0) { state.pot = 0; issues.push('pot was negatief'); }
+
+    if (issues.length) state.lastInvariantIssues = issues.slice(0, 6);
+    else delete state.lastInvariantIssues;
+    return issues;
   }
 
   /* ---------------------------------------------------------------- awards */
@@ -1577,7 +2575,7 @@
     const returned = returnUncalledBet();
     if (returned > 0) toast(`Uncalled ${f(returned)} returned to the bettor`, 'info');
     document.getElementById('modalPotTotal').textContent = f(state.pot);
-    document.getElementById('modal72Amt').textContent = rc(state.bounty72).toFixed(2);
+    document.getElementById('modal72Amt').textContent = f(state.bounty72);
     document.getElementById('win72Checkbox').checked = false;
     document.getElementById('win72WinnerSelector').classList.add('hidden');
     document.getElementById('splitTypeSelect').value = 'single';
@@ -1610,7 +2608,7 @@
         const pool = state.players.filter(p => sp.eligibleIds.includes(p.id));
         const label = idx === 0 ? 'Main pot' : `Side pot ${idx}`;
         const opts = pool.map(p => `<option value="${esc(p.id)}">${esc(p.name)} (${f(p.stack)})</option>`).join('');
-        const even = Math.floor(sp.amount / pool.length * 100) / 100;
+        const even = Math.floor(sp.amount / pool.length);
         const boxes = pool.map((p, i) => `<label class="sp-check"><input type="checkbox" class="sidepot-winner-check" value="${esc(p.id)}" ${i === 0 ? 'checked' : ''} onchange="updateSidePotSplit(this.closest('.sidepot-box'))" /> ${esc(p.name)} <span class="hint">${f(p.stack)}</span></label>`).join('');
         return `<div class="sidepot-box" data-amount="${sp.amount}">
           <div class="field" style="margin-bottom:6px;"><label>${esc(label)} · ${f(sp.amount)} — ${esc(sp.eligibleNames.join(', '))}</label></div>
@@ -1657,12 +2655,13 @@
       const ia = order.indexOf(a), ib = order.indexOf(b);
       return (ia < 0 ? 999 : ia) - (ib < 0 ? 999 : ib);
     });
-    const each = Math.floor((amount * 100) / ids.length);
-    let rest = Math.round(amount * 100) - each * ids.length;
+    // integer cents: share out whole cents, the odd ones to the first seat left of the dealer
+    const each = Math.floor(rc(amount) / ids.length);
+    let rest = rc(amount) - each * ids.length;
     return sorted.map(id => {
       const cents = each + (rest > 0 ? 1 : 0);
       if (rest > 0) rest--;
-      return { id, amt: cents / 100 };
+      return { id, amt: cents };
     });
   }
 
@@ -1716,7 +2715,7 @@
 
     let bountyMsg = '';
     const bountyChecked = document.getElementById('win72Checkbox').checked;
-    const bountyAmt = rc(document.getElementById('bounty72Input').value || state.bounty72);
+    const bountyAmt = parseAmount(document.getElementById('bounty72Input').value) || rc(state.bounty72);
     if (bountyChecked && bountyAmt > 0) {
       const bWinner = state.players.find(x => x.id === document.getElementById('win72WinnerSelect').value);
       if (bWinner) {
@@ -1726,7 +2725,7 @@
           if (p.id !== bWinner.id && p.stack > 0) {
             const take = Math.min(p.stack, bountyAmt);
             p.stack = rc(p.stack - take); collected = rc(collected + take);
-            if (take < bountyAmt - 0.001) shortPays.push(`${p.name} ${f(take)}`);
+            if (take < bountyAmt - EPS) shortPays.push(`${p.name} ${f(take)}`);
           }
         });
         if (shortPays.length > 0) toast(`Short on the 7-2 bounty: ${shortPays.join(', ')}`, 'info');
@@ -1736,9 +2735,11 @@
     }
 
     recordHandStats(merged, totalPot, bountyChecked ? (state.players.find(x => x.id === document.getElementById('win72WinnerSelect').value) || null) : null);
+    closeHandLog(shares, totalPot);
     recordHandSummary(winnerNames.join(', '), totalPot);
     endHand();
 
+    assertInvariants('award');
     closeAwardModal(); save(); renderAll(); toast(`Awarded ${f(totalPot)}${bountyMsg}`, 'success');
   }
 
@@ -1830,10 +2831,10 @@
     selectedPlayerId = pid;
     const outVal = p.leftTable ? p.cashedOut : rc(p.cashedOut + p.stack);
     document.getElementById('stackModalTitle').textContent = `${p.name} (${f(p.stack)})`;
-    document.getElementById('manualBuyinInput').value = p.buyin.toFixed(2);
-    document.getElementById('manualCashoutInput').value = outVal.toFixed(2);
-    document.getElementById('rebuyAmountInput').value = state.defaultBuyin.toFixed(2);
-    document.getElementById('directStackInput').value = p.stack.toFixed(2);
+    document.getElementById('manualBuyinInput').value = cIn(p.buyin);
+    document.getElementById('manualCashoutInput').value = cIn(outVal);
+    document.getElementById('rebuyAmountInput').value = cIn(state.defaultBuyin);
+    document.getElementById('directStackInput').value = cIn(p.stack);
     document.getElementById('stackModal').classList.add('open');
   }
 
@@ -1844,8 +2845,8 @@
     const p = state.players.find(x => x.id === selectedPlayerId);
     if (!p) return;
     if (state.handInProgress && p.activeInHand && !p.folded) return toast('Maak de hand af of fold eerst voor een handmatig resultaat', 'error');
-    const bi = Math.max(0, rc(document.getElementById('manualBuyinInput').value));
-    const co = Math.max(0, rc(document.getElementById('manualCashoutInput').value));
+    const bi = Math.max(0, parseAmount(document.getElementById('manualBuyinInput').value));
+    const co = Math.max(0, parseAmount(document.getElementById('manualCashoutInput').value));
 
     pushUndo();
     p.buyin = bi; p.cashedOut = co; p.stack = 0; p.betThisStreet = 0; p.totalInHand = 0;
@@ -1860,7 +2861,7 @@
     if (isReadOnly) return;
     const p = state.players.find(x => x.id === selectedPlayerId);
     if (!p) return;
-    const amt = Math.max(0.05, rc(document.getElementById('rebuyAmountInput').value));
+    const amt = Math.max(1, parseAmount(document.getElementById('rebuyAmountInput').value));
     if (rebuyBlocked(p)) return toast(`${p.name}: rebuy kan pas na deze hand`, 'error');
     pushUndo();
     doRebuy(p, amt);
@@ -1871,7 +2872,7 @@
     if (isReadOnly) return;
     const p = state.players.find(x => x.id === selectedPlayerId);
     if (!p) return;
-    const nextStack = Math.max(0, rc(document.getElementById('directStackInput').value));
+    const nextStack = Math.max(0, parseAmount(document.getElementById('directStackInput').value));
     pushUndo();
     // counting mistake only: the stack changes, buy-in and cash-out stay untouched
     p.stack = nextStack;
@@ -1883,8 +2884,8 @@
 
   function openCorrectionModal() {
     if (isReadOnly) return;
-    document.getElementById('corrPot').value = state.pot.toFixed(2);
-    document.getElementById('corrBet').value = state.currentBet.toFixed(2);
+    document.getElementById('corrPot').value = cIn(state.pot);
+    document.getElementById('corrBet').value = cIn(state.currentBet);
     document.getElementById('corrStreet').value = state.street;
     document.getElementById('corrHandRuns').checked = Boolean(state.handInProgress);
 
@@ -1901,8 +2902,8 @@
   function applyCorrection() {
     if (isReadOnly) return;
     pushUndo();
-    state.pot = Math.max(0, rc(document.getElementById('corrPot').value));
-    state.currentBet = Math.max(0, rc(document.getElementById('corrBet').value));
+    state.pot = Math.max(0, parseAmount(document.getElementById('corrPot').value));
+    state.currentBet = Math.max(0, parseAmount(document.getElementById('corrBet').value));
     state.street = document.getElementById('corrStreet').value;
     state.turnIndex = Number(document.getElementById('corrNextAct').value);
     state.handInProgress = document.getElementById('corrHandRuns').checked;
@@ -1925,36 +2926,81 @@
     box.innerHTML = badges.map(b => `<div class="badge-item"><span class="badge-icon">${b.icon}</span><span><strong>${esc(b.label)}</strong><br><span class="hint">${esc(b.who)} · ${esc(b.detail)}</span></span></div>`).join('');
   }
 
+  // The buy-in amount the + button uses: remembered between evenings.
+  function buyinStep() {
+    const el = document.getElementById('simpleBuyinStep');
+    const v = el ? parseAmount(el.value) : 0;
+    return v > 0 ? v : rc(state.defaultBuyin || 500);
+  }
+  function saveBuyinStep() {
+    const el = document.getElementById('simpleBuyinStep');
+    if (!el) return;
+    state.defaultBuyin = Math.max(1, parseAmount(el.value) || rc(state.defaultBuyin));
+    el.value = cIn(state.defaultBuyin);
+    save(); renderSimpleRows();
+  }
+
+  // Rare dingen in simpele modus: zeg het in gewone taal in plaats van stil te falen.
+  function simpleWarnings() {
+    const w = [];
+    const live = state.players.filter(p => !p.leftTable);
+    if (state.players.length === 0) return w;
+    state.players.forEach(p => {
+      const net = rc(outValue(p) - p.buyin);
+      if (p.leftTable && net > EPS) w.push(`${p.name} is weg met ${f(net)} winst — klopt dat?`);
+    });
+    if (live.length === 1) w.push(`Nog maar één speler aan tafel (${live[0].name}).`);
+    if (live.length === 0 && state.players.length > 1) w.push('Iedereen is weg. Tik 🏁 Avond afronden om de eindstand te zien.');
+    live.filter(p => rc(p.stack) <= EPS).forEach(p => w.push(`${p.name} heeft geen chips meer — cash-out of bijboeken?`));
+    if (state.defaultBuyin) {
+      const deep = live.filter(p => p.buyin > state.defaultBuyin * 6);
+      if (deep.length) w.push(`${deep.map(p => p.name).join(', ')} zit al diep in de buy-ins — even checken?`);
+    }
+    return w;
+  }
+
+  function renderSimpleWarnings() {
+    const box = document.getElementById('simpleWarn');
+    if (!box) return;
+    const list = simpleWarnings();
+    if (state.trackHands !== false || list.length === 0) { box.classList.add('hidden'); box.innerHTML = ''; return; }
+    box.classList.remove('hidden');
+    box.innerHTML = `<strong>Let op</strong><ul>${list.map(t => `<li>${esc(t)}</li>`).join('')}</ul>`;
+  }
+
   function renderSimpleRows() {
     const box = document.getElementById('simpleRows');
     if (!box) return;
     const simple = state.trackHands === false;
     renderBookChips();
     const allBtn = document.getElementById('simpleRebuyAllBtn');
-    if (allBtn) allBtn.textContent = `🔄 Iedereen bijboeken (${f(state.defaultBuyin)})`;
+    if (allBtn) allBtn.textContent = `🔄 Iedereen bijboeken (${f(buyinStep())})`;
+    const stepEl = document.getElementById('simpleBuyinStep');
+    if (stepEl && document.activeElement !== stepEl) stepEl.value = cIn(state.defaultBuyin || 500);
     const card = document.getElementById('simpleCard');
     if (card) card.classList.toggle('hidden', !simple);
     const potCard = document.getElementById('simplePotCard');
     if (potCard) potCard.classList.toggle('hidden', !simple);
+    renderSimpleWarnings();
     if (state.players.length === 0) { box.innerHTML = '<div class="hint">Nog geen spelers.</div>'; return; }
     box.innerHTML = state.players.map(p => {
       const outVal = outValue(p);
       const net = rc(outVal - p.buyin);
       const cls = net > 0 ? 'pos' : net < 0 ? 'neg' : '';
-      const chips = chipsBreakdown(p.stack);
-      const status = p.leftTable ? '<span class="hint">weg</span>' : '';
-      return `<div class="winner-item" style="flex-wrap:wrap; gap:8px;">
-        <span style="min-width:90px;"><strong>${esc(p.name)}</strong> ${status}</span>
-        <span style="min-width:76px;">${f(outVal)}</span>
-        <span class="hint" style="flex:1;">${chips && !p.leftTable ? '🪙 ' + esc(chips) : ''}</span>
-        <span class="${cls}" style="min-width:70px; text-align:right;">${net >= 0 ? '+' : ''}${f(net)}</span>
-        <span style="display:flex; gap:4px;">
-          <button class="p-mini-btn" onclick="simpleRebuy('${esc(p.id)}')" title="Rebuy ${f(state.defaultBuyin)}" ${p.leftTable ? 'disabled' : ''}>+</button>
-          <button class="p-mini-btn" onclick="simpleRebuy('${esc(p.id)}', 10)" title="Rebuy +10 BB" ${p.leftTable ? 'disabled' : ''}>10</button>
-          <button class="p-mini-btn" onclick="simpleRebuy('${esc(p.id)}', 25)" title="Rebuy +25 BB" ${p.leftTable ? 'disabled' : ''}>25</button>
-          <button class="p-mini-btn ${p.sittingOut ? 'btn-sit-back' : ''}" onclick="toggleSitOut('${esc(p.id)}')" title="${p.sittingOut ? 'Weer meedoen' : 'Even eruit (pauze)'}">${p.sittingOut ? '▶' : '⏸'}</button>
-          <button class="p-mini-btn btn-quick-out" onclick="simpleCashOut('${esc(p.id)}')" title="Cash out">€</button>
-        </span>
+      const status = p.leftTable ? 'weg' : (p.sittingOut ? 'pauze' : 'aan tafel');
+      const sub = p.leftTable
+        ? `in ${f(p.buyin)} · uit ${f(outVal)}`
+        : `stack ${f(p.stack)} · in ${f(p.buyin)}`;
+      return `<div class="s-row ${p.leftTable ? 'is-out' : ''}" onclick="openPlayerSheet('${esc(p.id)}')">
+        <div class="s-row-main">
+          <div class="s-row-name"><strong>${esc(p.name)}</strong> <span class="s-row-status">${status}</span></div>
+          <div class="s-row-sub">${sub}</div>
+        </div>
+        <div class="s-row-net ${cls}">${net >= 0 ? '+' : ''}${f(net)}</div>
+        <div class="s-row-actions" onclick="event.stopPropagation()">
+          <button class="s-btn s-btn-in" onclick="simpleRebuy('${esc(p.id)}')" title="Buy-in ${f(buyinStep())}" ${p.leftTable ? 'disabled' : ''}>+</button>
+          <button class="s-btn s-btn-out" onclick="openCashOut('${esc(p.id)}')" title="Cash out — bedrag zelf invullen" ${p.leftTable ? 'disabled' : ''}>€</button>
+        </div>
       </div>`;
     }).join('');
   }
@@ -2060,7 +3106,7 @@
   function confirmSimplePot() {
     const ids = [...document.querySelectorAll('.simple-pot-check:checked')].map(c => c.value);
     if (ids.length === 0) return toast('Kies minstens één speler', 'error');
-    const amt = rc(document.getElementById('simplePotAmount').value || 0);
+    const amt = parseAmount(document.getElementById('simplePotAmount').value);
     const kind = simplePotKind;
     closeSimplePot();
     ids.forEach(id => simplePotWinner(kind, id, ids.length > 1 ? amt / ids.length : amt));
@@ -2106,6 +3152,7 @@
 
   // One shape for every player, wherever they join from.
   function createPlayer(name, buyin, opts) {
+    try { logLedger('BUYIN', name, buyin, { reason: 'seat' }); } catch (e) {}
     const o = opts || {};
     const bi = rc(buyin || 0);
     return {
@@ -2120,6 +3167,8 @@
 
   // Every rebuy goes through here, so the table and the Tonight tab cannot drift apart.
   function doRebuy(p, amount) {
+    try { logLedger('BUYIN', p.name, amount, { reason: 'rebuy' }); } catch (e) {}
+    recordAction(p, 'REBUY', amount, {});
     const amt = rc(amount);
     p.stack = rc(p.stack + amt); p.buyin = rc(p.buyin + amt);
     p.rebuys = (p.rebuys || 0) + 1;
@@ -2128,6 +3177,8 @@
 
   // Every cash-out goes through here too.
   function doCashOut(p) {
+    try { logLedger('CASHOUT', p.name, p.stack, { reason: 'cashout' }); } catch (e) {}
+    recordAction(p, 'CASHOUT', p.stack, {});
     const amt = rc(p.stack);
     p.cashedOut = rc(p.cashedOut + amt); p.stack = 0; p.betThisStreet = 0; p.totalInHand = 0;
     p.allIn = false; p.activeInHand = false; p.folded = true; p.leftTable = true; p.sittingOut = false;
@@ -2155,7 +3206,7 @@
   function simpleAddPlayer() {
     if (isReadOnly) return;
     const name = (document.getElementById('simpleName').value || '').trim();
-    const bi = Math.max(0.05, rc(document.getElementById('simpleBuyin').value || state.defaultBuyin));
+    const bi = Math.max(1, parseAmount(document.getElementById('simpleBuyin').value) || rc(state.defaultBuyin));
     if (!name) return toast('Vul een naam in', 'error');
     const existing = findPlayerByName(name);
     if (existing && !existing.leftTable) return toast(`${existing.name} zit al aan tafel`, 'error');
@@ -2195,25 +3246,115 @@
 
   async function simpleCashOutAll() {
     if (isReadOnly) return;
-    const seated = getSeatedPlayers();
-    if (seated.length === 0) return toast('Niemand aan tafel', 'error');
+    const seated = getSeatedPlayers().filter(p => !p.leftTable);
+    if (seated.length === 0) return toast('Niemand meer aan tafel', 'error');
     const total = rc(seated.reduce((a, p) => a + p.stack, 0));
-    const ok = await confirmMod('Iedereen casht uit', `${seated.length} spelers leveren samen ${f(total)} in?`);
+    const ok = await confirmMod('Avond afronden', `${seated.length} spelers leveren samen ${f(total)} in (ieders stack). Daarna zie je wie in de + of min eindigde.`);
     if (!ok) return;
     pushUndo();
     seated.forEach(p => doCashOut(p));
-    save(); renderAll(); toast('Iedereen cashte uit', 'success');
+    save(); renderAll();
+    if (!document.getElementById('tab-tonight').classList.contains('hidden')) renderTonight();
+    openNightResult();
+  }
+
+  // De eindstand: iedereen op een rij, van grootste winst naar grootste verlies.
+  function openNightResult() {
+    const rows = state.players
+      .map(p => ({ p, outVal: outValue(p), net: rc(outValue(p) - p.buyin) }))
+      .sort((a, b) => b.net - a.net);
+    const totalIn = rc(rows.reduce((a, r) => a + r.p.buyin, 0));
+    const winners = rows.filter(r => r.net > EPS).length;
+    const losers = rows.filter(r => r.net < -EPS).length;
+    const html = rows.map((r, i) => `
+      <div class="res-row ${r.net > 0 ? 'win' : r.net < 0 ? 'lose' : ''}">
+        <span class="res-rank">${i + 1}</span>
+        <span class="res-name">${esc(r.p.name)}</span>
+        <span class="res-detail hint">in ${f(r.p.buyin)} · uit ${f(r.outVal)}</span>
+        <span class="res-net ${r.net > 0 ? 'pos' : r.net < 0 ? 'neg' : ''}">${r.net >= 0 ? '+' : ''}${f(r.net)}</span>
+      </div>`).join('');
+    document.getElementById('nightResultBody').innerHTML = `
+      <div class="hint" style="margin-bottom:10px;">${rows.length} spelers · ${f(totalIn)} in · ${winners} in de +, ${losers} in de min</div>
+      ${html}
+      <div class="hint" style="margin-top:10px;">Nog niet opgeslagen in All-Time.</div>`;
+    const btn = document.getElementById('nightResultSaveBtn');
+    btn.textContent = state.sessionSaved ? 'Bijwerken in All-Time' : 'Opslaan in All-Time';
+    document.getElementById('nightResult').classList.add('open');
+  }
+  function closeNightResult() { document.getElementById('nightResult').classList.remove('open'); }
+  function nightResultSave() {
+    saveSessionToAllTime({ update: state.sessionSaved });
+    closeNightResult();
+  }
+
+  // Cash-out: het bedrag dat iemand inlevert is invulbaar (standaard zijn stack).
+  // Zo klopt het ook als je de buy-ins zelf doorgeeft en de stack niet bijhoudt.
+  let cashOutId = null;
+  function openCashOut(id) {
+    if (isReadOnly) return;
+    const p = state.players.find(x => x.id === id);
+    if (!p || p.leftTable) return;
+    cashOutId = id;
+    document.getElementById('cashOutName').textContent = `€ Cashen — ${p.name}`;
+    const inp = document.getElementById('cashOutInput');
+    inp.value = cIn(p.stack);
+    document.getElementById('cashOutHint').textContent =
+      `Ingekocht: ${f(p.buyin)} · stack nu ${f(p.stack)}. Vul in wat hij inlevert; laat leeg voor de stack.`;
+    document.getElementById('cashOutResult').textContent = '';
+    updateCashOutPreview();
+    document.getElementById('cashOutModal').classList.add('open');
+    setTimeout(() => { inp.focus(); inp.select(); }, 60);
+  }
+  function closeCashOut() { cashOutId = null; document.getElementById('cashOutModal').classList.remove('open'); }
+  function cashOutAmount() {
+    const p = state.players.find(x => x.id === cashOutId);
+    if (!p) return 0;
+    const raw = document.getElementById('cashOutInput').value.trim();
+    if (raw === '') return rc(p.stack);
+    const v = parseAmount(raw);
+    return v >= 0 ? v : 0;
+  }
+  function updateCashOutPreview() {
+    const p = state.players.find(x => x.id === cashOutId);
+    const el = document.getElementById('cashOutResult');
+    if (!p || !el) return;
+    const amt = cashOutAmount();
+    const net = rc(amt - p.buyin);
+    el.className = net > 0 ? 'pos' : net < 0 ? 'neg' : '';
+    el.textContent = `${net >= 0 ? '+' : ''}${f(net)}`;
+  }
+  function confirmCashOut() {
+    const p = state.players.find(x => x.id === cashOutId);
+    if (!p) return closeCashOut();
+    const amt = cashOutAmount();
+    if (!(amt > 0)) return toast('Vul in hoeveel hij inlevert', 'error');
+    pushUndo();
+    p.stack = amt;
+    doCashOut(p);
+    closeCashOut();
+    save(); renderAll();
+    if (!document.getElementById('tab-tonight').classList.contains('hidden')) renderTonight();
+    const net = rc(p.cashedOut - p.buyin);
+    toast(`${p.name} casht ${f(amt)} uit: ${net >= 0 ? '+' : ''}${f(net)}`, 'success');
+  }
+
+  // Snel invullen: bedrag gelijk aan de buy-in, of een eigen bedrag.
+  function cashOutPreset(kind) {
+    const p = state.players.find(x => x.id === cashOutId);
+    if (!p) return;
+    const inp = document.getElementById('cashOutInput');
+    if (kind === 'buyin') inp.value = cIn(p.buyin);
+    else if (kind === 'stack') inp.value = cIn(p.stack);
+    else if (kind === 'double') inp.value = cIn(p.buyin * 2);
+    else if (kind === 'half') inp.value = cIn(p.buyin / 2);
+    updateCashOutPreview();
   }
 
   async function simpleCashOut(id) {
     if (isReadOnly) return;
     const p = state.players.find(x => x.id === id);
     if (!p || p.leftTable) return;
-    const ok = await confirmMod('Cash out', `${p.name} levert ${f(p.stack)} in?`);
-    if (!ok) return;
-    pushUndo();
-    doCashOut(p);
-    save(); renderAll(); toast(`${p.name} cashed out`, 'success');
+    openCashOut(id);
   }
 
   function renderTonight() {
@@ -2319,7 +3460,7 @@
       Object.entries(p.lostTo || {}).forEach(([who, n]) => { beatenBy[who] = (beatenBy[who] || 0) + n; });
       store.players[p.name] = {
         nights: prev.nights + 1, inAmt: rc(prev.inAmt + p.buyin),
-        wins: (prev.wins || 0) + (net > 0.004 ? 1 : 0),
+        wins: (prev.wins || 0) + (net > EPS ? 1 : 0),
         bestNight: Math.max(prev.bestNight == null ? -Infinity : prev.bestNight, net),
         worstNight: Math.min(prev.worstNight == null ? Infinity : prev.worstNight, net),
         outAmt: rc(prev.outAmt + outVal), net: rc(prev.net + net),
@@ -2344,15 +3485,16 @@
     if (o.update) {
       // correcting the same evening: swap out the entry we stored earlier
       const i = store.sessions.findIndex(x => x.date === nightId);
-      const fresh = { date: nightId, mode: state.mode, entries: sessionEntries };
+      const fresh = { date: nightId, mode: state.mode, entries: sessionEntries, hands: state.handLogs || [] };
       if (i >= 0) store.sessions[i] = fresh; else store.sessions.unshift(fresh);
     } else {
-      store.sessions.unshift({ date: nightId, mode: state.mode, entries: sessionEntries });
+      store.sessions.unshift({ date: nightId, mode: state.mode, entries: sessionEntries, hands: state.handLogs || [] });
       if (store.sessions.length > 30) store.sessions.pop();
     }
     if (!state.savedSessionDate) state.savedSessionDate = newSessionId();
 
     state.sessionSaved = true;
+    writeSnapshot('avond opgeslagen');
     localStorage.setItem(SK_ALL, JSON.stringify(store));
     save(); updateKnownPlayersDatalist(); renderAllTime(); renderChart();
     toast(o.update ? 'Bijgewerkt in All-Time' : 'Opgeslagen in All-Time', 'success');
@@ -2377,7 +3519,7 @@
       d.inAmt = rc((d.inAmt || 0) - (e.buyin || 0));
       d.outAmt = rc((d.outAmt || 0) - (e.out || 0));
       d.net = rc((d.net || 0) - (e.net || 0));
-      if (e.net > 0.004) d.wins = Math.max(0, (d.wins || 0) - 1);
+      if (e.net > EPS) d.wins = Math.max(0, (d.wins || 0) - 1);
       if (d.nights === 0) delete store.players[e.name];
     });
     store.sessions.splice(idx, 1);
@@ -2387,6 +3529,130 @@
   // The player on the table right now, if they are seated (session stats live there).
   function sessionPlayerByName(name) {
     return state.players.find(p => p.name === name) || null;
+  }
+
+  /* ------------------------------------------------------- speler-paneel */
+
+  // Everything about one player in one place: buy-ins, cash-out, stats, log.
+  // A card per evening, built from the same numbers the profile uses.
+  function playerStatsBlock(name) {
+    const store = loadAllTimeStore();
+    const d = store.players[name];
+    const live = sessionPlayerByName(name);
+    const nights = (d && d.nights) || 0;
+    const net = (d && d.net) || 0;
+    const inAmt = (d && d.inAmt) || 0;
+    const avgNet = nights > 0 ? rc(net / nights) : 0;
+    const roi = inAmt > 0 ? ((net / inAmt) * 100).toFixed(1) : '0.0';
+    const winPct = nights > 0 && d && d.wins != null ? ((d.wins / nights) * 100).toFixed(0) : '—';
+    const vs = Object.assign({}, (d && d.vs) || {});
+    const beatenBy = Object.assign({}, (d && d.beatenBy) || {});
+    if (live) {
+      Object.entries(live.wonFrom || {}).forEach(([who, n]) => { vs[who] = (vs[who] || 0) + n; });
+      Object.entries(live.lostTo || {}).forEach(([who, n]) => { beatenBy[who] = (beatenBy[who] || 0) + n; });
+    }
+    const top = obj => { const e = Object.entries(obj).sort((a, b) => b[1] - a[1])[0]; return e ? { name: e[0], n: e[1] } : null; };
+    const atm = top(vs), nemesis = top(beatenBy);
+    const moments = Object.assign({}, (d && d.moments) || {});
+    if (live) Object.entries(live.moments || {}).forEach(([k, v]) => { moments[k] = (moments[k] || 0) + v; });
+    const mRow = k => moments[k] ? `<div><strong>${MOMENTS[k] ? MOMENTS[k].label : k}:</strong> ${moments[k]}×</div>` : '';
+    const best = d && Number.isFinite(d.bestNight) ? d.bestNight : null;
+    const worst = d && Number.isFinite(d.worstNight) ? d.worstNight : null;
+    return `
+      <div class="stat-grid">
+        <div><span class="hint">Avonden</span><strong>${nights}</strong></div>
+        <div><span class="hint">Totaal net</span><strong class="${net >= 0 ? 'pos' : 'neg'}">${net >= 0 ? '+' : ''}${f(net)}</strong></div>
+        <div><span class="hint">Gem. per avond</span><strong>${avgNet >= 0 ? '+' : ''}${f(avgNet)}</strong></div>
+        <div><span class="hint">ROI</span><strong>${roi}%</strong></div>
+        <div><span class="hint">Winnende avonden</span><strong>${winPct}%${d && d.wins != null ? ` (${d.wins}/${nights})` : ''}</strong></div>
+        <div><span class="hint">Totaal in</span><strong>${f(inAmt)}</strong></div>
+        ${best != null ? `<div><span class="hint">Beste avond</span><strong class="pos">+${f(best)}</strong></div>` : ''}
+        ${worst != null ? `<div><span class="hint">Zwaarste avond</span><strong class="neg">${f(worst)}</strong></div>` : ''}
+      </div>
+      <div class="stat-grid" style="margin-top:8px;">
+        <div><span class="hint">Potten gewonnen</span><strong>${((d && d.potsWon) || 0) + ((live && live.potsWon) || 0)}</strong></div>
+        <div><span class="hint">Grootste pot</span><strong>${f(Math.max((d && d.biggestPot) || 0, (live && live.biggestPot) || 0))}</strong></div>
+        <div><span class="hint">Grootste verlieshand</span><strong>${f(Math.max((d && d.biggestLoss) || 0, (live && live.biggestLoss) || 0))}</strong></div>
+        <div><span class="hint">7-2 bounties</span><strong>${((d && d.bounty72) || 0) + ((live && live.bounty72) || 0)}</strong></div>
+        <div><span class="hint">Bomb pots</span><strong>${((d && d.bombPots) || 0) + ((live && live.bombPots) || 0)}</strong></div>
+        <div><span class="hint">Rebuys</span><strong>${((d && d.rebuys) || 0) + ((live && live.rebuys) || 0)}</strong></div>
+      </div>
+      <div style="margin-top:8px;">
+        <div><strong>🏆 Favoriete slachtoffer:</strong> ${atm ? `${esc(atm.name)} (${atm.n}×)` : '—'}</div>
+        <div><strong>😈 Nemesis:</strong> ${nemesis ? `${esc(nemesis.name)} (${nemesis.n}×)` : '—'}</div>
+        ${mRow('badbeat')}${mRow('bluff')}${mRow('quads')}${mRow('allinlost')}
+      </div>`;
+  }
+
+  function openPlayerSheet(playerId) {
+    const p = state.players.find(x => x.id === playerId);
+    if (!p) return;
+    const outVal = outValue(p);
+    const net = rc(outVal - p.buyin);
+    const step = buyinStep();
+    const log = (state.simpleLog || []).filter(e => e.id === p.id).slice(0, 8);
+    const logHtml = log.length
+      ? log.map(e => `<div class="simple-log-row"><span>${esc(e.label)}</span><span class="hint">${esc(e.time || '')}</span></div>`).join('')
+      : '<div class="hint">Nog niets gelogd vanavond.</div>';
+    document.getElementById('playerSheetBody').innerHTML = `
+      <h2 style="margin-bottom:4px;">${esc(p.name)}</h2>
+      <div class="hint" style="margin-bottom:10px;">${p.leftTable ? 'weg' : (p.sittingOut ? 'pauze' : 'aan tafel')} · stack ${f(p.stack)}</div>
+      <div class="stat-grid">
+        <div><span class="hint">In vanavond</span><strong>${f(p.buyin)}</strong></div>
+        <div><span class="hint">Uit vanavond</span><strong>${f(outVal)}</strong></div>
+        <div><span class="hint">Resultaat</span><strong class="${net > 0 ? 'pos' : net < 0 ? 'neg' : ''}">${net >= 0 ? '+' : ''}${f(net)}</strong></div>
+      </div>
+      <div class="sheet-actions">
+        <button class="sheet-btn" onclick="simpleRebuy('${esc(p.id)}'); openPlayerSheet('${esc(p.id)}')" ${p.leftTable ? 'disabled' : ''}>+ ${f(step)}</button>
+        <button class="sheet-btn" onclick="simpleRebuy('${esc(p.id)}', 10); openPlayerSheet('${esc(p.id)}')" ${p.leftTable ? 'disabled' : ''}>+10 BB</button>
+        <button class="sheet-btn" onclick="simpleRebuy('${esc(p.id)}', 25); openPlayerSheet('${esc(p.id)}')" ${p.leftTable ? 'disabled' : ''}>+25 BB</button>
+        <button class="sheet-btn" onclick="customBuyin('${esc(p.id)}')" ${p.leftTable ? 'disabled' : ''}>Ander bedrag</button>
+        <button class="sheet-btn ${p.sittingOut ? 'on' : ''}" onclick="toggleSitOut('${esc(p.id)}'); openPlayerSheet('${esc(p.id)}')">${p.sittingOut ? '▶ Weer meedoen' : '⏸ Pauze'}</button>
+        ${p.leftTable
+          ? `<button class="sheet-btn" onclick="undoCashOut('${esc(p.id)}')">↩ Terug aan tafel</button>`
+          : `<button class="sheet-btn danger" onclick="cashOutFromSheet('${esc(p.id)}')">€ Cashen</button>`}
+      </div>
+      <h3 style="margin:16px 0 8px; font-size:0.9rem;">📊 Alle statistieken</h3>
+      ${playerStatsBlock(p.name)}
+      ${pokerStatsBlock(p.name)}
+      <h3 style="margin:16px 0 8px; font-size:0.9rem;">📝 Vanavond</h3>
+      ${logHtml}
+    `;
+    document.getElementById('playerSheet').classList.add('open');
+  }
+
+  function closePlayerSheet() { document.getElementById('playerSheet').classList.remove('open'); }
+
+  // Per ongeluk gecasht of een verkeerd bedrag? Zet hem terug aan tafel met zijn inleg.
+  function undoCashOut(id) {
+    if (isReadOnly) return;
+    const p = state.players.find(x => x.id === id);
+    if (!p || !p.leftTable) return;
+    pushUndo();
+    p.cashedOut = 0; p.leftTable = false; p.stack = 0; p.folded = false; p.allIn = false;
+    p.activeInHand = false; p.betThisStreet = 0; p.totalInHand = 0; p.sittingOut = false;
+    save(); renderAll();
+    if (!document.getElementById('tab-tonight').classList.contains('hidden')) renderTonight();
+    openPlayerSheet(id);
+    toast(`${p.name} staat weer aan tafel (cash-out ongedaan)`, 'success');
+  }
+
+  async function customBuyin(id) {
+    const p = state.players.find(x => x.id === id);
+    if (!p) return;
+    const raw = prompt(`Bedrag voor ${p.name}? (in centen, 500 = €5,00)`, cIn(buyinStep()));
+    if (raw === null) return;
+    const amt = parseAmount(raw);
+    if (!(amt > 0)) return toast('Vul een bedrag in', 'error');
+    pushUndo(); doRebuy(p, amt); save(); renderAll();
+    if (!document.getElementById('tab-tonight').classList.contains('hidden')) renderTonight();
+    openPlayerSheet(id);
+    toast(`${p.name} +${f(amt)}`, 'success');
+  }
+
+  function cashOutFromSheet(id) {
+    closePlayerSheet();
+    openCashOut(id);
   }
 
   function openProfileModal(name) {
@@ -2402,6 +3668,7 @@
     const winPct = nights > 0 && d && d.wins != null ? ((d.wins / nights) * 100).toFixed(0) : '—';
 
     // head-to-head: merge the all-time numbers with what happened tonight
+    const poker = pokerStatsBlock(name);
     const vs = Object.assign({}, (d && d.vs) || {});
     const beatenBy = Object.assign({}, (d && d.beatenBy) || {});
     if (live) {
@@ -2435,6 +3702,7 @@
       <div><strong>Potten gewonnen:</strong> ${pots}</div>
       <div><strong>Grootste pot:</strong> ${f(biggestPot)}</div>
       <div><strong>Grootste verlieshand:</strong> ${f(biggestLoss)}</div>
+      ${poker}
       <div><strong>🏆 Favoriete slachtoffer:</strong> ${atm ? `${esc(atm.name)} (${atm.n}×)` : '—'}</div>
       <div><strong>😈 Nemesis:</strong> ${nemesis ? `${esc(nemesis.name)} (${nemesis.n}×)` : '—'}</div>
       <div><strong>🃏 7-2 bounties gepakt:</strong> ${bounties}${live ? ` (${live.bountiesPaid || 0}× betaald)` : ''}</div>
@@ -2533,7 +3801,10 @@
     } else {
       histEl.innerHTML = store.sessions.map(s => {
         const summary = s.entries.map(e => `${esc(e.name)} (${e.net >= 0 ? '+' : ''}${f(e.net)})`).join(', ');
-        return `<div class="history-item"><strong>${esc(fmtDate(s.date))}</strong> · <span style="color:var(--accent);">${esc(s.mode)}</span><br/>${summary}</div>`;
+        return `<div class="history-item"><strong>${esc(fmtDate(s.date))}</strong> · <span style="color:var(--accent);">${esc(s.mode)}</span>
+          <button class="preset-btn" style="float:right;font-size:0.7rem;padding:3px 8px;margin-left:6px;" data-night="${esc(s.date)}" onclick="replayNight(this.dataset.night)" title="Deze avond opnieuw op tafel zetten">Naspelen</button>
+          <button class="preset-btn" style="float:right;font-size:0.7rem;padding:3px 8px;" data-night="${esc(s.date)}" onclick="replayNight(this.dataset.night)" title="Deze avond opnieuw op tafel zetten">↺</button>
+          <br/>${summary}</div>`;
       }).join('');
     }
   }
@@ -2589,7 +3860,7 @@
     const rows = [['Player', 'Nights', 'In', 'Out', 'Net']];
     Object.keys(store.players).forEach(name => {
       const d = store.players[name];
-      rows.push([name, d.nights, d.inAmt.toFixed(2), d.outAmt.toFixed(2), d.net.toFixed(2)]);
+      rows.push([name, d.nights, (rc(d.inAmt) / 100).toFixed(2), (rc(d.outAmt) / 100).toFixed(2), (rc(d.net) / 100).toFixed(2)]);
     });
     const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
     const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
@@ -2617,14 +3888,12 @@
       if (!parsed || typeof parsed !== 'object' || !parsed.allTime || typeof parsed.allTime !== 'object') {
         return toast('Ongeldig backup-bestand', 'error');
       }
-      const ok = await confirmMod('Restore Backup', 'Overwrite All-Time data with this JSON backup?');
+      writeSnapshot('voor import');
+      const ok = await confirmMod('Backup samenvoegen', 'De avonden uit dit bestand worden toegevoegd; wat er al staat blijft bewaard (dubbele avonden worden overgeslagen). Doorgaan?');
       if (!ok) return;
-      const cleanAll = {
-        players: parsed.allTime.players && typeof parsed.allTime.players === 'object' ? parsed.allTime.players : {},
-        sessions: Array.isArray(parsed.allTime.sessions) ? parsed.allTime.sessions : []
-      };
-      localStorage.setItem(SK_ALL, JSON.stringify(cleanAll));
-      updateKnownPlayersDatalist(); renderAllTime(); renderChart(); toast('All-Time teruggezet uit JSON', 'success');
+      mergeImport(parsed.allTime);
+      updateKnownPlayersDatalist(); renderAllTime(); renderChart(); renderHall(); renderPals();
+      toast('Backup samengevoegd — niets overschreven', 'success');
     } catch (e) { toast('Kon het JSON-bestand niet lezen', 'error'); }
   }
 
@@ -2715,7 +3984,7 @@
   // End of the evening in one place: does the money add up, who pays whom, and save it.
   function openCloseNight() {
     const chk = chipCheck();
-    const okChips = Math.abs(chk.diff) < 0.005;
+    const okChips = Math.abs(chk.diff) < EPS;
     const rows = state.players.map(p => {
       const net = rc(outValue(p) - p.buyin);
       return `<div style="display:flex;justify-content:space-between;gap:8px;"><span>${esc(p.name)}</span><strong class="${net > 0 ? 'pos' : net < 0 ? 'neg' : ''}">${net >= 0 ? '+' : ''}${f(net)}</strong></div>`;
@@ -2805,7 +4074,7 @@
       <div style="display:flex; gap:6px; align-items:center; margin-bottom:6px;">
         <span style="width:14px; height:14px; border-radius:50%; background:${esc(c.hex)}; border:1px solid var(--border);"></span>
         <input type="text" class="chip-color" value="${esc(c.color)}" style="flex:1;" />
-        <input type="number" class="chip-value" step="0.05" min="0.01" value="${c.value.toFixed(2)}" style="width:90px;" />
+        <input type="number" class="chip-value" step="1" min="1" value="${cIn(c.value)}" style="width:90px;" />
       </div>`).join('');
     document.getElementById('chipsModal').classList.add('open');
   }
@@ -2814,7 +4083,7 @@
     const colors = [...document.querySelectorAll('#chipsRows .chip-color')];
     const values = [...document.querySelectorAll('#chipsRows .chip-value')];
     const hexes = ['#f8fafc', '#ef4444', '#22c55e', '#334155'];
-    state.chips = colors.map((c, i) => ({ color: c.value.trim() || `Chip ${i + 1}`, value: Math.max(0.01, rc(values[i].value)), hex: hexes[i % hexes.length] }));
+    state.chips = colors.map((c, i) => ({ color: c.value.trim() || `Chip ${i + 1}`, value: Math.max(1, parseAmount(values[i].value)), hex: hexes[i % hexes.length] }));
     document.getElementById('chipsModal').classList.remove('open');
     save(); renderAll(); toast('Chipkleuren bewaard', 'success');
   }
@@ -2825,18 +4094,18 @@
       const outVal = outValue(p);
       return { name: p.name, net: rc(outVal - p.buyin) };
     });
-    const debtors = rows.filter(r => r.net < -0.005).map(r => ({ ...r, amt: rc(-r.net) })).sort((a, b) => b.amt - a.amt);
-    const creditors = rows.filter(r => r.net > 0.005).map(r => ({ ...r, amt: r.net })).sort((a, b) => b.amt - a.amt);
+    const debtors = rows.filter(r => r.net < -EPS).map(r => ({ ...r, amt: rc(-r.net) })).sort((a, b) => b.amt - a.amt);
+    const creditors = rows.filter(r => r.net > EPS).map(r => ({ ...r, amt: r.net })).sort((a, b) => b.amt - a.amt);
     const transfers = [];
     let di = 0, ci = 0;
     let guard = 0;
     while (di < debtors.length && ci < creditors.length && guard++ < 500) {
       const pay = Math.min(debtors[di].amt, creditors[ci].amt);
-      if (pay > 0.004) transfers.push({ from: debtors[di].name, to: creditors[ci].name, amt: rc(pay) });
+      if (pay > EPS) transfers.push({ from: debtors[di].name, to: creditors[ci].name, amt: rc(pay) });
       debtors[di].amt = rc(debtors[di].amt - pay);
       creditors[ci].amt = rc(creditors[ci].amt - pay);
-      if (debtors[di].amt <= 0.004) di++;
-      if (creditors[ci].amt <= 0.004) ci++;
+      if (debtors[di].amt <= EPS) di++;
+      if (creditors[ci].amt <= EPS) ci++;
     }
     return transfers;
   }
@@ -2888,7 +4157,7 @@
       : transfers.map(t => `<div class="history-item">${esc(t.from)} → <strong>${esc(t.to)}</strong> ${f(t.amt)}</div>`).join('');
 
     const check = chipCheck();
-    const ok = Math.abs(check.diff) < 0.005;
+    const ok = Math.abs(check.diff) < EPS;
     const rows = state.players.map(p => {
       const outVal = outValue(p);
       const net = rc(outVal - p.buyin);
@@ -2998,6 +4267,8 @@
   function renderAll() {
     renderPlayers();
     updateTitle();
+    try { renderPlayMode(); } catch (e) { /* the phone view is a mirror, never a blocker */ }
+    try { renderIntegrity(); } catch (e) { /* badge is a nicety, never a blocker */ }
     document.getElementById('streetBadge').textContent = state.bombPot ? `💣 ${state.street}` : state.street;
     document.getElementById('totalPotDisplay').textContent = f(state.pot);
 
@@ -3009,6 +4280,11 @@
       : '';
 
     const dealBtn = document.getElementById('btnDeal'), bombBtn = document.getElementById('btnBomb');
+    if (state.trackHands === false && !state.handInProgress) {
+      document.getElementById('streetBadge').textContent = '⚡ Simpele modus';
+      document.getElementById('turnDot').classList.add('idle');
+      document.getElementById('turnText').textContent = 'Buy-ins en cash-outs: zie Vanavond';
+    }
     const turnDot = document.getElementById('turnDot'), turnText = document.getElementById('turnText');
     const btnFold = document.getElementById('btnFold'), btnCall = document.getElementById('btnCall'), btnRaise = document.getElementById('btnRaise');
     const btnPot = document.getElementById('btnPot'), btnAllin = document.getElementById('btnAllin'), btnAward = document.getElementById('btnAward');
@@ -3053,11 +4329,11 @@
 
     btnFold.disabled = false;
     btnCall.disabled = false;
-    if (toCall <= 0.001) btnCall.textContent = 'Check';
-    else if (cur.stack <= toCall + 0.001) btnCall.textContent = `Call ${f(cur.stack)}`;
+    if (toCall <= EPS) btnCall.textContent = 'Check';
+    else if (cur.stack <= toCall + EPS) btnCall.textContent = `Call ${f(cur.stack)}`;
     else btnCall.textContent = `Call ${f(toCall)}`;
 
-    const canRaise = minRaiseTo !== null && cur.stack > toCall + 0.001 && maxAllowed >= minRaiseTo - 0.001 && maxAllowed > cur.betThisStreet + toCall + 0.001;
+    const canRaise = minRaiseTo !== null && cur.stack > toCall + EPS && maxAllowed >= minRaiseTo - EPS && maxAllowed > cur.betThisStreet + toCall + EPS;
     btnRaise.disabled = !canRaise;
     btnRaise.textContent = state.currentBet === 0 ? 'Bet' : 'Raise';
     btnPot.disabled = !canRaise;
@@ -3071,7 +4347,7 @@
       const curVal = rc(customInput.value);
       const nextVal = (!curVal || curVal < minRaiseTo || curVal > maxAllowed) ? minRaiseTo : curVal;
       slider.value = nextVal;
-      customInput.min = minRaiseTo; customInput.max = maxAllowed; customInput.value = nextVal.toFixed(2);
+      customInput.min = minRaiseTo; customInput.max = maxAllowed; customInput.value = cIn(nextVal);
     } else {
       customInput.value = '';
     }
@@ -3081,6 +4357,11 @@
 
   // Desktop/tablet shortcuts: one hand on the keyboard, no hunting for buttons.
   function installShortcuts() {
+    window.addEventListener('keydown', e => {
+      if (e.target && /input|textarea|select/i.test(e.target.tagName)) return;
+      if (e.key === 'p' || e.key === 'P') { togglePlayMode(); }
+      if (e.key === 'c' || e.key === 'C') { toggleCentsMode(); }
+    });
     document.addEventListener('keydown', (e) => {
       const tag = (e.target.tagName || '').toLowerCase();
       if (['input', 'select', 'textarea'].includes(tag) || e.target.isContentEditable) return;
@@ -3097,21 +4378,758 @@
     });
   }
 
+  /* ================================================================
+     RESILIENCE — snapshots, integrity checks, night replay and restore.
+     One bad hand, one closed tab or one wiped phone must never be able
+     to take a whole season of results with it.
+     ================================================================ */
+
+  const SNAP_PREFIX = 'pl_v18_snap_';
+  const SNAP_KEEP = 6;
+  const PLAYER_PAGE_KEY = 'pl_v18_pages';
+
+  // A light snapshot every time the night is saved, so "close the tab" or
+  // "save over it" is never the end of the story.
+  function writeSnapshot(label) {
+    try {
+      const snap = {
+        at: new Date().toISOString(),
+        label: label || 'opslaan',
+        state: JSON.parse(JSON.stringify(state)),
+        allTime: localStorage.getItem(SK_ALL) || '{}',
+        book: localStorage.getItem(SK_BOOK) || '[]'
+      };
+      // monotonic: two snapshots in the same millisecond must not overwrite each other
+      let stamp = Date.now();
+      while (localStorage.getItem(SNAP_PREFIX + stamp)) stamp++;
+      const key = SNAP_PREFIX + stamp;
+      localStorage.setItem(key, JSON.stringify(snap));
+      const keys = allStorageKeys().filter(k => k.startsWith(SNAP_PREFIX)).sort();
+      while (keys.length > SNAP_KEEP) localStorage.removeItem(keys.shift());
+    } catch (e) {
+      // storage full: the night itself is already saved, so let it go quietly
+    }
+  }
+
+  function allStorageKeys() {
+    try {
+      const out = [];
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        if (k) out.push(k);
+      }
+      if (out.length) return out;
+    } catch (e) { /* fall through to the prefix sweep */ }
+    // some environments expose getItem but not key(): sweep the known prefixes
+    return ['pl_v18_', 'pl_'].reduce((acc, pre) => acc.concat(Object.keys(localStorage).filter(k => k.startsWith(pre))), []);
+  }
+
+  function listSnapshots() {
+    try {
+      return allStorageKeys()
+        .filter(k => k.startsWith(SNAP_PREFIX))
+        .map(k => {
+          try {
+            const v = JSON.parse(localStorage.getItem(k));
+            return { key: k, at: v.at, label: v.label, players: (v.state && v.state.players || []).length };
+          } catch (e) { return null; }
+        })
+        .filter(Boolean)
+        .sort((a, b) => String(b.at).localeCompare(String(a.at)) || Number(b.key.slice(SNAP_PREFIX.length)) - Number(a.key.slice(SNAP_PREFIX.length)));
+    } catch (e) { return []; }
+  }
+
+  function restoreSnapshot(key) {
+    let snap;
+    try { snap = JSON.parse(localStorage.getItem(key) || 'null'); } catch (e) { snap = null; }
+    if (!snap || !snap.state) return toast('Deze momentopname is niet leesbaar', 'error');
+    confirmMod('Momentopname terugzetten', `De tafel en All-Time van ${new Date(snap.at).toLocaleString('nl-BE')} worden teruggezet. Wat er nu op het scherm staat gaat verloren.`, () => {
+      try {
+        localStorage.setItem(SK_STATE, JSON.stringify(snap.state));
+        if (snap.allTime) localStorage.setItem(SK_ALL, snap.allTime);
+        if (snap.book) localStorage.setItem(SK_BOOK, snap.book);
+      } catch (e) { return toast('Terugzetten lukte niet (opslag vol)', 'error'); }
+      isReadOnly = false;
+      load();
+      toast('Momentopname teruggezet', 'success');
+    });
+  }
+
+  function renderSnapshots() {
+    const box = document.getElementById('snapshotList');
+    if (!box) return;
+    const snaps = listSnapshots();
+    box.innerHTML = snaps.length
+      ? snaps.map(s => `<div class="hall-row" style="grid-template-columns:1fr auto auto;">
+          <span>${new Date(s.at).toLocaleString('nl-BE')}<div class="hall-sub">${esc(s.label || '')} · ${s.players} spelers</div></span>
+          <button class="preset-btn" onclick="restoreSnapshot('${esc(s.key)}')">Terugzetten</button>
+          <button class="preset-btn" onclick="deleteSnapshot('${esc(s.key)}')" title="Verwijderen">✕</button>
+        </div>`).join('')
+      : '<div class="hint">Nog geen momentopnames. Er wordt er één gemaakt zodra je een avond opslaat.</div>';
+  }
+
+  function deleteSnapshot(key) {
+    try { localStorage.removeItem(key); } catch (e) {}
+    renderSnapshots();
+    toast('Momentopname verwijderd', 'info');
+  }
+
+  // ---- integrity: does the table still add up, and is the history plausible? ----
+  function integrityReport() {
+    const problems = [];
+    const players = Array.isArray(state.players) ? state.players : [];
+    const seated = players.filter(p => !p.leftTable);
+
+    const sumBuyins = rc(players.reduce((s, p) => s + (Number(p.buyin) || 0), 0));
+    const sumOut = rc(players.reduce((s, p) => s + outValue(p), 0));
+    const onTable = rc(state.pot + seated.reduce((s, p) => s + (Number(p.stack) || 0), 0));
+    const diff = rc(onTable - (sumBuyins - players.reduce((s, p) => s + (Number(p.cashedOut) || 0), 0)));
+
+    if (Math.abs(diff) > EPS) problems.push(`De chips kloppen niet: ${f(Math.abs(diff))} ${diff > 0 ? 'te veel' : 'te weinig'} op tafel (pot + stacks vs. buy-ins − cash-outs).`);
+    if (state.pot < -EPS) problems.push('De pot staat op een negatief bedrag.');
+    seated.forEach(p => { if ((Number(p.stack) || 0) < -EPS) problems.push(`${p.name} heeft een negatieve stack (${f(p.stack)}).`); });
+    players.forEach(p => {
+      if (!String(p.name || '').trim()) problems.push('Er zit een speler zonder naam aan tafel.');
+      if ((Number(p.buyin) || 0) <= 0 && !p.leftTable) problems.push(`${p.name} zit aan tafel zonder buy-in.`);
+    });
+    if (state.handInProgress && state.turnIndex < 0 && state.pot <= 0) problems.push('Er staat een hand open zonder pot en zonder beurt — rond hem af of undo.');
+
+    const dupes = {};
+    players.filter(p => !p.leftTable).forEach(p => {
+      const k = String(p.name || '').trim().toLowerCase();
+      if (!k) return;
+      dupes[k] = (dupes[k] || 0) + 1;
+    });
+    Object.entries(dupes).forEach(([k, n]) => { if (n > 1) problems.push(`"${k}" staat ${n}× aan tafel — voeg de spelers samen.`); });
+
+    const hist = (state.handHistory || []).length;
+    const ledger = (state.ledger || []).length;
+    return { problems, sumBuyins, sumOut, onTable, diff, hands: hist, ledger };
+  }
+
+  function renderIntegrity() {
+    const box = document.getElementById('integrityBox');
+    if (!box) return;
+    const r = integrityReport();
+    box.innerHTML = r.problems.length
+      ? `<div class="neg" style="font-weight:700;margin-bottom:6px;">${r.problems.length} ${r.problems.length === 1 ? 'punt' : 'punten'} om naar te kijken</div>
+         <ul style="margin:0 0 0 16px;padding:0;">${r.problems.map(p => `<li>${esc(p)}</li>`).join('')}</ul>`
+      : `<div class="pos" style="font-weight:700;">Alles klopt: ${f(r.sumBuyins)} in, ${f(r.onTable)} op tafel, ${r.hands} handen in de historie.</div>`;
+    const badge = document.getElementById('integrityBadge');
+    if (badge) {
+      badge.textContent = r.problems.length ? `⚠️ ${r.problems.length}` : '✅';
+      badge.title = r.problems.length ? r.problems.join(' · ') : 'De tafel klopt';
+    }
+  }
+
+  // ---- replay: put a saved night back on the table, without touching All-Time ----
+  function replayNight(nightId) {
+    if (isReadOnly) return toast('Alleen-lezen weergave', 'error');
+    const store = loadAllTimeStore();
+    const night = (store.sessions || []).find(s => s.date === nightId);
+    if (!night) return toast('Deze avond staat niet meer in All-Time', 'error');
+    confirmMod('Avond naspelen', `"${fmtDate(night.date)}" wordt opnieuw op tafel gezet (${(night.entries || []).length} spelers). Je All-Time blijft ongewijzigd; sla pas op als je klaar bent.`, () => {
+      writeSnapshot('voor naspelen');
+      pushUndo();
+      state.players = (night.entries || []).map((e, i) => ({
+        id: 'p_' + Date.now() + '_' + i, name: e.name,
+        stack: rc(e.out), buyin: rc(e.buyin), cashedOut: 0,
+        betThisStreet: 0, totalInHand: 0, folded: false, allIn: false, activeInHand: false,
+        leftTable: false, sittingOut: false,
+        potsWon: 0, biggestPot: 0, lostTo: {}, wonFrom: {}, bounty72: 0, bountiesPaid: 0,
+        bombPots: 0, biggestLoss: 0, moments: {}, rebuys: 0
+      }));
+      state.mode = night.mode || state.mode;
+      state.pot = 0; state.currentBet = 0; state.handInProgress = false; state.turnIndex = -1;
+      state.dealerId = state.players[0] ? state.players[0].id : null;
+      state.sbId = state.players[1] ? state.players[1].id : null;
+      state.bbId = state.players[2] ? state.players[2].id : null;
+      state.handHistory = []; state.actedThisStreet = []; state.simpleLog = [];
+      state.sessionSaved = false; state.savedSessionDate = null;
+      save(); syncModeUI(); renderAll(); renderTonight(); renderSettle();
+      switchTab('table');
+      toast('Avond staat weer op tafel — sla op om hem bij te werken', 'success');
+    });
+  }
+
+  // ---- import without losing what is already there ----
+  function mergeImport(raw) {
+    let data;
+    try { data = typeof raw === 'string' ? JSON.parse(raw) : raw; } catch (e) { return toast('Dit is geen geldige backup', 'error'); }
+    if (!data || typeof data !== 'object') return toast('Dit is geen geldige backup', 'error');
+
+    const store = loadAllTimeStore();
+    const book = loadBook();
+    let nightsAdded = 0, playersTouched = 0;
+
+    const incomingSessions = Array.isArray(data.sessions) ? data.sessions : [];
+    incomingSessions.forEach(s => {
+      if (!s || !s.date || !Array.isArray(s.entries)) return;
+      if ((store.sessions || []).some(x => x.date === s.date)) return;
+      const entries = s.entries.map(e => ({ name: e.name, buyin: rc(e.buyin), out: rc(e.out), net: rc(e.net != null ? e.net : (Number(e.out) || 0) - (Number(e.buyin) || 0)) }));
+      store.sessions.push({ date: s.date, mode: s.mode || 'NLHM', entries });
+      entries.forEach(e => {
+        const prev = store.players[e.name] || { nights: 0, wins: 0, inAmt: 0, outAmt: 0, net: 0, bestNight: null, worstNight: null };
+        store.players[e.name] = Object.assign({}, prev, {
+          nights: (prev.nights || 0) + 1,
+          wins: (prev.wins || 0) + (e.net > EPS ? 1 : 0),
+          inAmt: rc((prev.inAmt || 0) + e.buyin),
+          outAmt: rc((prev.outAmt || 0) + e.out),
+          net: rc((prev.net || 0) + e.net),
+          bestNight: prev.bestNight == null ? e.net : Math.max(prev.bestNight, e.net),
+          worstNight: prev.worstNight == null ? e.net : Math.min(prev.worstNight, e.net)
+        });
+        playersTouched++;
+      });
+      nightsAdded++;
+    });
+
+    // a plain { players, sessions } store (an older export) also works
+    if (!incomingSessions.length && data.players && typeof data.players === 'object') {
+      Object.entries(data.players).forEach(([n, p]) => {
+        const prev = store.players[n];
+        if (!prev) { store.players[n] = p; playersTouched++; }
+      });
+    }
+
+    store.sessions.sort((a, b) => String(b.date).localeCompare(String(a.date)));
+    localStorage.setItem(SK_ALL, JSON.stringify(store));
+
+    (Array.isArray(data.book) ? data.book : []).forEach(n => { if (n && !book.includes(n)) book.push(n); });
+    saveBook(book);
+
+    if (data.state && data.state.players && Array.isArray(data.state.players) && !isReadOnly) {
+      const hasTable = Array.isArray(state.players) && state.players.length > 0;
+      if (!hasTable) { localStorage.setItem(SK_STATE, JSON.stringify(data.state)); load(); }
+    }
+
+    state.pals = Array.from(new Set([...(state.pals || []), ...Object.keys(store.players)]));
+    save();
+    renderAllTime(); renderChart(); renderHall(); renderPals(); renderIntegrity();
+    toast(`${nightsAdded} avonden toegevoegd, ${playersTouched} spelers bijgewerkt`, nightsAdded || playersTouched ? 'success' : 'info');
+  }
+
+  // ---- one shareable player page per name, regenerated on demand ----
+  function playerPageName(name) {
+    return 'speler-' + String(name).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') + '.html';
+  }
+
+  function sharePlayerPage(name) {
+    const store = loadAllTimeStore();
+    if (!(store.players || {})[name]) return toast('Deze speler staat niet in All-Time', 'error');
+    downloadPlayerPage(name);
+    try {
+      const pages = JSON.parse(localStorage.getItem(PLAYER_PAGE_KEY) || '{}');
+      pages[name] = new Date().toISOString();
+      localStorage.setItem(PLAYER_PAGE_KEY, JSON.stringify(pages));
+    } catch (e) {}
+  }
+
+  /* ================================================================
+     EXTRA MODULE — themes, Hall of Fame, pals & crews, calculator,
+     share links and the per-player stat pages.
+     Written to sit on top of the existing app: it only reads `state`
+     and reuses f(), rc(), esc(), outValue() and createPlayer().
+     ================================================================ */
+
+  // ---- table themes: pure data, mapped onto the --t-* variables ----
+  const TABLE_THEMES = [
+    { id: 'emerald',  title: 'Emerald',  desc: 'Klassiek casino-groen', dot: '#2E8C5C' },
+    { id: 'slate',    title: 'Slate',    desc: 'Koel navy',             dot: '#2F6399' },
+    { id: 'crimson',  title: 'Crimson',  desc: 'Wijnrood',              dot: '#9A3040' },
+    { id: 'obsidian', title: 'Obsidian', desc: 'Donker met paarse gloed', dot: '#3D2470' }
+  ];
+  const DEFAULT_THEME = 'emerald';
+  const PAL_PALETTE = ['#FFD27A', '#A9C8FF', '#E0C3FF', '#FFCF99', '#9EE6C9', '#FFB3A8', '#C7F0A8', '#FFC6E0', '#D4E6A5', '#F5B8D8', '#B8E1FF', '#FFE08A'];
+  const MAX_SHARE_URL = 48000;
+
+  function setTheme(id) {
+    state.theme = TABLE_THEMES.some(t => t.id === id) ? id : DEFAULT_THEME;
+    applyBodyFlags();
+    renderThemeSwatches();
+    save();
+  }
+
+  function renderThemeSwatches() {
+    const box = document.getElementById('themeSwatches');
+    if (!box) return;
+    box.innerHTML = TABLE_THEMES.map(t => `
+      <button type="button" class="theme-swatch${state.theme === t.id ? ' is-on' : ''}" onclick="setTheme('${t.id}')">
+        <b><span class="theme-dot" style="background:${t.dot}"></span>${esc(t.title)}</b>
+        <span>${esc(t.desc)}</span>
+      </button>`).join('');
+  }
+
+  // Avatar colour and initials: deterministic, so the same name always looks the same.
+  function colorFor(name) {
+    const s = String(name || '?').toLowerCase();
+    let h = 7;
+    for (let i = 0; i < s.length; i++) h = (31 * h + s.charCodeAt(i)) >>> 0;
+    return PAL_PALETTE[h % PAL_PALETTE.length];
+  }
+
+  function initialsOf(name) {
+    const parts = String(name || '').trim().split(/\s+/).filter(Boolean);
+    if (!parts.length) return '?';
+    return (parts.length > 1 ? parts[0][0] + parts[1][0] : parts[0].slice(0, 2)).toUpperCase();
+  }
+
+  function avatarHtml(name) {
+    return `<span class="pal-avatar" style="background:${colorFor(name)}">${esc(initialsOf(name))}</span>`;
+  }
+
+  // ---- Hall of Fame: a read-only ranking over the All-Time store ----
+  function renderHall() {
+    const list = document.getElementById('hallList');
+    const recs = document.getElementById('hallRecords');
+    if (!list) return;
+    const store = loadAllTimeStore();
+    const names = Object.keys(store.players || {});
+    const range = document.getElementById('hallRange');
+    if (range) range.textContent = `${names.length} ${names.length === 1 ? 'speler' : 'spelers'} · ${(store.sessions || []).length} avonden`;
+
+    if (!names.length) {
+      list.innerHTML = '<div class="hint">Nog geen avonden opgeslagen. Ga naar Vanavond en sla de avond op — dan verschijnt hier de ranglijst.</div>';
+      if (recs) recs.innerHTML = '<div class="hint">Nog geen records.</div>';
+      return;
+    }
+
+    const sortKey = (document.getElementById('hallSort') || {}).value || 'net';
+    const rows = names.map(n => {
+      const p = store.players[n] || {};
+      const nights = p.nights || 0;
+      const wins = p.wins || 0;
+      return {
+        name: n, nights, wins,
+        net: rc(p.net || 0),
+        winrate: nights ? Math.round((wins / nights) * 100) : 0,
+        best: p.bestNight == null ? 0 : rc(p.bestNight),
+        worst: p.worstNight == null ? 0 : rc(p.worstNight)
+      };
+    });
+    const cmp = {
+      net: (a, b) => b.net - a.net,
+      nights: (a, b) => b.nights - a.nights || b.net - a.net,
+      winrate: (a, b) => b.winrate - a.winrate || b.net - a.net,
+      best: (a, b) => b.best - a.best,
+      worst: (a, b) => a.worst - b.worst
+    }[sortKey] || ((a, b) => b.net - a.net);
+    rows.sort(cmp);
+
+    list.innerHTML = rows.map((r, i) => {
+      const cls = r.net > EPS ? 'pos' : r.net < -EPS ? 'neg' : '';
+      return `<div class="hall-row${i === 0 ? ' top' : ''}" onclick="openProfileModal('${esc(r.name)}')" style="cursor:pointer;">
+        <span class="hall-rank">${i + 1}</span>
+        <span>${avatarHtml(r.name)}<strong>${esc(r.name)}</strong>
+          <div class="hall-sub">${r.nights} ${r.nights === 1 ? 'avond' : 'avonden'} · ${r.wins} ${r.wins === 1 ? 'winst' : 'winsten'} · ${r.winrate}%</div></span>
+        <span class="hall-sub">beste ${f(r.best)}</span>
+        <span class="${cls}" style="font-weight:700;">${r.net >= 0 ? '+' : ''}${f(r.net)}</span>
+      </div>`;
+    }).join('');
+
+    if (recs) {
+      const best = rows.slice().sort((a, b) => b.best - a.best)[0];
+      const worst = rows.slice().sort((a, b) => a.worst - b.worst)[0];
+      const most = rows.slice().sort((a, b) => b.nights - a.nights)[0];
+      const totalNights = (store.sessions || []).length;
+      const totalIn = rows.reduce((s, r) => s + ((store.players[r.name].inAmt) || 0), 0);
+      recs.innerHTML = `
+        <div class="hall-row"><span class="hall-rank">🥇</span><span>Grootste avond</span><span class="hall-sub">${esc(best.name)}</span><span class="pos" style="font-weight:700;">${f(best.best)}</span></div>
+        <div class="hall-row"><span class="hall-rank">📉</span><span>Zwaarste avond</span><span class="hall-sub">${esc(worst.name)}</span><span class="neg" style="font-weight:700;">${f(worst.worst)}</span></div>
+        <div class="hall-row"><span class="hall-rank">🔁</span><span>Meest gespeeld</span><span class="hall-sub">${esc(most.name)}</span><span>${most.nights}×</span></div>
+        <div class="hall-row"><span class="hall-rank">💰</span><span>Totaal over de tafel</span><span class="hall-sub">${totalNights} avonden</span><span>${f(totalIn)}</span></div>`;
+    }
+    renderPals();
+    renderCrews();
+  }
+
+  // ---- pals & crews: a roster, one tap to seat ----
+  function renderPals() {
+    const box = document.getElementById('palsList');
+    if (!box) return;
+    const pals = Array.isArray(state.pals) ? state.pals : [];
+    const seated = new Set(getSeatedPlayers().map(p => p.name.toLowerCase()));
+    const count = document.getElementById('palsCount');
+    if (count) count.textContent = `${pals.length} bewaard`;
+    box.innerHTML = pals.length
+      ? pals.map(n => `<span class="pal-chip${seated.has(n.toLowerCase()) ? ' seated' : ''}" onclick="seatPal('${esc(n)}')" title="${seated.has(n.toLowerCase()) ? 'Zit al aan tafel' : 'Aan tafel zetten'}">${avatarHtml(n)}${esc(n)}</span>`).join('')
+      : '<span class="hint">Nog geen pals. Voeg hieronder iemand toe, of tik op een speler aan tafel op ⭐.</span>';
+  }
+
+  function renderCrews() {
+    const box = document.getElementById('crewsList');
+    if (!box) return;
+    const crews = Array.isArray(state.crews) ? state.crews : [];
+    box.innerHTML = crews.length
+      ? crews.map((c, i) => `<div class="hall-row" style="grid-template-columns:1fr auto auto;">
+          <span><strong>${esc(c.name)}</strong><div class="hall-sub">${esc((c.members || []).join(', '))}</div></span>
+          <button class="preset-btn" onclick="seatCrew(${i})">Zet aan tafel</button>
+          <button class="preset-btn" onclick="removeCrew(${i})" title="Verwijder crew">✕</button>
+        </div>`).join('')
+      : '<div class="hint">Nog geen crews. Voorbeeld: "Vrijdagavond" met Alex, Sam en Jordan.</div>';
+  }
+
+  function addPal(name) {
+    const input = document.getElementById('palName');
+    const nm = String(name || (input && input.value) || '').trim();
+    if (!nm) return toast('Vul een naam in', 'error');
+    if (!Array.isArray(state.pals)) state.pals = [];
+    if (state.pals.some(p => p.toLowerCase() === nm.toLowerCase())) return toast(`${nm} staat er al bij`, 'error');
+    state.pals.push(nm);
+    state.pals.sort((a, b) => a.localeCompare(b));
+    if (input && !name) input.value = '';
+    save(); renderPals(); toast(`${nm} bewaard als pal`, 'success');
+  }
+
+  function removePal(name) {
+    state.pals = (state.pals || []).filter(p => p !== name);
+    save(); renderPals();
+  }
+
+  function addCrew() {
+    const nameIn = document.getElementById('crewName'), memIn = document.getElementById('crewMembers');
+    const nm = (nameIn.value || '').trim();
+    const members = (memIn.value || '').split(',').map(s => s.trim()).filter(Boolean);
+    if (!nm) return toast('Geef de crew een naam', 'error');
+    if (!members.length) return toast('Vul minstens één naam in', 'error');
+    if (!Array.isArray(state.crews)) state.crews = [];
+    state.crews.push({ name: nm, members });
+    members.forEach(m => { if (!state.pals.some(p => p.toLowerCase() === m.toLowerCase())) state.pals.push(m); });
+    nameIn.value = ''; memIn.value = '';
+    save(); renderCrews(); renderPals(); toast(`Crew ${nm} bewaard`, 'success');
+  }
+
+  function removeCrew(i) {
+    const c = (state.crews || [])[i];
+    if (!c) return;
+    confirmMod('Crew verwijderen', `Weet je zeker dat je "${c.name}" wilt verwijderen? De pals blijven bewaard.`, () => {
+      state.crews.splice(i, 1);
+      save(); renderCrews(); toast('Crew verwijderd', 'info');
+    });
+  }
+
+  function seatPal(name) {
+    if (isReadOnly) return toast('Alleen-lezen weergave', 'error');
+    const existing = state.players.find(p => p.name.toLowerCase() === String(name).toLowerCase() && !p.leftTable);
+    if (existing) return toast(`${existing.name} zit al aan tafel`, 'error');
+    pushUndo();
+    createPlayer(String(name), rc(state.defaultBuyin), {});
+    save(); renderAll(); renderPals(); toast(`${name} zit aan tafel`, 'success');
+  }
+
+  function seatCrew(i) {
+    if (isReadOnly) return toast('Alleen-lezen weergave', 'error');
+    const c = (state.crews || [])[i];
+    if (!c) return;
+    pushUndo();
+    let added = 0;
+    (c.members || []).forEach(m => {
+      const exists = state.players.some(p => p.name.toLowerCase() === m.toLowerCase() && !p.leftTable);
+      if (!exists) { createPlayer(m, rc(state.defaultBuyin), {}); added++; }
+    });
+    save(); renderAll(); renderPals();
+    toast(added ? `${added} van ${c.name} aan tafel` : 'Iedereen van deze crew zit er al', added ? 'success' : 'info');
+  }
+
+  // ---- the standalone calculator: the same greedy settle-up, no table needed ----
+  function calcRowsData() {
+    const rows = [];
+    document.querySelectorAll('#calcRows .calc-grid').forEach(el => {
+      const name = el.querySelector('.c-name').value.trim();
+      const bin = Number(el.querySelector('.c-in').value) || 0;
+      const out = Number(el.querySelector('.c-out').value) || 0;
+      if (name || bin || out) rows.push({ name: name || `Speler ${rows.length + 1}`, bin: rc(bin), out: rc(out) });
+    });
+    return rows;
+  }
+
+  function calcAddRow(name, bin, out) {
+    const box = document.getElementById('calcRows');
+    if (!box) return;
+    const div = document.createElement('div');
+    div.className = 'calc-grid';
+    div.innerHTML = `<input class="c-name" type="text" placeholder="Naam" maxlength="24" value="${esc(name || '')}" />
+      <input class="c-in" type="number" step="0.05" min="0" inputmode="decimal" placeholder="0" value="${bin === undefined ? '' : bin}" />
+      <input class="c-out" type="number" step="0.05" min="0" inputmode="decimal" placeholder="0" value="${out === undefined ? '' : out}" />
+      <button class="preset-btn" title="Verwijder" onclick="this.parentNode.remove(); renderCalc();">✕</button>`;
+    box.appendChild(div);
+  }
+
+  function calcClear() {
+    document.getElementById('calcRows').innerHTML = '';
+    [0, 1, 2].forEach(() => calcAddRow());
+    renderCalc();
+  }
+
+  function calcFromTable() {
+    const rows = state.players.map(p => ({ name: p.name, bin: rc(p.buyin), out: outValue(p) }));
+    document.getElementById('calcRows').innerHTML = '';
+    rows.forEach(r => calcAddRow(r.name, r.bin, r.out));
+    renderCalc();
+    toast('Vanavond overgenomen in de calculator', 'info');
+  }
+
+  function calcSettle(rows) {
+    const debtors = rows.map(r => ({ name: r.name, net: rc(r.out - r.bin) }))
+      .filter(r => r.net < -EPS).map(r => ({ name: r.name, amt: -r.net })).sort((a, b) => b.amt - a.amt);
+    const creditors = rows.map(r => ({ name: r.name, net: rc(r.out - r.bin) }))
+      .filter(r => r.net > EPS).map(r => ({ name: r.name, amt: r.net })).sort((a, b) => b.amt - a.amt);
+    const transfers = [];
+    let di = 0, ci = 0, guard = 0;
+    while (di < debtors.length && ci < creditors.length && guard++ < 500) {
+      const pay = Math.min(debtors[di].amt, creditors[ci].amt);
+      if (pay > EPS) transfers.push({ from: debtors[di].name, to: creditors[ci].name, amt: rc(pay) });
+      debtors[di].amt = rc(debtors[di].amt - pay);
+      creditors[ci].amt = rc(creditors[ci].amt - pay);
+      if (debtors[di].amt <= EPS) di++;
+      if (creditors[ci].amt <= EPS) ci++;
+    }
+    return transfers;
+  }
+
+  function renderCalc() {
+    const out = document.getElementById('calcResult');
+    const check = document.getElementById('calcCheck');
+    if (!out) return;
+    const rows = calcRowsData();
+    if (rows.length < 2) {
+      out.innerHTML = '<div class="hint">Vul minstens twee spelers in.</div>';
+      if (check) check.textContent = '';
+      return;
+    }
+    const totalIn = rc(rows.reduce((s, r) => s + r.bin, 0));
+    const totalOut = rc(rows.reduce((s, r) => s + r.out, 0));
+    const diff = rc(totalOut - totalIn);
+    const transfers = calcSettle(rows);
+
+    out.innerHTML = transfers.length
+      ? transfers.map(t => `<div class="history-item">${esc(t.from)} → <strong>${esc(t.to)}</strong> ${f(t.amt)}</div>`).join('')
+        + `<div class="hint" style="margin-top:6px;">${transfers.length} ${transfers.length === 1 ? 'overschrijving' : 'overschrijvingen'} · pot ${f(totalIn)}</div>`
+      : '<div class="hint">Alles is gelijk — niemand hoeft te betalen.</div>';
+
+    if (check) {
+      check.className = 'hint ' + (Math.abs(diff) < EPS ? 'pos' : 'neg');
+      check.textContent = Math.abs(diff) < EPS
+        ? `In ${f(totalIn)} = uit ${f(totalOut)} — de chipcount klopt.`
+        : `Let op: er is ${f(Math.abs(diff))} ${diff > 0 ? 'te veel' : 'te weinig'} uitbetaald. Tel opnieuw of check een gemiste rebuy.`;
+    }
+  }
+
+  function calcCopy() {
+    const rows = calcRowsData();
+    const t = calcSettle(rows);
+    if (!t.length) return toast('Niets te kopiëren', 'error');
+    copyText(t.map(x => `${x.from} → ${x.to} ${f(x.amt)}`).join('\n'), 'Afrekening gekopieerd');
+  }
+
+  // ---- share links: the whole table, compressed into the URL itself ----
+  function b64urlEncode(str) {
+    const bytes = new TextEncoder().encode(str);
+    let bin = '';
+    bytes.forEach(b => { bin += String.fromCharCode(b); });
+    return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  }
+
+  function b64urlDecode(str) {
+    const pad = str.replace(/-/g, '+').replace(/_/g, '/');
+    const bin = atob(pad + '='.repeat((4 - pad.length % 4) % 4));
+    const bytes = Uint8Array.from(bin, c => c.charCodeAt(0));
+    return new TextDecoder().decode(bytes);
+  }
+
+  function snapshotForShare() {
+    return {
+      v: 1,
+      t: Date.now(),
+      s: {
+        mode: state.mode, baseSb: state.baseSb, baseBb: state.baseBb, ante: state.ante,
+        defaultBuyin: state.defaultBuyin, theme: state.theme, felt: state.felt, showBb: state.showBb,
+        street: state.street, pot: state.pot, handInProgress: state.handInProgress,
+        dealerId: state.dealerId, sbId: state.sbId, bbId: state.bbId,
+        players: getSeatedPlayers().map(p => ({
+          id: p.id, name: p.name, stack: rc(p.stack), buyin: rc(p.buyin), cashedOut: rc(p.cashedOut),
+          betThisStreet: rc(p.betThisStreet), allIn: !!p.allIn, folded: !!p.folded, sittingOut: !!p.sittingOut
+        })),
+        history: (state.handHistory || []).slice(0, 6).map(h => ({ text: h.text || '', amount: h.amount || 0, at: h.at || null }))
+      }
+    };
+  }
+
+  function buildSharePayload() {
+    return b64urlEncode(JSON.stringify(snapshotForShare()));
+  }
+
+  function makeShareLink() {
+    if (!getSeatedPlayers().length) return toast('Zet eerst spelers aan tafel', 'error');
+    const payload = buildSharePayload();
+    const url = location.origin + location.pathname + '#live=' + payload;
+    const input = document.getElementById('shareLinkInput');
+    if (input) input.value = url;
+    if (url.length > MAX_SHARE_URL) {
+      toast('Tafel is te groot voor een link — gebruik 💾 Bestand', 'error');
+    } else {
+      toast('Link klaar — kopieer hem en stuur hem door', 'success');
+    }
+    return url;
+  }
+
+  function copyShareLink() {
+    const input = document.getElementById('shareLinkInput');
+    if (!input || !input.value) makeShareLink();
+    if (input && input.value) copyText(input.value, 'Link gekopieerd');
+  }
+
+  function downloadShareFile() {
+    if (!getSeatedPlayers().length) return toast('Zet eerst spelers aan tafel', 'error');
+    const html = '<!DOCTYPE html><html><head><meta charset="utf-8"><title>Live tafel</title>' +
+      '<meta name="viewport" content="width=device-width, initial-scale=1"></head><body></body>' +
+      '<script>try{sessionStorage.setItem("pl_shared_payload",' + JSON.stringify(buildSharePayload()) + ');}catch(e){}' +
+      'var t=new URLSearchParams(location.search).get("t");' +
+      'location.replace(t || ' + JSON.stringify(location.origin + location.pathname + '#live=') + ' + ' + JSON.stringify(buildSharePayload()) + ');<\/script></html>';
+    const blob = new Blob([html], { type: 'text/html' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'tafel-live-' + new Date().toISOString().slice(0, 10) + '.html';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    toast('Bestand gedownload — stuur het door zoals je wilt', 'success');
+  }
+
+  // Read-only view of a shared table: same screen, nothing editable, and a live refresh
+  // when the page has a server behind it (file:// can only re-read the hash).
+  function loadSharedPayload(payload) {
+    try {
+      const data = JSON.parse(b64urlDecode(payload));
+      const s = data && data.s;
+      if (!s || !Array.isArray(s.players)) throw new Error('bad payload');
+      const now = new Date().toLocaleString('nl-BE', { hour: '2-digit', minute: '2-digit' });
+      state = Object.assign({}, state, s, {
+        players: s.players.map((p, i) => Object.assign({
+          betThisStreet: 0, totalInHand: 0, folded: false, allIn: false, activeInHand: false, leftTable: false
+        }, p)),
+        handHistory: (s.history || []).map(h => ({ text: h.text, amount: h.amount, at: h.at })),
+        sessionSaved: true, simpleLog: []
+      });
+      isReadOnly = true;
+      ['addPlayerCard', 'settingsCard', 'btnCorrectState'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.add('hidden');
+      });
+      document.querySelectorAll('.nav-tab[data-tab="tonight"], .nav-tab[data-tab="alltime"], .nav-tab[data-tab="settle"]').forEach(b => b.classList.add('hidden'));
+      const tablePane = document.getElementById('tab-table');
+      if (tablePane) tablePane.classList.remove('hidden');
+      const banner = document.getElementById('shareLinkInput');
+      if (banner) banner.value = 'Live-weergave — alleen lezen';
+      applyBodyFlags();
+      renderAll();
+      renderSettle();
+      renderPlayers();
+      document.querySelectorAll('.p-seat-move').forEach(el => el.remove());
+      toast(`Live tafel · bijgewerkt ${now}`, 'info');
+      return true;
+    } catch (e) {
+      toast('Deze live-link is beschadigd of onvolledig', 'error');
+      return false;
+    }
+  }
+
+  function watchSharedLink() {
+    if (!isReadOnly) return;
+    let last = location.hash;
+    setInterval(() => {
+      if (location.hash === last) return;
+      last = location.hash;
+      if (last.startsWith('#live=')) loadSharedPayload(last.substring(6));
+    }, 1500);
+  }
+
+  // ---- per-player stat page: one player's night, generated as a file ----
+  function downloadPlayerPage(name) {
+    const store = loadAllTimeStore();
+    const p = (store.players || {})[name] || {};
+    const nights = (store.sessions || []).filter(s => (s.entries || []).some(e => e.name === name));
+    const rows = nights.map(s => {
+      const e = (s.entries || []).find(x => x.name === name);
+      return `<tr><td>${esc(String(s.date).slice(0, 10))}</td><td>${f(e.buyin)}</td><td>${f(e.out)}</td><td class="${e.net > 0 ? 'pos' : e.net < 0 ? 'neg' : ''}">${e.net >= 0 ? '+' : ''}${f(e.net)}</td></tr>`;
+    }).join('');
+    const html = `<!DOCTYPE html><html lang="nl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(name)} · pokerspeler</title>
+<style>body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:#0f172a;color:#f8fafc;margin:0;padding:24px}
+.wrap{max-width:640px;margin:0 auto}h1{font-size:1.5rem;margin:0 0 4px}.muted{color:#94a3b8;font-size:.85rem}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:18px 0}
+.card{background:#1e293b;border:1px solid #334155;border-radius:12px;padding:12px}
+.card b{display:block;font-size:1.35rem;margin-top:4px}
+table{width:100%;border-collapse:collapse;font-size:.85rem}th,td{text-align:left;padding:7px 4px;border-bottom:1px solid #334155}
+th{color:#94a3b8;font-weight:600;font-size:.72rem;text-transform:uppercase}
+.pos{color:#22c55e}.neg{color:#ef4444}
+.av{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;font-weight:800;color:#0f172a;margin-right:10px;vertical-align:middle}
+footer{margin-top:22px;color:#64748b;font-size:.72rem}</style></head><body><div class="wrap">
+<div>${avatarHtml(name)}<span style="vertical-align:middle"><h1>${esc(name)}</h1>
+<div class="muted">${p.nights || 0} avonden · ${p.wins || 0} winst · ${p.nights ? Math.round((p.wins || 0) / p.nights * 100) : 0}%</div></span></div>
+<div class="cards">
+<div class="card"><span class="muted">Netto</span><b class="${(p.net || 0) >= 0 ? 'pos' : 'neg'}">${(p.net || 0) >= 0 ? '+' : ''}${f(p.net || 0)}</b></div>
+<div class="card"><span class="muted">Beste avond</span><b class="pos">${f(p.bestNight || 0)}</b></div>
+<div class="card"><span class="muted">Zwaarste avond</span><b class="neg">${f(p.worstNight || 0)}</b></div>
+<div class="card"><span class="muted">Totaal ingelegd</span><b>${f(p.inAmt || 0)}</b></div>
+</div>
+<h2 style="font-size:1rem;margin:18px 0 6px">Avonden</h2>
+<table><thead><tr><th>Datum</th><th>In</th><th>Uit</th><th>+/−</th></tr></thead><tbody>${rows || '<tr><td colspan="4" class="muted">Geen avonden gevonden.</td></tr>'}</tbody></table>
+<footer>Gemaakt met Tracker Pro · de bedragen komen uit jouw eigen opslag.</footer>
+</div></body></html>`;
+    const blob = new Blob([html], { type: 'text/html' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'speler-' + String(name).toLowerCase().replace(/[^a-z0-9]+/g, '-') + '.html';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    toast('Spelerpagina gedownload', 'success');
+  }
+
+  function startNightFromCrew() {
+    const crews = Array.isArray(state.crews) ? state.crews : [];
+    if (!crews.length) return toast('Maak eerst een crew', 'error');
+    seatCrew(0);
+  }
+
+  // Wire the new module into the existing app without touching its own code paths.
+  function initExtras() {
+    if (!Array.isArray(state.pals)) state.pals = [];
+    if (!Array.isArray(state.crews)) state.crews = [];
+    if (!state.theme) state.theme = DEFAULT_THEME;
+    // existing pal names from the known-players book, so the roster starts populated
+    try {
+      const book = loadBook();
+      if (Array.isArray(book)) book.slice(0, 40).forEach(n => {
+        if (n && !state.pals.some(p => p.toLowerCase() === String(n).toLowerCase())) state.pals.push(String(n));
+      });
+    } catch (e) { /* no book yet */ }
+    renderThemeSwatches();
+    renderPals();
+    renderCrews();
+    if (!document.querySelector('#calcRows .calc-grid')) { [0, 1, 2].forEach(() => calcAddRow()); }
+    renderCalc();
+    watchSharedLink();
+  }
+
   window.addEventListener('DOMContentLoaded', () => {
     load();
     installShortcuts();
+    initExtras();
+    applyPlayMode();
     if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-      navigator.serviceWorker.register('sw.js').catch(() => {});
+      navigator.serviceWorker.register('sw.js?v=2').catch(() => {});
     }
   });
   document.addEventListener('input', e => { if (e.target && e.target.id === 'bombAmountInput') updateBombHint(); });
   document.addEventListener('keydown', e => {
     if (e.key !== 'Escape') return;
     ['bombModal', 'awardModal', 'stackModal', 'correctionModal', 'profileModal', 'chipsModal',
-     'simplePotModal', 'mergeModal', 'closeNightModal'].forEach(id => {
+     'simplePotModal', 'mergeModal', 'closeNightModal', 'playerSheet', 'nightResult', 'cashOutModal'].forEach(id => {
       const el = document.getElementById(id);
       if (el) el.classList.remove('open');
     });
+    if (state.playMode) togglePlayMode(false);
     if (document.getElementById('confirmModal').classList.contains('open')) closeConfirm(false);
   });
 </script>
